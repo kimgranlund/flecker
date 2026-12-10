@@ -5,6 +5,9 @@ import { litShare } from './lit.js';
 // FR-112: every live example on the docs site reaches `ready` with no error, in every
 // browser, and a page holds its WebGL context only while the canvas is on screen
 // (ADR-0036). The site is built by `pnpm site` (part of `pnpm verify`) into site/dist/.
+// PP_SITE_URL points the pages at another copy of the site, such as the one
+// tools/publish-site.mjs serves under /flecker/ before it pushes (FR-114).
+const SITE = (process.env.PP_SITE_URL ?? '/site/dist').replace(/\/$/, '');
 const dir = new URL('../site/dist/examples/', import.meta.url);
 const slugs = existsSync(dir)
   ? readdirSync(dir)
@@ -23,7 +26,7 @@ for (const slug of slugs) {
     page.on('console', (msg) => {
       if (msg.type() === 'error') problems.push(`console: ${msg.text()}`);
     });
-    await page.goto(`/site/dist/examples/${slug}.html`);
+    await page.goto(`${SITE}/examples/${slug}.html`);
     const stage = page.locator('#stage');
     await expect(stage).toHaveAttribute('data-state', /ready|error/, { timeout: 30_000 });
     expect(await page.locator('#status').textContent()).toBe('Running');
@@ -50,7 +53,7 @@ test('the examples index runs each tile while it is on screen', async ({ page })
   page.on('console', (msg) => {
     if (msg.type() === 'error') problems.push(`console: ${msg.text()}`);
   });
-  await page.goto('/site/dist/examples/index.html');
+  await page.goto(`${SITE}/examples/index.html`);
   const tiles = page.locator('[data-example]');
   expect(await tiles.count()).toBe(slugs.length);
   let most = 0;
@@ -88,7 +91,7 @@ for (const section of ['api', 'plugins']) {
       if (msg.type() === 'error') problems.push(`console: ${msg.text()}`);
     });
     for (const file of pages) {
-      await page.goto(`/site/dist/${section}/${file}`);
+      await page.goto(`${SITE}/${section}/${file}`);
       await expect(page.locator('main h1'), file).toHaveCount(1);
       if (file !== 'index.html')
         expect(await page.locator('main section[id]').count(), file).toBeGreaterThan(0);
@@ -114,7 +117,7 @@ for (const file of guidePages) {
     page.on('console', (msg) => {
       if (msg.type() === 'error') problems.push(`console: ${msg.text()}`);
     });
-    await page.goto(`/site/dist/guides/${file}`);
+    await page.goto(`${SITE}/guides/${file}`);
     for (const stage of await page.locator('[data-run]').all()) {
       await stage.scrollIntoViewIfNeeded();
       await expect(stage).toHaveAttribute('data-state', /ready|error/, { timeout: 30_000 });
@@ -139,7 +142,7 @@ test('an example unmounts when its canvas leaves the screen and mounts again on 
 }) => {
   test.skip(slugs.length === 0, 'site not built');
   await page.setViewportSize({ width: 800, height: 500 });
-  await page.goto(`/site/dist/examples/${slugs[0]}.html`);
+  await page.goto(`${SITE}/examples/${slugs[0]}.html`);
   const stage = page.locator('#stage');
   await expect(stage).toHaveAttribute('data-state', 'ready', { timeout: 30_000 });
   await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight));

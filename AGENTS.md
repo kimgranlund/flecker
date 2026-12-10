@@ -21,7 +21,7 @@ The layers, from adapters to the WebGL2 backend: `docs/03-specs/architecture.md`
   Work is on `main`, pushed to [kimgranlund/flecker](https://github.com/kimgranlund/flecker) only when asked; no PRs or hosted CI
   ([ADR-0017](docs/06-decisions/ADR-0017-local-verification.md)).
 - **M12 First publish in progress** (`docs/04-plans/first-publish-plan.md`, ADR-0042): the
-  docs site on GitHub Pages; no npm publish. Tasks 1 – 3 done; the repository is public
+  docs site on GitHub Pages; no npm publish. Tasks 1 – 4 done; the repository is public
   (one fresh commit; the earlier history is kept in a private repository).
 - **Open:** Q-012 and Q-015, waiting on the deferred
   device traces (`docs/01-research/m6-device-traces.md`).
@@ -42,6 +42,7 @@ question changes.
 | `node tools/export-scene.mjs scenes/<name>.ts examples/m7/<name>.json` | Writes a scene as gallery JSON |
 | `node tools/bake-preset.mjs scenes/<name>.ts <preset.json> [--check]` | Lists what a devtools preset changes; `--check` then rewrites the gallery JSON |
 | `node tools/check-scene.mjs <id>` | Opens a gallery scene in three browsers; fails on an error or a dark stage |
+| `node tools/publish-site.mjs [--dry-run \| --push]` | Builds the site, checks it under `/flecker/` in three browsers; `--push` replaces the `gh-pages` branch (ask first) |
 | `pnpm lint:fix` | Applies Biome's fixes |
 
 `PP_EDGE=1` adds Edge to the browser runs; `PP_SOAK=1` runs the 60 s allocation soak; `PP_SPIKE=1` runs the M11 spike timings (`e2e/m11-spike.spec.ts`). Perf
