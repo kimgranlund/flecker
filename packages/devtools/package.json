@@ -1,0 +1,29 @@
+{
+  "name": "@flecker/devtools",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Flecker devtools: panels generated from a player's params, passes and timings.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit"
+  },
+  "peerDependencies": {
+    "@flecker/core": "workspace:*"
+  },
+  "devDependencies": {
+    "@flecker/core": "workspace:*"
+  }
+}

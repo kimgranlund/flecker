@@ -1,0 +1,23 @@
+{
+  "name": "@flecker/example-next",
+  "version": "0.0.0",
+  "private": true,
+  "description": "M6 Next.js example: the reference scene in <Stage> (FR-082, ADR-0029).",
+  "type": "module",
+  "scripts": {
+    "build": "next build",
+    "start": "next start -p 4180 -H 127.0.0.1"
+  },
+  "dependencies": {
+    "@flecker/core": "workspace:*",
+    "@flecker/react": "workspace:*",
+    "@flecker/std": "workspace:*",
+    "next": "16.5.1",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0"
+  }
+}

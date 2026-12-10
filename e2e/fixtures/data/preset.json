@@ -1,0 +1,1 @@
+{ "version": 1, "scene": "acme/adapters", "params": { "passes.0.look.color": "#0000ff" } }

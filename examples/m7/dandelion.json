@@ -1,0 +1,228 @@
+{
+  "kind": "scene",
+  "version": 1,
+  "name": "showcase/dandelion",
+  "seed": 23,
+  "particles": {
+    "seeds": {
+      "kind": "particles",
+      "count": {
+        "$tier": {
+          "low": 15000,
+          "medium": 25000,
+          "high": 40000
+        }
+      },
+      "attributes": {
+        "pixels": {
+          "kind": "attribute",
+          "name": "std/imagePoints",
+          "params": {
+            "src": "dandelion-shade.svg",
+            "by": "alpha",
+            "size": 384
+          }
+        }
+      },
+      "position": [
+        {
+          "kind": "operator",
+          "name": "std/image",
+          "params": {
+            "assemble": 3,
+            "stagger": 1.5,
+            "relief": 0.08,
+            "scatter": 0.9,
+            "breathe": 0.006
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/scale",
+          "params": {
+            "of": "height",
+            "factor": 0.9
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/displace",
+          "params": {
+            "speedHighlight": 300
+          },
+          "children": {
+            "by": {
+              "kind": "state",
+              "state": "seeds"
+            }
+          }
+        }
+      ]
+    },
+    "lines": {
+      "kind": "particles",
+      "count": {
+        "$tier": {
+          "low": 10000,
+          "medium": 16000,
+          "high": 24000
+        }
+      },
+      "attributes": {
+        "line": {
+          "kind": "attribute",
+          "name": "std/pathPoints",
+          "params": {
+            "src": "dandelion-lines.svg",
+            "jitter": 0.25
+          }
+        }
+      },
+      "position": [
+        {
+          "kind": "operator",
+          "name": "std/path",
+          "params": {
+            "draw": 5,
+            "hold": 5,
+            "release": 2.5,
+            "drift": 0.6,
+            "tip": 0.02
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/scale",
+          "params": {
+            "of": "height",
+            "factor": 0.9
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/displace",
+          "params": {
+            "speedHighlight": 300
+          },
+          "children": {
+            "by": {
+              "kind": "state",
+              "state": "lines"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "clock": {},
+  "passes": [
+    {
+      "kind": "pass",
+      "name": "std/screen",
+      "params": {},
+      "layers": [
+        {
+          "kind": "layer",
+          "name": "std/backdrop",
+          "params": {
+            "inner": "#121A1A",
+            "outer": "#030505",
+            "radius": 0.8,
+            "falloff": 1.3
+          }
+        }
+      ]
+    },
+    {
+      "kind": "pass",
+      "name": "std/draw",
+      "params": {},
+      "set": "seeds",
+      "look": {
+        "kind": "look",
+        "name": "std/ramp",
+        "params": {
+          "by": "life",
+          "from": "#3E5A55",
+          "mid": "#B9CFC4",
+          "to": "#FFFDF2",
+          "alpha": 0.4,
+          "size": 1.3
+        }
+      }
+    },
+    {
+      "kind": "pass",
+      "name": "std/draw",
+      "params": {},
+      "set": "lines",
+      "look": {
+        "kind": "look",
+        "name": "std/ramp",
+        "params": {
+          "by": "life",
+          "from": "#FFF6DC",
+          "mid": "#F4E3B0",
+          "to": "#E9C77A",
+          "alpha": 0.8,
+          "size": 1.4,
+          "glint": 1.6
+        }
+      }
+    }
+  ],
+  "state": {
+    "seeds": {
+      "kind": "simulate",
+      "set": "seeds",
+      "sim": {
+        "kind": "simulation",
+        "name": "std/spring",
+        "params": {
+          "falloff": 0.08,
+          "frequency": 2,
+          "dampingRatio": 0.35,
+          "massSpread": 1
+        },
+        "children": {
+          "trail": {
+            "kind": "signal",
+            "signal": "pointer"
+          }
+        }
+      }
+    },
+    "lines": {
+      "kind": "simulate",
+      "set": "lines",
+      "sim": {
+        "kind": "simulation",
+        "name": "std/spring",
+        "params": {
+          "falloff": 0.08,
+          "frequency": 3,
+          "dampingRatio": 0.5
+        },
+        "children": {
+          "trail": {
+            "kind": "signal",
+            "signal": "pointer"
+          }
+        }
+      }
+    }
+  },
+  "signals": {
+    "pointer": {
+      "kind": "signal",
+      "name": "std/pointerTrail",
+      "params": {
+        "size": 24,
+        "life": 24,
+        "every": 0.016666666666666666,
+        "speedGain": 10000
+      }
+    }
+  },
+  "plugins": []
+}

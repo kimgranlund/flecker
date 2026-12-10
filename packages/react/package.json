@@ -1,0 +1,35 @@
+{
+  "name": "@flecker/react",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Flecker for React: <Stage>, safe to render on the server.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  },
+  "peerDependencies": {
+    "@flecker/core": "workspace:*",
+    "react": ">=18"
+  },
+  "devDependencies": {
+    "@flecker/core": "workspace:*",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1"
+  }
+}

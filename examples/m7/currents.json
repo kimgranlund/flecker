@@ -1,0 +1,173 @@
+{
+  "kind": "scene",
+  "version": 1,
+  "name": "showcase/currents",
+  "seed": 11,
+  "particles": {
+    "currents": {
+      "kind": "particles",
+      "count": {
+        "$tier": {
+          "low": 24000,
+          "medium": 40000,
+          "high": 64000
+        }
+      },
+      "attributes": {
+        "flowStream": {
+          "kind": "attribute",
+          "name": "std/streams",
+          "params": {
+            "group": 28
+          }
+        }
+      },
+      "position": [
+        {
+          "kind": "operator",
+          "name": "std/flow",
+          "params": {
+            "life": 7,
+            "steps": 10,
+            "speed": 0.11,
+            "scale": 0.42,
+            "evolve": 0.04,
+            "detail": 0.45,
+            "trail": 1.1
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/vortex",
+          "params": {
+            "strength": 2.2,
+            "radius": 0.1
+          },
+          "children": {
+            "trail": {
+              "kind": "signal",
+              "signal": "pointer"
+            }
+          }
+        }
+      ]
+    },
+    "sparks": {
+      "kind": "particles",
+      "count": {
+        "$tier": {
+          "low": 600,
+          "medium": 1000,
+          "high": 1600
+        }
+      },
+      "attributes": {
+        "flowStream": {
+          "kind": "attribute",
+          "name": "std/streams",
+          "params": {
+            "group": 1
+          }
+        }
+      },
+      "position": [
+        {
+          "kind": "operator",
+          "name": "std/flow",
+          "params": {
+            "life": 7,
+            "steps": 10,
+            "speed": 0.11,
+            "scale": 0.42,
+            "evolve": 0.04,
+            "detail": 0.45,
+            "trail": 0
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/vortex",
+          "params": {
+            "strength": 2.2,
+            "radius": 0.1
+          },
+          "children": {
+            "trail": {
+              "kind": "signal",
+              "signal": "pointer"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "clock": {},
+  "passes": [
+    {
+      "kind": "pass",
+      "name": "std/screen",
+      "params": {},
+      "layers": [
+        {
+          "kind": "layer",
+          "name": "std/backdrop",
+          "params": {
+            "inner": "#0B2A33",
+            "outer": "#02070B",
+            "radius": 0.8,
+            "falloff": 1.2
+          }
+        }
+      ]
+    },
+    {
+      "kind": "pass",
+      "name": "std/draw",
+      "params": {},
+      "set": "currents",
+      "look": {
+        "kind": "look",
+        "name": "std/glowPoint",
+        "params": {
+          "color": "#5FD3E6",
+          "alpha": 0.22,
+          "size": 2.6,
+          "core": 0.3,
+          "fadeIn": 0.15,
+          "fadeOut": [0.6, 1]
+        }
+      }
+    },
+    {
+      "kind": "pass",
+      "name": "std/draw",
+      "params": {},
+      "set": "sparks",
+      "look": {
+        "kind": "look",
+        "name": "std/glowPoint",
+        "params": {
+          "color": "#FFE3B0",
+          "alpha": 0.7,
+          "size": 5,
+          "core": 0.15,
+          "fadeIn": 0.2,
+          "fadeOut": [0.5, 1]
+        }
+      }
+    }
+  ],
+  "state": {},
+  "signals": {
+    "pointer": {
+      "kind": "signal",
+      "name": "std/pointerTrail",
+      "params": {
+        "size": 24,
+        "life": 160,
+        "speedGain": 10000
+      }
+    }
+  },
+  "plugins": []
+}

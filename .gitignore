@@ -1,0 +1,34 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Node (ADR-0011)
+node_modules/
+dist/
+coverage/
+*.log
+.pnpm-store/
+*.tsbuildinfo
+
+# Next.js example
+.next/
+next-env.d.ts
+
+# Playwright
+test-results/
+playwright-report/
+blob-report/
+
+# Python
+__pycache__/
+*.pyc
+
+# Local Claude Code settings
+.claude/settings.local.json
+
+# Env
+.env
+.env.*

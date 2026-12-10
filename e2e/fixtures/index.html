@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Player test page</title>
+    <style>
+      body { margin: 0; }
+      #stage { position: relative; width: 300px; height: 200px; }
+      #stage canvas { display: block; width: 100%; height: 100%; }
+    </style>
+  </head>
+  <body>
+    <div id="stage"><canvas id="c"></canvas></div>
+    <script type="importmap">
+      { "imports": { "@flecker/core": "/packages/core/dist/index.js", "@flecker/std": "/packages/std/dist/index.js" } }
+    </script>
+    <script type="module">
+      import * as fx from '/examples/passes/gradient.js';
+      import * as layers from '/examples/passes/layers.js';
+      import * as pp from '/packages/core/dist/index.js';
+      import * as std from '/packages/std/dist/index.js';
+
+      const factories = { gradient: fx.gradient, throwing: fx.throwing };
+
+      // Test helper: mount a player and record every event it emits.
+      window.mount = (options = {}, passes = ['gradient'], clock = {}, canvas = document.getElementById('c')) =>
+        window.mountScene(pp.defineScene({ clock, passes: passes.map((name) => factories[name]()) }), options, canvas);
+
+      window.mountScene = (scene, options = {}, canvas = document.getElementById('c')) => {
+        const log = { ready: [], errors: [], warnings: [], tiers: [], frames: 0, lost: 0, restored: 0, readyAt: 0 };
+        const created = performance.now();
+        const player = pp.createPlayer(canvas, scene, options);
+        player.on('ready', (t) => {
+          log.ready.push(t);
+          log.readyAt = performance.now() - created;
+        });
+        player.on('error', (e) => log.errors.push({ path: e.path, message: e.message }));
+        player.on('warn', (e) => log.warnings.push({ path: e.path, message: e.message }));
+        player.on('tier', (t) => log.tiers.push(t));
+        player.on('frame', () => log.frames++);
+        player.on('contextlost', () => log.lost++);
+        player.on('contextrestored', () => log.restored++);
+        window.player = player;
+        window.log = log;
+        return log;
+      };
+      window.pp = pp;
+      window.std = std;
+      window.fx = fx;
+      window.layers = layers;
+      window.__loaded = true;
+    </script>
+  </body>
+</html>

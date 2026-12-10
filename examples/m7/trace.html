@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>M6 device trace</title>
+    <!-- Nowind for all page UI (ADR-0025); the canvas itself is the player's. -->
+    <link rel="stylesheet" href="/vendor/nowind/nowind.min.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "@flecker/core": "/packages/core/dist/index.js",
+          "@flecker/std": "/packages/std/dist/index.js",
+          "@flecker/std/register": "/packages/std/dist/register.js",
+          "@flecker/vanilla": "/packages/vanilla/dist/index.js"
+        }
+      }
+    </script>
+    <script src="trace-timer.js"></script>
+  </head>
+  <body class="bg-neutral-1 fg-neutral-12">
+    <div id="stage" class="fixed inset-0"></div>
+
+    <div class="fixed top-4 bottom-4 start-4 end-4 flex flex-col justify-end pointer-events-none">
+      <aside
+        class="pointer-events-auto max-w-prose max-h-full overflow-y-auto flex flex-col gap-3 p-5 rounded-lg border border-neutral-4 bg-neutral-a3 backdrop-blur-md shadow-lg"
+      >
+        <header class="flex flex-col gap-1">
+          <h2 class="text-lg font-semibold m-0">M6 device trace</h2>
+          <p class="text-sm fg-neutral-11 m-0">
+            Runs the reference scene several times on this device and records the frame interval,
+            JS and GPU time per frame, and tier changes (NFR-001, NFR-002, Q-012, Q-015). Keep the
+            page in front, don't touch it, and keep the device plugged in, unless the run is the
+            Low Power Mode check. The procedure is in <code>docs/01-research/m6-device-traces.md</code>.
+          </p>
+        </header>
+        <div class="flex flex-wrap items-center gap-3">
+          <button id="start" type="button">Start trace</button>
+          <button id="copy" type="button" disabled>Copy JSON</button>
+          <span id="status" class="text-sm font-mono fg-neutral-11">ready</span>
+        </div>
+        <pre id="out" class="text-xs font-mono m-0 whitespace-pre-wrap"></pre>
+      </aside>
+    </div>
+
+    <script type="module">
+      import { defineScene, draw, loadScene, registry } from '@flecker/core';
+      import { depthPoint } from '@flecker/std';
+      import { registerStd } from '@flecker/std/register';
+      import { mount } from '@flecker/vanilla';
+
+      registerStd(registry);
+      const r = loadScene(await (await fetch('reference-hero.json')).text());
+      if (!r.ok) throw new Error(r.issues.map((i) => `${i.path}: ${i.message}`).join('; '));
+      const scene = r.scene;
+
+      // Scene variants, as in tools/profile.mjs. `pipe+1` draws main once more at a sub-pixel
+      // size: almost only vertex work, i.e. what one more evaluation of main's pipe costs (Q-012).
+      const variants = {
+        full: () => scene,
+        'pipe+1': () =>
+          defineScene({ ...scene, passes: [...scene.passes, draw('main', depthPoint({ size: 0.01, alpha: 0 }))] }),
+      };
+
+      // ?quick halves every run. ?only=<text> keeps runs whose name contains it.
+      const q = new URLSearchParams(location.search);
+      const scale = q.has('quick') ? 0.5 : 1;
+      const RUNS = [
+        // NFR-002 (phone) and Q-012: the pipe cost, A/B twice, interleaved.
+        { name: 'medium', tier: 'medium', variant: 'full', settle: 3, measure: 8 },
+        { name: 'medium pipe+1', tier: 'medium', variant: 'pipe+1', settle: 3, measure: 8 },
+        { name: 'medium (2)', tier: 'medium', variant: 'full', settle: 3, measure: 8 },
+        { name: 'medium pipe+1 (2)', tier: 'medium', variant: 'pipe+1', settle: 3, measure: 8 },
+        // NFR-001 (laptop).
+        { name: 'high', tier: 'high', variant: 'full', settle: 3, measure: 8 },
+        // Q-015 and ADR-0015: the probe plus adaptive downgrade, as a visitor gets it.
+        { name: 'adaptive', tier: null, variant: 'full', settle: 0, measure: 14 },
+      ].filter((run) => !q.get('only') || run.name.includes(q.get('only')));
+
+      const pct = (xs, p) => {
+        if (xs.length === 0) return null;
+        const s = [...xs].sort((a, b) => a - b);
+        return +s[Math.min(s.length - 1, Math.floor(p * s.length))].toFixed(2);
+      };
+      const wait = (s) => new Promise((res) => setTimeout(res, s * 1000 * scale));
+      const status = (s) => {
+        document.getElementById('status').textContent = s;
+      };
+
+      function device(gl) {
+        const info = gl?.getExtension('WEBGL_debug_renderer_info');
+        return {
+          ua: navigator.userAgent,
+          gpu: info ? gl.getParameter(info.UNMASKED_RENDERER_WEBGL) : gl?.getParameter(gl.RENDERER),
+          viewport: [innerWidth, innerHeight],
+          dpr: devicePixelRatio,
+          cores: navigator.hardwareConcurrency ?? null,
+          reducedMotion: matchMedia('(prefers-reduced-motion: reduce)').matches,
+          at: new Date().toISOString(),
+        };
+      }
+
+      async function trace(run) {
+        const stage = document.getElementById('stage');
+        const m = mount(stage, variants[run.variant](), {
+          reveal: false,
+          ...(run.tier ? { tier: run.tier } : {}),
+        });
+        const tiers = [];
+        const errors = [];
+        m.player.on('tier', (t) => tiers.push([+(performance.now() / 1000).toFixed(2), t]));
+        m.player.on('error', (e) => errors.push(`${e.path}: ${e.message}`));
+        await new Promise((res) => m.player.on('ready', res));
+        await wait(run.settle);
+        const intervals = [];
+        let last = null;
+        const off = m.player.on('frame', () => {
+          const now = performance.now();
+          if (last !== null) intervals.push(now - last);
+          last = now;
+        });
+        window.__trace.start(m.canvas);
+        await wait(run.measure);
+        window.__trace.stop();
+        off();
+        const t = window.__trace;
+        const result = {
+          name: run.name,
+          tier: m.player.tier,
+          frames: intervals.length,
+          fps: intervals.length ? +(1000 / pct(intervals, 0.5)).toFixed(1) : null,
+          intervalMs: { p50: pct(intervals, 0.5), p95: pct(intervals, 0.95), max: pct(intervals, 1) },
+          jsMs: { p50: pct(t.js, 0.5), p95: pct(t.js, 0.95) },
+          gpuMs: t.gpuTimer ? { p50: pct(t.gpu, 0.5), p95: pct(t.gpu, 0.95), n: t.gpu.length } : 'no timer query',
+          tiers,
+          errors,
+        };
+        const dev = device(m.canvas.getContext('webgl2'));
+        m.unmount();
+        return { result, dev };
+      }
+
+      let report = null;
+      document.getElementById('start').onclick = async () => {
+        document.getElementById('start').disabled = true;
+        const out = document.getElementById('out');
+        const results = [];
+        let dev = null;
+        for (const [i, run] of RUNS.entries()) {
+          status(`run ${i + 1}/${RUNS.length}: ${run.name}`);
+          const t = await trace(run);
+          dev ??= t.dev;
+          results.push(t.result);
+          const g = t.result.gpuMs;
+          out.textContent += `${run.name.padEnd(18)} ${t.result.tier.padEnd(6)} ${String(t.result.fps).padStart(5)} fps  p95 ${t.result.intervalMs.p95} ms  js ${t.result.jsMs.p50} ms  gpu ${typeof g === 'string' ? '–' : `${g.p50} ms`}${t.result.tiers.length ? `  tiers ${t.result.tiers.map((x) => x[1]).join('→')}` : ''}\n`;
+        }
+        report = { kind: 'pp-device-trace', version: 1, device: dev, runs: results };
+        window.report = report;
+        out.textContent = `${dev.gpu}\n${dev.viewport.join('×')} @${dev.dpr}x\n\n${out.textContent}`;
+        status('done: copy the JSON into the trace doc');
+        document.getElementById('copy').disabled = false;
+        document.getElementById('start').disabled = false;
+      };
+      document.getElementById('copy').onclick = async () => {
+        const text = JSON.stringify(report, null, 1);
+        try {
+          await navigator.clipboard.writeText(text);
+          status('copied');
+        } catch {
+          // Clipboard needs a secure context; over plain LAN http show the text to copy by hand.
+          document.getElementById('out').textContent = text;
+          status('select the JSON above and copy it');
+        }
+      };
+      if (q.has('auto')) document.getElementById('start').click();
+    </script>
+  </body>
+</html>

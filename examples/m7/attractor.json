@@ -1,0 +1,93 @@
+{
+  "kind": "scene",
+  "version": 1,
+  "name": "showcase/attractor",
+  "seed": 13,
+  "particles": {
+    "cloud": {
+      "kind": "particles",
+      "count": {
+        "$tier": {
+          "low": 40000,
+          "medium": 70000,
+          "high": 110000
+        }
+      },
+      "attributes": {},
+      "position": [
+        {
+          "kind": "operator",
+          "name": "std/aizawa",
+          "params": {
+            "life": 2.5,
+            "speed": 0.6,
+            "steps": 10
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/rotate",
+          "params": {
+            "x": -1.25,
+            "spin": 0.12
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/scale",
+          "params": {
+            "of": "minSide",
+            "factor": 0.36
+          }
+        }
+      ]
+    }
+  },
+  "clock": {},
+  "passes": [
+    {
+      "kind": "pass",
+      "name": "std/screen",
+      "params": {},
+      "layers": [
+        {
+          "kind": "layer",
+          "name": "std/backdrop",
+          "params": {
+            "inner": "#1A1020",
+            "outer": "#050307",
+            "radius": 0.8,
+            "falloff": 1.3
+          }
+        }
+      ]
+    },
+    {
+      "kind": "pass",
+      "name": "std/draw",
+      "params": {},
+      "set": "cloud",
+      "look": {
+        "kind": "look",
+        "name": "std/ramp",
+        "params": {
+          "by": "depth",
+          "extent": 0.45,
+          "from": "#FFE2B8",
+          "mid": "#FF6F7D",
+          "to": "#5B3DB8",
+          "midAt": 0.5,
+          "alpha": 0.35,
+          "size": 1.6,
+          "sizeFrom": 1.4,
+          "sizeTo": 0.7,
+          "softness": 0.7,
+          "fade": 0.2
+        }
+      }
+    }
+  ],
+  "state": {},
+  "signals": {},
+  "plugins": []
+}

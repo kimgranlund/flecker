@@ -1,0 +1,263 @@
+{
+  "kind": "scene",
+  "version": 1,
+  "name": "showcase/galaxy",
+  "seed": 7,
+  "particles": {
+    "stars": {
+      "kind": "particles",
+      "count": {
+        "$tier": {
+          "low": 30000,
+          "medium": 50000,
+          "high": 80000
+        }
+      },
+      "attributes": {},
+      "position": [
+        {
+          "kind": "operator",
+          "name": "std/shape",
+          "params": {},
+          "children": {
+            "shape": {
+              "kind": "shape",
+              "name": "std/galaxy",
+              "params": {
+                "arms": 2,
+                "wind": 5.4,
+                "spread": 0.85,
+                "spreadPow": 2.3,
+                "field": 0.14,
+                "radialJitter": 0.05,
+                "inner": 0.08,
+                "falloff": 0.95,
+                "bulge": 0.16,
+                "bulgeSize": 0.16,
+                "bulgeFlat": 0.55,
+                "thickness": 0.05,
+                "spin": 0.1,
+                "coreSpin": 1.6
+              }
+            }
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/rotate",
+          "params": {
+            "x": -1.08,
+            "z": 0.35
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/scale",
+          "params": {
+            "of": "minSide",
+            "factor": 0.46
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/displace",
+          "params": {
+            "speedHighlight": 300
+          },
+          "children": {
+            "by": {
+              "kind": "state",
+              "state": "spring"
+            }
+          }
+        }
+      ]
+    },
+    "haze": {
+      "kind": "particles",
+      "count": {
+        "$tier": {
+          "low": 1500,
+          "medium": 2500,
+          "high": 4000
+        }
+      },
+      "attributes": {},
+      "position": [
+        {
+          "kind": "operator",
+          "name": "std/shape",
+          "params": {},
+          "children": {
+            "shape": {
+              "kind": "shape",
+              "name": "std/galaxy",
+              "params": {
+                "arms": 2,
+                "wind": 5.4,
+                "spread": 0.8,
+                "spreadPow": 2.3,
+                "field": 0.14,
+                "radialJitter": 0.05,
+                "inner": 0.08,
+                "falloff": 0.95,
+                "bulge": 0.16,
+                "bulgeSize": 0.16,
+                "bulgeFlat": 0.55,
+                "thickness": 0.08,
+                "spin": 0.1,
+                "coreSpin": 1.6
+              }
+            }
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/rotate",
+          "params": {
+            "x": -1.08,
+            "z": 0.35
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/scale",
+          "params": {
+            "of": "minSide",
+            "factor": 0.46
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/displace",
+          "params": {},
+          "children": {
+            "by": {
+              "kind": "state",
+              "state": "hazeSpring"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "clock": {},
+  "passes": [
+    {
+      "kind": "pass",
+      "name": "std/screen",
+      "params": {},
+      "layers": [
+        {
+          "kind": "layer",
+          "name": "std/backdrop",
+          "params": {
+            "inner": "#171127",
+            "outer": "#040408",
+            "radius": 0.75,
+            "falloff": 1.4
+          }
+        }
+      ]
+    },
+    {
+      "kind": "pass",
+      "name": "std/draw",
+      "params": {},
+      "set": "haze",
+      "look": {
+        "kind": "look",
+        "name": "std/ramp",
+        "params": {
+          "by": "radius",
+          "extent": 0.46,
+          "from": "#FFD9A8",
+          "mid": "#C45A8C",
+          "to": "#2B3F9E",
+          "midAt": 0.3,
+          "alpha": 0.03,
+          "size": 22,
+          "sizeFrom": 1.6,
+          "sizeTo": 0.9,
+          "softness": 1
+        }
+      }
+    },
+    {
+      "kind": "pass",
+      "name": "std/draw",
+      "params": {},
+      "set": "stars",
+      "look": {
+        "kind": "look",
+        "name": "std/ramp",
+        "params": {
+          "by": "radius",
+          "extent": 0.46,
+          "from": "#FFF1D6",
+          "mid": "#FF9AA8",
+          "to": "#7FA2FF",
+          "midAt": 0.28,
+          "alpha": 0.7,
+          "size": 1.4,
+          "sizeFrom": 1.5,
+          "sizeTo": 0.9,
+          "softness": 0.6
+        }
+      }
+    }
+  ],
+  "state": {
+    "spring": {
+      "kind": "simulate",
+      "set": "stars",
+      "sim": {
+        "kind": "simulation",
+        "name": "std/spring",
+        "params": {
+          "falloff": 0.09,
+          "frequency": 2.5,
+          "dampingRatio": 0.45
+        },
+        "children": {
+          "trail": {
+            "kind": "signal",
+            "signal": "pointer"
+          }
+        }
+      }
+    },
+    "hazeSpring": {
+      "kind": "simulate",
+      "set": "haze",
+      "sim": {
+        "kind": "simulation",
+        "name": "std/spring",
+        "params": {
+          "falloff": 0.09,
+          "frequency": 2.5,
+          "dampingRatio": 0.45
+        },
+        "children": {
+          "trail": {
+            "kind": "signal",
+            "signal": "pointer"
+          }
+        }
+      }
+    }
+  },
+  "signals": {
+    "pointer": {
+      "kind": "signal",
+      "name": "std/pointerTrail",
+      "params": {
+        "size": 24,
+        "life": 24,
+        "every": 0.016666666666666666,
+        "speedGain": 10000
+      }
+    }
+  },
+  "plugins": []
+}

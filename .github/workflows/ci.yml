@@ -1,0 +1,67 @@
+# Not the gate: verification is local (`pnpm verify`, ADR-0017). Kept for a future remote.
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build:
+    name: Types, unit tests, size and deps
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - name: Lint and format (ADR-0016)
+        run: pnpm lint
+      - name: Types
+        run: pnpm typecheck && pnpm exec tsc -p e2e
+      - name: Build
+        run: pnpm build
+      - name: Unit tests
+        run: pnpm test
+      - name: Size budget (NFR-010)
+        run: pnpm size
+      - name: Zero runtime dependencies in core (NFR-012)
+        run: pnpm check:deps
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: packages/*/dist
+
+  browsers:
+    name: Browser matrix (${{ matrix.project }})
+    needs: build
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { project: chromium, os: ubuntu-latest }
+          - { project: msedge, os: ubuntu-latest }
+          - { project: firefox, os: ubuntu-latest }
+          - { project: webkit, os: macos-latest }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: packages
+      - name: Install ${{ matrix.project }}
+        run: pnpm exec playwright install --with-deps ${{ matrix.project }}
+      - name: Playwright (${{ matrix.project }})
+        run: pnpm exec playwright test --project=${{ matrix.project }}
+        env:
+          PP_EDGE: "1"

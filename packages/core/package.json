@@ -1,0 +1,24 @@
+{
+  "name": "@flecker/core",
+  "version": "0.0.0",
+  "private": true,
+  "description": "Flecker core: scene API, compiler, runtime and WebGL2 backend.",
+  "license": "MIT",
+  "type": "module",
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsup && tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run"
+  }
+}

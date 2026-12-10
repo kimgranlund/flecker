@@ -1,0 +1,144 @@
+{
+  "kind": "scene",
+  "version": 1,
+  "name": "showcase/portrait",
+  "seed": 7,
+  "particles": {
+    "face": {
+      "kind": "particles",
+      "count": {
+        "$tier": {
+          "low": 60000,
+          "medium": 110000,
+          "high": 180000
+        }
+      },
+      "attributes": {
+        "face": {
+          "kind": "attribute",
+          "name": "face/points",
+          "params": {
+            "map": "face-map.png"
+          }
+        }
+      },
+      "position": [
+        {
+          "kind": "operator",
+          "name": "face/pose",
+          "params": {
+            "depth": 0.15,
+            "turn": 0.1,
+            "nod": 0.02,
+            "contourSpacing": 0.025,
+            "contourWidth": 0.08,
+            "contourFloor": 0.14,
+            "light": 0.15,
+            "lightSpeed": 0.15,
+            "lightSweep": 2.2,
+            "lightLift": 0.35,
+            "ambient": 0.04
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/scale",
+          "params": {
+            "of": "height",
+            "factor": 0.8
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/displace",
+          "params": {
+            "speedHighlight": 300
+          },
+          "children": {
+            "by": {
+              "kind": "state",
+              "state": "spring"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "clock": {},
+  "passes": [
+    {
+      "kind": "pass",
+      "name": "std/screen",
+      "params": {},
+      "layers": [
+        {
+          "kind": "layer",
+          "name": "std/backdrop",
+          "params": {
+            "inner": "#11141C",
+            "outer": "#030406",
+            "radius": 0.85,
+            "falloff": 1.2
+          }
+        }
+      ]
+    },
+    {
+      "kind": "pass",
+      "name": "std/draw",
+      "params": {},
+      "set": "face",
+      "look": {
+        "kind": "look",
+        "name": "std/ramp",
+        "params": {
+          "by": "life",
+          "from": "#0A0F1C",
+          "mid": "#7F95BD",
+          "to": "#FFF3E2",
+          "midAt": 0.5,
+          "alpha": 0.26,
+          "size": 0.85,
+          "sizeFrom": 0.7,
+          "sizeTo": 1.15,
+          "softness": 0.22,
+          "glint": 2.6
+        }
+      }
+    }
+  ],
+  "state": {
+    "spring": {
+      "kind": "simulate",
+      "set": "face",
+      "sim": {
+        "kind": "simulation",
+        "name": "std/spring",
+        "params": {
+          "falloff": 0.07,
+          "frequency": 2.5,
+          "dampingRatio": 0.5
+        },
+        "children": {
+          "trail": {
+            "kind": "signal",
+            "signal": "pointer"
+          }
+        }
+      }
+    }
+  },
+  "signals": {
+    "pointer": {
+      "kind": "signal",
+      "name": "std/pointerTrail",
+      "params": {
+        "size": 24,
+        "life": 24,
+        "every": 0.016666666666666666,
+        "speedGain": 10000
+      }
+    }
+  },
+  "plugins": []
+}

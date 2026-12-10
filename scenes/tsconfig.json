@@ -1,0 +1,12 @@
+{
+  "extends": "../tsconfig.base.json",
+  "compilerOptions": {
+    "noEmit": true,
+    "allowImportingTsExtensions": true,
+    "paths": {
+      "@flecker/core": ["../packages/core/src/index.ts"],
+      "@flecker/std": ["../packages/std/src/index.ts"]
+    }
+  },
+  "include": ["./**/*.ts"]
+}

@@ -1,0 +1,140 @@
+{
+  "kind": "scene",
+  "version": 1,
+  "name": "showcase/tide",
+  "seed": 5,
+  "particles": {
+    "sheet": {
+      "kind": "particles",
+      "count": {
+        "$tier": {
+          "low": 27000,
+          "medium": 43700,
+          "high": 72000
+        }
+      },
+      "attributes": {},
+      "position": [
+        {
+          "kind": "operator",
+          "name": "std/grid",
+          "params": {
+            "cols": {
+              "$tier": {
+                "low": 180,
+                "medium": 230,
+                "high": 300
+              }
+            },
+            "rows": {
+              "$tier": {
+                "low": 150,
+                "medium": 190,
+                "high": 240
+              }
+            },
+            "width": 2.6,
+            "depth": 2.6
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/waves",
+          "params": {
+            "count": 5,
+            "amplitude": 0.045,
+            "wavelength": 0.75,
+            "falloff": 0.6,
+            "speed": 0.22,
+            "direction": 1.35,
+            "spread": 1.2,
+            "choppy": 0.7
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/rotate",
+          "params": {
+            "x": -1.12
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/scale",
+          "params": {
+            "of": "maxSide",
+            "factor": 0.5
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/ripple",
+          "params": {
+            "squash": 0.4356824462767121,
+            "amplitude": 30,
+            "rings": 3.5
+          },
+          "children": {
+            "drops": {
+              "kind": "signal",
+              "signal": "drops"
+            }
+          }
+        }
+      ]
+    }
+  },
+  "clock": {},
+  "passes": [
+    {
+      "kind": "pass",
+      "name": "std/screen",
+      "params": {},
+      "layers": [
+        {
+          "kind": "layer",
+          "name": "std/backdrop",
+          "params": {
+            "inner": "#0E1A3A",
+            "outer": "#03050D",
+            "radius": 0.9,
+            "falloff": 1.1
+          }
+        }
+      ]
+    },
+    {
+      "kind": "pass",
+      "name": "std/draw",
+      "params": {},
+      "set": "sheet",
+      "look": {
+        "kind": "look",
+        "name": "std/ramp",
+        "params": {
+          "by": "depth",
+          "extent": 0.75,
+          "from": "#D8F3FF",
+          "mid": "#4C8DE0",
+          "to": "#1A2466",
+          "midAt": 0.45,
+          "alpha": 0.45,
+          "size": 2.2,
+          "sizeFrom": 1.5,
+          "sizeTo": 0.5,
+          "softness": 0.6,
+          "glint": 2
+        }
+      }
+    }
+  ],
+  "state": {},
+  "signals": {
+    "drops": {
+      "kind": "signal",
+      "name": "std/drops",
+      "params": {}
+    }
+  },
+  "plugins": []
+}

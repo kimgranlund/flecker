@@ -1,0 +1,432 @@
+[
+  {
+    "name": "@flecker/core (NFR-010: min+gzip)",
+    "path": "packages/core/dist/index.js",
+    "import": "*",
+    "limit": "35 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std shell (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ shell }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std braid (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ braid }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std saddle (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ saddle }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std lemniscate (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ lemniscate }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std sphere (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ sphere }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std shape (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ shape }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std sequence (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ sequence }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std scale (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ scale }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std rotate (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ rotate }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std translate (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ translate }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std intro (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ intro }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std screenField (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ screenField }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std point (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ point }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std polarLerp (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ polarLerp }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std linear (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ linear }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std flatPoint (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ flatPoint }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std depthPoint (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ depthPoint }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std displace (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ displace }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std repel (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ repel }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std scatter (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ scatter }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std spring (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ spring }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std pointer (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ pointer }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std pointerTrail (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ pointerTrail }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std scroll (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ scroll }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std viewport (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ viewport }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std drift (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ drift }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std glowPoint (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ glowPoint }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std galaxy (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ galaxy }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std ramp (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ ramp }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std backdrop (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ backdrop }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std hash (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ hash }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std flow (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ flow }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std vortex (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ vortex }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std streams (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ streams }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std curl (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ curl }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std grid (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ grid }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std waves (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ waves }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std ripple (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ ripple }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std drops (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ drops }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std lorenz (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ lorenz }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std aizawa (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ aizawa }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std thomas (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ thomas }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std text (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ text }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std textPoints (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ textPoints }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std imagePoints (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ imagePoints }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std image (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ image }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std path (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ path }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std pathPoints (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ pathPoints }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/vanilla (NFR-013: min+gzip)",
+    "path": "packages/vanilla/dist/index.js",
+    "import": "*",
+    "ignore": ["@flecker/core"],
+    "limit": "1.5 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/element (NFR-013: min+gzip)",
+    "path": "packages/element/dist/define.js",
+    "ignore": ["@flecker/core"],
+    "limit": "1.5 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/react (NFR-013: min+gzip)",
+    "path": "packages/react/dist/index.js",
+    "import": "*",
+    "ignore": ["@flecker/core", "react", "react/jsx-runtime"],
+    "limit": "1.5 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std/register (all std plugins, min+gzip)",
+    "path": "packages/std/dist/register.js",
+    "import": "*",
+    "ignore": ["@flecker/core"],
+    "limit": "16 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std/sources (loadSources, min+gzip)",
+    "path": "packages/std/dist/sources.js",
+    "import": "{ loadSources }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  }
+]

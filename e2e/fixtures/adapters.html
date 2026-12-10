@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>Adapter test page</title>
+    <style>
+      body { margin: 0; }
+      #host, flecker-player { width: 300px; height: 200px; }
+    </style>
+  </head>
+  <body>
+    <div id="host"></div>
+    <script type="importmap">
+      {
+        "imports": {
+          "@flecker/core": "/packages/core/dist/index.js",
+          "@flecker/std": "/packages/std/dist/index.js",
+          "@flecker/std/register": "/packages/std/dist/register.js",
+          "@flecker/vanilla": "/packages/vanilla/dist/index.js",
+          "@flecker/element": "/packages/element/dist/index.js",
+          "@flecker/element/define": "/packages/element/dist/define.js"
+        }
+      }
+    </script>
+    <script type="module">
+      import * as pp from '@flecker/core';
+      import { defineFleckerPlayer } from '@flecker/element';
+      import * as std from '@flecker/std';
+      import { registerStd } from '@flecker/std/register';
+      import { mount } from '@flecker/vanilla';
+
+      // The custom look the JSON scene names; registered before any element loads it.
+      const tint = pp.defineLook({
+        name: 'acme/tint',
+        params: { color: pp.p.color('#ff8800'), size: pp.p.float(3, { min: 0 }) },
+        vertex: 'float $fn(vec3 w, Attribs a, Extra x, out float depth) { depth = 0.5; return $p.size; }',
+        fragment: 'vec4 $fn(vec2 c, float depth, float jitter, Extra x) { return vec4($p.color, 1.0); }',
+      });
+      registerStd(pp.registry);
+      pp.registry.register(tint);
+      defineFleckerPlayer();
+      // A sphere of `count` flat points, for tests.
+      window.testScene = (count) =>
+        pp.defineScene({
+          particles: { main: pp.particles({ count, position: pp.pipe(std.shape(std.sphere()), std.scale(60)) }) },
+          passes: [pp.draw('main', std.flatPoint())],
+        });
+      window.pp = pp;
+      window.std = std;
+      window.mount = mount;
+      window.__loaded = true;
+    </script>
+  </body>
+</html>

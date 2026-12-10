@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Flecker showcase</title>
+    <!-- Nowind for all page UI (ADR-0025); the canvas itself is the player's. -->
+    <link rel="stylesheet" href="/vendor/nowind/nowind.min.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "@flecker/core": "/packages/core/dist/index.js",
+          "@flecker/devtools": "/packages/devtools/dist/index.js",
+          "@flecker/std": "/packages/std/dist/index.js",
+          "@flecker/std/register": "/packages/std/dist/register.js",
+          "@flecker/std/sources": "/packages/std/dist/sources.js",
+          "@flecker/vanilla": "/packages/vanilla/dist/index.js"
+        }
+      }
+    </script>
+  </head>
+  <body class="bg-neutral-1 fg-neutral-12">
+    <!-- @flecker/vanilla mounts the canvas in here (FR-080); scenes swap on it (FR-062, FR-100). -->
+    <div id="stage" class="fixed inset-0"></div>
+    <!-- Covers the canvas while scenes swap; animating the canvas's own opacity slowed swaps. -->
+    <div id="veil" class="fixed inset-0 pointer-events-none bg-neutral-1" hidden></div>
+
+    <!-- Where you are, and how to move: prev / next, arrow keys, a swipe, or the #hash. -->
+    <nav
+      aria-label="Scenes"
+      class="fixed top-4 start-4 end-4 flex items-center justify-between gap-4 pointer-events-none"
+    >
+      <span class="text-sm font-mono fg-neutral-11">Flecker · showcase</span>
+      <span class="pointer-events-auto flex items-center gap-2">
+        <button type="button" id="prev" aria-label="Previous scene"><span>←</span></button>
+        <span id="counter" class="text-sm font-mono tabular-nums fg-neutral-11" aria-live="polite">1 / 1</span>
+        <button type="button" id="next" aria-label="Next scene"><span>→</span></button>
+      </span>
+    </nav>
+
+    <!-- A disclosure (Nowind's accordion pattern): open on wide screens, closed on phones. -->
+    <div class="fixed top-16 bottom-4 start-4 end-4 md:end-auto flex flex-col justify-end pointer-events-none">
+      <details
+        id="panel"
+        class="group pointer-events-auto md:w-96 max-h-full overflow-y-auto rounded-lg border border-neutral-4 bg-neutral-a3 backdrop-blur-md shadow-lg"
+      >
+        <summary class="flex items-center justify-between gap-4 p-5 list-none cursor-pointer hover:fg-accent-1-11">
+          <span class="flex flex-col gap-1 min-w-0">
+            <span id="title" class="text-lg font-semibold">–</span>
+            <span class="flex flex-wrap items-center gap-x-3">
+              <span id="fps" class="text-sm font-mono tabular-nums fg-neutral-11">– fps</span>
+              <span id="tierOut" class="text-sm font-mono fg-neutral-11">tier: –</span>
+            </span>
+          </span>
+          <i class="icon caret fg-neutral-11" aria-hidden="true"></i>
+        </summary>
+        <div class="flex flex-col gap-4 px-5 pb-5">
+          <p id="note" class="text-base fg-neutral-11 m-0"></p>
+
+          <section id="controls" class="grid grid-cols-2 gap-x-4 gap-y-3"></section>
+
+          <div class="flex flex-col gap-2">
+            <label for="tier" class="text-sm font-semibold">Quality tier</label>
+            <select id="tier" class="select-base h-8 ps-4 pe-1 rounded-sm border border-neutral-5 hover:border-accent-1-7 invalid:border-danger-7 bg-neutral-1 text-base w-full">
+              <button type="button" class="grow min-w-0 p-0 border-0 bg-transparent text-start"><selectedcontent class="block truncate"></selectedcontent></button>
+              <option value="">Probe this device (adaptive)</option>
+              <option value="high">High</option>
+              <option value="medium">Medium</option>
+              <option value="low">Low (per-draw encode)</option>
+            </select>
+          </div>
+
+          <p class="text-sm fg-neutral-11 m-0">
+            Every scene is JSON loaded with <code>loadScene</code>. Also:
+            <a href="element.html">the hero as a web component</a> and
+            <a href="trace.html">the device trace</a>.
+          </p>
+
+          <pre
+            id="log"
+            aria-live="polite"
+            class="m-0 max-h-24 overflow-y-auto whitespace-pre-wrap text-sm font-mono fg-neutral-11"
+          >starting…</pre>
+        </div>
+      </details>
+    </div>
+    <script>
+      // Before first paint: open on wide screens (Nowind's md breakpoint), closed on phones.
+      document.getElementById('panel').open = matchMedia('(min-width: 768px)').matches;
+    </script>
+
+    <script type="module">
+      import { loadScene, registry } from '@flecker/core';
+      import { registerStd } from '@flecker/std/register';
+      import { loadSources } from '@flecker/std/sources';
+      import { mount } from '@flecker/vanilla';
+      import { facePoints, facePose, loadFaceMap } from '/scenes/portrait.ts';
+      import { tint } from './tint.js';
+
+      // JSON scenes name their plugins: register them first (FR-063, FR-071).
+      registerStd(registry);
+      registry.register(tint);
+      registry.register(facePoints);
+      registry.register(facePose);
+
+      // The gallery (FR-100). `controls` are a few chosen params per scene: a slider is
+      // [label, min, max, step, ...paths], a colour is [label, null, null, null, ...paths];
+      // one control may set the same param on several sets.
+      const SCENES = [
+        {
+          id: 'galaxy',
+          title: 'Galaxy',
+          src: 'galaxy.json',
+          note: 'A two-arm spiral whose core outruns its arms, warm at the centre and cool at the rim. Move a pointer through it: its path pushes the stars aside and drags them along, and they swing home.',
+          controls: [
+            ['Wind', 0, 10, 0.1, 'particles.stars.position.0.shape.wind', 'particles.haze.position.0.shape.wind'],
+            ['Arms', 1, 6, 1, 'particles.stars.position.0.shape.arms', 'particles.haze.position.0.shape.arms'],
+            ['Spread', 0, 2, 0.05, 'particles.stars.position.0.shape.spread', 'particles.haze.position.0.shape.spread'],
+            ['Spin', -0.5, 0.5, 0.01, 'particles.stars.position.0.shape.spin', 'particles.haze.position.0.shape.spin'],
+            ['Tilt', -1.57, 0, 0.01, 'particles.stars.position.1.x', 'particles.haze.position.1.x'],
+            ['Star alpha', 0, 1, 0.05, 'passes.2.look.alpha'],
+            ['Core', null, null, null, 'passes.2.look.from'],
+            ['Arms colour', null, null, null, 'passes.2.look.mid'],
+            ['Rim', null, null, null, 'passes.2.look.to'],
+          ],
+        },
+        {
+          id: 'currents',
+          title: 'Currents',
+          src: 'currents.json',
+          note: 'Streams of light follow a slowly changing curl-noise field, each with a fading trail. Move a pointer through them to stir a vortex.',
+          controls: [
+            ['Speed', 0, 0.4, 0.01, 'particles.currents.position.0.speed', 'particles.sparks.position.0.speed'],
+            ['Scale', 0.1, 1.5, 0.01, 'particles.currents.position.0.scale', 'particles.sparks.position.0.scale'],
+            ['Detail', 0, 1, 0.05, 'particles.currents.position.0.detail', 'particles.sparks.position.0.detail'],
+            ['Evolve', 0, 0.3, 0.01, 'particles.currents.position.0.evolve', 'particles.sparks.position.0.evolve'],
+            ['Trail (s)', 0, 3, 0.05, 'particles.currents.position.0.trail'],
+            ['Vortex', -6, 6, 0.1, 'particles.currents.position.1.strength', 'particles.sparks.position.1.strength'],
+            ['Alpha', 0, 1, 0.02, 'passes.1.look.alpha'],
+            ['Stream colour', null, null, null, 'passes.1.look.color'],
+            ['Spark colour', null, null, null, 'passes.2.look.color'],
+          ],
+        },
+        {
+          id: 'tide',
+          title: 'Tide',
+          src: 'tide.json',
+          note: 'A tilted sheet of dots rolls under crossing swells. Tap or move a pointer over it to drop rings that spread and fade.',
+          controls: [
+            ['Swell height', 0, 0.12, 0.005, 'particles.sheet.position.1.amplitude'],
+            ['Wavelength', 0.2, 2, 0.05, 'particles.sheet.position.1.wavelength'],
+            ['Speed', 0, 0.8, 0.01, 'particles.sheet.position.1.speed'],
+            ['Waves', 0, 8, 1, 'particles.sheet.position.1.count'],
+            ['Choppy', 0, 1, 0.05, 'particles.sheet.position.1.choppy'],
+            ['Ripple (px)', 0, 40, 1, 'particles.sheet.position.4.amplitude'],
+            ['Glint', 0, 4, 0.1, 'passes.1.look.glint'],
+            ['Near', null, null, null, 'passes.1.look.from'],
+            ['Far', null, null, null, 'passes.1.look.to'],
+          ],
+        },
+        {
+          id: 'attractor',
+          title: 'Attractor',
+          src: 'attractor.json',
+          note: 'The Aizawa attractor: a cloud of points streaming along its own chaotic orbit while the view turns.',
+          controls: [
+            ['Speed', 0, 2, 0.05, 'particles.cloud.position.0.speed'],
+            ['Life (s)', 0.5, 6, 0.1, 'particles.cloud.position.0.life'],
+            ['Spin', -0.6, 0.6, 0.01, 'particles.cloud.position.1.spin'],
+            ['Tilt', -3.14, 3.14, 0.01, 'particles.cloud.position.1.x'],
+            ['Alpha', 0, 1, 0.02, 'passes.1.look.alpha'],
+            ['Point size', 0.5, 4, 0.1, 'passes.1.look.size'],
+            ['Near', null, null, null, 'passes.1.look.from'],
+            ['Middle', null, null, null, 'passes.1.look.mid'],
+            ['Far', null, null, null, 'passes.1.look.to'],
+          ],
+        },
+        {
+          id: 'wordmark',
+          title: 'Wordmark',
+          src: 'wordmark.json',
+          note: 'Particles settle into a word, breathe, then fly apart into the next. Move a pointer through the letters: its path pushes them out, and they swing back. Set in Paper Mono (OFL).',
+          controls: [
+            ['Words', 'text', null, null, 'particles.letters.attributes.textA.text', 'particles.letters.attributes.textB.text'],
+            ['Hold (s)', 0, 8, 0.1, 'particles.letters.position.0.hold'],
+            ['Blend (s)', 0.1, 4, 0.1, 'particles.letters.position.0.blend'],
+            ['Scatter', 0, 3, 0.05, 'particles.letters.position.0.scatter'],
+            ['Breathe', 0, 0.3, 0.01, 'particles.letters.position.0.breathe'],
+            ['Alpha', 0, 1, 0.02, 'passes.1.look.alpha'],
+            ['Glint', 0, 4, 0.1, 'passes.1.look.glint'],
+            ['Inner', null, null, null, 'passes.1.look.from'],
+            ['Outer', null, null, null, 'passes.1.look.to'],
+          ],
+        },
+        {
+          id: 'portrait',
+          title: 'Portrait',
+          src: 'portrait.json',
+          note: 'A face as a field of particles: cut out of a photo, given a shallow relief, sliced into contour lines that slide over it as it turns, and lit by a lamp that slowly swings past. Move a pointer across it to brush the particles aside; they swing back into place.',
+          controls: [
+            ['Relief', 0, 0.6, 0.01, 'particles.face.position.0.depth'],
+            ['Turn', 0, 1.2, 0.01, 'particles.face.position.0.turn'],
+            ['Contour spacing', 0, 0.05, 0.001, 'particles.face.position.0.contourSpacing'],
+            ['Line width', 0.05, 1, 0.01, 'particles.face.position.0.contourWidth'],
+            ['Alpha', 0, 1, 0.02, 'passes.1.look.alpha'],
+            ['Light', 0, 1, 0.01, 'particles.face.position.0.light'],
+            ['Light speed', 0, 1, 0.01, 'particles.face.position.0.lightSpeed'],
+            ['Shadow', null, null, null, 'passes.1.look.from'],
+            ['Mid-tone', null, null, null, 'passes.1.look.mid'],
+            ['Highlight', null, null, null, 'passes.1.look.to'],
+          ],
+        },
+        {
+          id: 'dandelion',
+          title: 'Dandelion',
+          src: 'dandelion.json',
+          note: 'A dandelion clock from two drawings: its soft head of seeds gathers out of a cloud while a pen draws the stem and every seed, holds, and lets the seeds blow away. Move a pointer through it to blow them aside; they swing back, the head looser than the stem.',
+          controls: [
+            ['Draw (s)', 0.5, 12, 0.1, 'particles.lines.position.0.draw'],
+            ['Hold (s)', 0, 12, 0.1, 'particles.lines.position.0.hold'],
+            ['Blow (s)', 0, 6, 0.1, 'particles.lines.position.0.release'],
+            ['Blow distance', 0, 1.5, 0.01, 'particles.lines.position.0.drift'],
+            ['Head alpha', 0, 1, 0.02, 'passes.1.look.alpha'],
+            ['Line alpha', 0, 1, 0.02, 'passes.2.look.alpha'],
+            ['Glint', 0, 4, 0.1, 'passes.2.look.glint'],
+            ['Head', null, null, null, 'passes.1.look.to'],
+            ['Lines', null, null, null, 'passes.2.look.from'],
+          ],
+        },
+        {
+          id: 'reference-hero',
+          title: 'Reference hero',
+          src: 'reference-hero.json',
+          note: 'Four shapes in a 14 s cycle with an intro, density glow and sparks; the pointer scatters the particles. Rebuilt from our notes on a commercial hero animation.',
+          controls: [
+            ['Hold (s)', 1, 12, 0.5, 'particles.main.position.0.hold'],
+            ['Shell coils', 0, 4, 0.05, 'particles.main.position.0.shapes.0.coils'],
+            ['Point size', 0.1, 4, 0.1, 'passes.2.look.size'],
+            ['Alpha', 0, 1, 0.05, 'passes.2.look.alpha'],
+            ['Impulse (px)', 0, 8, 0.1, 'state.scatter.impulsePx'],
+            ['Spark alpha', 0, 1, 0.05, 'passes.1.look.alpha'],
+            ['Colour', null, null, null, 'passes.2.look.color'],
+            ['Glow colour', null, null, null, 'passes.1.look.color'],
+          ],
+        },
+        {
+          id: 'tint-sphere',
+          title: 'Your own plugin',
+          src: 'tint-sphere.json',
+          note: 'A sphere drawn by demo/tint, a look this page registers from tint.js. JSON scenes name their plugins, so your own load like the standard ones.',
+          controls: [['Colour', null, null, null, 'passes.0.look.color']],
+        },
+      ];
+
+      const $ = (id) => document.getElementById(id);
+      const fetchScene = async (src) => {
+        const r = loadScene(await (await fetch(src)).text());
+        if (!r.ok) throw new Error(r.issues.map((i) => `${i.path}: ${i.message}`).join('; '));
+        // Image and SVG sources decode before the scene is prepared (ADR-0038); a source that
+        // fails shows as an `error` from the player, so the failures are only noted here.
+        for (const e of await loadSources(r.scene)) note(`warn  source: ${e.message}`);
+        return r.scene;
+      };
+      const indexOf = (hash) => Math.max(0, SCENES.findIndex((s) => s.id === hash.slice(1)));
+
+      const lines = [];
+      const note = (s) => {
+        lines.push(s);
+        $('log').textContent = lines.slice(-6).join('\n');
+      };
+
+      // ?tier=high|medium|low forces a tier (and turns adaptive downgrade off).
+      const forced = new URLSearchParams(location.search).get('tier');
+      let shown = indexOf(location.hash);
+      // Wordmark samples Paper Mono Bold (OFL 1.1, fonts/OFL.txt) from a canvas at prepare time,
+      // so the face must be loaded before any scene mounts or swaps in (ADR-0033).
+      const face = new FontFace('Paper Mono', 'url(fonts/PaperMono-Bold.woff2)', { weight: '700' });
+      document.fonts.add(face);
+      // Portrait samples a baked geometry map (tools/bake-face.mjs) the same way.
+      await Promise.all([
+        face.load().catch(() => note('warn  font: Paper Mono failed to load')),
+        loadFaceMap('face-map.png').catch(() => note('warn  map: face-map.png failed to load')),
+      ]);
+      const { player } = mount($('stage'), await fetchScene(SCENES[shown].src), {
+        reveal: { duration: 1.2 },
+        ...(forced ? { tier: forced } : {}),
+      });
+      window.player = player; // for tests and the console
+      // `?devtools` adds the devtools overlay (FR-090 – FR-092); only then is it loaded.
+      if (new URLSearchParams(location.search).has('devtools')) {
+        const { attachDevtools } = await import('@flecker/devtools');
+        const narrow = matchMedia('(max-width: 640px)').matches;
+        // Below the scene nav, so it never covers prev / next.
+        window.devtools = attachDevtools(player, { collapsed: narrow, position: { top: '4rem' } });
+      }
+      player.on('ready', (t) => note(`ready at ${t.toFixed(0)} ms`));
+      player.on('error', (e) => note(`error ${e.path}: ${e.message}`));
+      player.on('warn', (e) => note(`warn  ${e.path}: ${e.message}`));
+      player.on('tier', (t) => {
+        $('tierOut').textContent = `tier: ${t}`;
+        note(`tier ${t}`);
+      });
+      $('tier').value = forced ?? '';
+      $('tier').onchange = () => {
+        const url = new URL(location.href);
+        if ($('tier').value) url.searchParams.set('tier', $('tier').value);
+        else url.searchParams.delete('tier');
+        location.href = url.href;
+      };
+
+      // The scene's name, note and controls, read back from the player's params.
+      function show(i) {
+        const s = SCENES[i];
+        $('title').textContent = s.title;
+        $('note').textContent = s.note;
+        $('counter').textContent = `${i + 1} / ${SCENES.length}`;
+        document.title = `${s.title} · Flecker showcase`;
+        const controls = $('controls');
+        controls.replaceChildren();
+        for (const [label, min, max, step, ...paths] of s.controls) {
+          // min null: a colour; 'text': a string param, applied on change (it rebuilds).
+          const kind = min === null ? 'color' : min === 'text' ? 'text' : 'range';
+          const id = `c-${paths[0].replaceAll('.', '-')}`;
+          const value = player.params.get(paths[0]);
+          if (value === undefined) continue;
+          const row = document.createElement('div');
+          row.className = kind === 'text' ? 'flex flex-col gap-2 col-span-2' : 'flex flex-col gap-2';
+          row.innerHTML = `
+            <div class="flex justify-between items-baseline">
+              <label for="${id}" class="text-sm font-semibold">${label}</label>
+              <output for="${id}" class="text-sm fg-neutral-11 tabular-nums"></output>
+            </div>
+            <input id="${id}" type="${kind}" class="w-full" />`;
+          const input = row.querySelector('input');
+          const out = row.querySelector('output');
+          if (kind === 'range') Object.assign(input, { min, max, step });
+          input.value = String(value);
+          if (kind !== 'text') out.textContent = String(value);
+          input[kind === 'text' ? 'onchange' : 'oninput'] = () => {
+            if (kind !== 'text') out.textContent = input.value;
+            const v = kind === 'range' ? Number(input.value) : input.value;
+            for (const p of paths) player.params.set(p, v);
+          };
+          controls.append(row);
+        }
+      }
+      // Params exist once the first scene has compiled; until then, only the title.
+      show(shown);
+      player.on('ready', () => show(shown));
+
+      // Switching: the #hash is the one source of truth. A cover in the page's colour fades in
+      // over the canvas while the next scene loads and prepares (FR-062: the current one keeps
+      // drawing meanwhile), then fades out on the new one. Only the cover animates: animating
+      // the WebGL canvas's own opacity made swaps up to 8x slower in software GL. Reduced
+      // motion cuts straight across. A newer request wins.
+      const veil = $('veil');
+      const still = matchMedia('(prefers-reduced-motion: reduce)');
+      let fading = null;
+      const fade = (to, ms) => {
+        if (still.matches || typeof veil.animate !== 'function') return null;
+        const from = veil.hidden ? 0 : Number(getComputedStyle(veil).opacity);
+        veil.hidden = false;
+        fading?.cancel();
+        const anim = veil.animate({ opacity: [from, to] }, { duration: ms, easing: 'ease', fill: 'forwards' });
+        fading = anim;
+        // Once clear, take the cover out of the page so it costs nothing between swaps.
+        if (to === 0) anim.finished.then(() => { if (fading === anim) { anim.cancel(); veil.hidden = true; } }, () => {});
+        return anim;
+      };
+      let request = 0;
+      addEventListener('hashchange', async () => {
+        const i = indexOf(location.hash);
+        if (i === shown) return;
+        const mine = ++request;
+        note(`loading ${SCENES[i].src}`);
+        const out = fade(1, 260);
+        const next = await fetchScene(SCENES[i].src);
+        await out?.finished.catch(() => {});
+        if (mine !== request) return;
+        await player.setScene(next);
+        if (mine !== request) return;
+        shown = i;
+        show(i);
+        fade(0, 520);
+        note(`swapped to ${next.name}`);
+      });
+      const go = (step) => {
+        const i = (indexOf(location.hash) + step + SCENES.length) % SCENES.length;
+        location.hash = SCENES[i].id;
+      };
+      $('prev').onclick = () => go(-1);
+      $('next').onclick = () => go(1);
+      addEventListener('keydown', (e) => {
+        if (e.target.closest?.('input, select, textarea')) return;
+        if (e.key === 'ArrowRight') go(1);
+        else if (e.key === 'ArrowLeft') go(-1);
+      });
+      // A quick horizontal swipe on a touch screen.
+      let touch = null;
+      $('stage').addEventListener('pointerdown', (e) => {
+        if (e.pointerType === 'touch') touch = { x: e.clientX, y: e.clientY, t: e.timeStamp };
+      });
+      $('stage').addEventListener('pointerup', (e) => {
+        if (!touch || e.pointerType !== 'touch') return;
+        const dx = e.clientX - touch.x;
+        const dy = e.clientY - touch.y;
+        if (Math.abs(dx) > 80 && Math.abs(dy) < Math.abs(dx) / 2 && e.timeStamp - touch.t < 600)
+          go(dx < 0 ? 1 : -1);
+        touch = null;
+      });
+
+      // Frames per second over the last second.
+      let count = 0;
+      let since = performance.now();
+      player.on('frame', () => {
+        count++;
+        const now = performance.now();
+        if (now - since >= 1000) {
+          $('fps').textContent = `${Math.round((count * 1000) / (now - since))} fps`;
+          count = 0;
+          since = now;
+        }
+      });
+    </script>
+  </body>
+</html>

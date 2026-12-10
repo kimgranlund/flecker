@@ -1,0 +1,60 @@
+{
+  "kind": "scene",
+  "version": 1,
+  "name": "demo/tint-sphere",
+  "seed": 1,
+  "particles": {
+    "main": {
+      "kind": "particles",
+      "count": {
+        "$tier": {
+          "low": 8000,
+          "medium": 15000,
+          "high": 25000
+        }
+      },
+      "attributes": {},
+      "position": [
+        {
+          "kind": "operator",
+          "name": "std/shape",
+          "params": {},
+          "children": {
+            "shape": {
+              "kind": "shape",
+              "name": "std/sphere",
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/scale",
+          "params": {
+            "of": "minSide",
+            "factor": 0.4
+          }
+        }
+      ]
+    }
+  },
+  "clock": {},
+  "passes": [
+    {
+      "kind": "pass",
+      "name": "std/draw",
+      "params": {},
+      "set": "main",
+      "look": {
+        "kind": "look",
+        "name": "demo/tint",
+        "params": {
+          "color": "#9ad1ff"
+        }
+      }
+    }
+  ],
+  "state": {},
+  "signals": {},
+  "plugins": ["demo/tint"]
+}

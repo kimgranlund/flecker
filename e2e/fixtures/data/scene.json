@@ -1,0 +1,60 @@
+{
+  "kind": "scene",
+  "version": 1,
+  "name": "acme/adapters",
+  "seed": 1,
+  "particles": {
+    "main": {
+      "kind": "particles",
+      "count": {
+        "$tier": {
+          "low": 400,
+          "medium": 800,
+          "high": 1200
+        }
+      },
+      "attributes": {},
+      "position": [
+        {
+          "kind": "operator",
+          "name": "std/shape",
+          "params": {},
+          "children": {
+            "shape": {
+              "kind": "shape",
+              "name": "std/sphere",
+              "params": {}
+            }
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/scale",
+          "params": {
+            "of": "minSide",
+            "factor": 0.4
+          }
+        }
+      ]
+    }
+  },
+  "clock": {},
+  "passes": [
+    {
+      "kind": "pass",
+      "name": "std/draw",
+      "params": {},
+      "set": "main",
+      "look": {
+        "kind": "look",
+        "name": "acme/tint",
+        "params": {
+          "color": "#00ff00"
+        }
+      }
+    }
+  ],
+  "state": {},
+  "signals": {},
+  "plugins": ["acme/tint"]
+}

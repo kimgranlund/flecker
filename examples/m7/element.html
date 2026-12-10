@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>&lt;flecker-player&gt; without a bundler</title>
+    <link rel="stylesheet" href="/vendor/nowind/nowind.min.css" />
+    <!--
+      NFR-023: no bundler and no framework. An import map points the bare names at the
+      packages' ESM files; on a CDN the URLs would be the CDN's, such as
+      https://cdn.jsdelivr.net/npm/@flecker/core@<version>/dist/index.js.
+    -->
+    <script type="importmap">
+      {
+        "imports": {
+          "@flecker/core": "/packages/core/dist/index.js",
+          "@flecker/std": "/packages/std/dist/index.js",
+          "@flecker/std/register": "/packages/std/dist/register.js",
+          "@flecker/element": "/packages/element/dist/index.js",
+          "@flecker/element/define": "/packages/element/dist/define.js"
+        }
+      }
+    </script>
+    <script type="module">
+      import { registry } from '@flecker/core';
+      import { registerStd } from '@flecker/std/register';
+      import { tint } from './tint.js';
+
+      // Plugins first, then the element: <flecker-player src> loads the scene by name.
+      registerStd(registry);
+      registry.register(tint);
+      await import('@flecker/element/define');
+    </script>
+  </head>
+  <body class="bg-neutral-1 fg-neutral-12">
+    <flecker-player
+      id="hero"
+      class="fixed inset-0"
+      src="reference-hero.json"
+      param-passes.2.look.alpha="0.4"
+      param-passes.2.look.color="#cfe8ff"
+    ></flecker-player>
+
+    <div class="fixed bottom-4 start-4 flex flex-col gap-3 p-5 w-96 rounded-lg border border-neutral-4 bg-neutral-a3 backdrop-blur-md">
+      <h2 class="text-lg font-semibold m-0">&lt;flecker-player&gt;</h2>
+      <p class="text-base fg-neutral-11 m-0">
+        A web component with a JSON <code>src</code> and <code>param-*</code> attributes, loaded
+        from an import map. <a href="index.html">Back to the showcase</a>.
+      </p>
+      <div class="flex flex-col gap-2">
+        <label for="alpha" class="text-sm font-semibold">param-passes.2.look.alpha</label>
+        <input id="alpha" type="range" min="0" max="1" step="0.05" value="0.4" class="w-full" />
+      </div>
+      <pre id="log" aria-live="polite" class="m-0 text-sm font-mono fg-neutral-11">starting…</pre>
+    </div>
+
+    <script type="module">
+      const el = document.getElementById('hero');
+      const log = document.getElementById('log');
+      const lines = [];
+      const note = (s) => {
+        lines.push(s);
+        log.textContent = lines.join('\n');
+      };
+      el.addEventListener('flecker-ready', () => note('ready'));
+      el.addEventListener('flecker-tier', (e) => note(`tier ${e.detail}`));
+      el.addEventListener('flecker-error', (e) => note(`error ${e.detail.path}: ${e.detail.message}`));
+      // Attributes are the element's API: the slider writes one.
+      document.getElementById('alpha').oninput = (e) =>
+        el.setAttribute('param-passes.2.look.alpha', e.target.value);
+    </script>
+  </body>
+</html>
