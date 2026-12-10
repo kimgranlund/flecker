@@ -2,7 +2,13 @@ import assert from 'node:assert/strict';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { test } from 'node:test';
-import { AGENTS_MAX_LINES, checkFrontDoor, namedPaths, routeCommands } from './front-door.mjs';
+import {
+  AGENTS_MAX_LINES,
+  checkFrontDoor,
+  namedPaths,
+  routeCommands,
+  SITE,
+} from './front-door.mjs';
 
 const root = new URL('../../', import.meta.url);
 const read = (p) => readFileSync(new URL(p, root), 'utf8');
@@ -80,4 +86,14 @@ test('pre-release wording fails once a package is published', () => {
 test('AGENTS.md over its line budget fails', () => {
   const long = `${real['AGENTS.md']}${'\n'.repeat(AGENTS_MAX_LINES)}`;
   assert.match(run({ ...real, 'AGENTS.md': long }).join('\n'), /AGENTS\.md: \d+ lines, over/);
+});
+
+test('README.md and llms.txt must link the docs site', () => {
+  for (const name of ['README.md', 'llms.txt']) {
+    const text = real[name].replaceAll(`](${SITE})`, '](https://example.invalid/)');
+    assert.match(
+      run({ ...real, [name]: text }).join('\n'),
+      new RegExp(`${name}: no link to the docs site`),
+    );
+  }
 });

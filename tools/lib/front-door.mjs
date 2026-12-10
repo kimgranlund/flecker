@@ -11,10 +11,13 @@
 //   file (tools/lib/guides.mjs `region`, the docs site's includes).
 // - a route in llms.txt whose commands differ from the README's "For agents" route.
 // - pre-release wording ("first release") once any package is no longer private.
+// - a README.md or llms.txt with no link to the docs site at SITE (FR-114).
 // - an AGENTS.md longer than AGENTS_MAX_LINES: history belongs in docs/04-plans/milestone-notes.md.
 import { region } from './guides.mjs';
 
 export const REPO = 'kimgranlund/flecker';
+/** The published docs site (ADR-0042), which README.md and llms.txt link. */
+export const SITE = 'https://kimgranlund.github.io/flecker/';
 /** The agent guide is read whole at the start of each session, so it has a budget. */
 export const AGENTS_MAX_LINES = 140;
 const RAW = new RegExp(`^https://raw\\.githubusercontent\\.com/${REPO}/main/(.+)$`);
@@ -107,6 +110,9 @@ export function checkFrontDoor({ texts, files, read, packages }) {
           );
       });
   }
+  for (const name of ['README.md', 'llms.txt'])
+    if (texts[name] !== undefined && !texts[name].includes(`](${SITE})`))
+      problems.push(`${name}: no link to the docs site ${SITE}`);
   const agents = texts['AGENTS.md'];
   if (agents !== undefined && agents.split('\n').length > AGENTS_MAX_LINES)
     problems.push(

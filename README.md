@@ -6,6 +6,9 @@ answer the pointer, written as plain data and run by one WebGL2 player.
 MIT licence. Before the first release: the packages are not on npm yet, so every route below
 starts from a clone.
 
+Docs, with the API reference, the plugin catalogue, the guides and every example running live:
+[kimgranlund.github.io/flecker](https://kimgranlund.github.io/flecker/).
+
 ## For agents
 
 1. Clone and build: `git clone https://github.com/kimgranlund/flecker.git && cd flecker && pnpm install && pnpm build`

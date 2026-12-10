@@ -7,7 +7,9 @@ quality tiers and fallbacks.
 
 <<< site/guides/vanilla.js#mount
 
-Start with the [getting started guide](guides/getting-started.html).
+Start with the [getting started guide](guides/getting-started.html). The source is
+[kimgranlund/flecker](https://github.com/kimgranlund/flecker) on GitHub: clone it to use
+Flecker, since the packages are not on npm.
 
 ## Packages
 
