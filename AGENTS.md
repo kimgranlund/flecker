@@ -16,13 +16,12 @@ The layers, from adapters to the WebGL2 backend: `docs/03-specs/architecture.md`
 
 ## Current state
 
-- **M0 – M11 done** (M11 Pointer physics, 2026-12-10: `std/spring`, ADR-0041). The packages
-  are private and unpublished.
+- **M0 – M12 done** (M12 First publish, 2026-12-10: the docs site live at
+  https://kimgranlund.github.io/flecker/, ADR-0042). The repository is public (one fresh commit; the earlier history
+  is kept in a private repository); the packages stay private and off npm.
   Work is on `main`, pushed to [kimgranlund/flecker](https://github.com/kimgranlund/flecker) only when asked; no PRs or hosted CI
-  ([ADR-0017](docs/06-decisions/ADR-0017-local-verification.md)).
-- **M12 First publish in progress** (`docs/04-plans/first-publish-plan.md`, ADR-0042): the
-  docs site on GitHub Pages; no npm publish. Tasks 1 – 5 done; the repository is public
-  (one fresh commit; the earlier history is kept in a private repository).
+  ([ADR-0017](docs/06-decisions/ADR-0017-local-verification.md)). Republish the site with
+  `node tools/publish-site.mjs --push` when it changes, after asking.
 - **Open:** Q-012 and Q-015, waiting on the deferred
   device traces (`docs/01-research/m6-device-traces.md`).
 - What each milestone built and where it is tested: `docs/04-plans/milestone-notes.md`.

@@ -1,6 +1,6 @@
 ---
 title: First publish plan — the docs site live on GitHub Pages (M12)
-status: active
+status: done
 updated: 2026-12-10
 owner: project lead
 related: [04-plans/milestones, 06-decisions/ADR-0042-docs-site-on-github-pages, 06-decisions/ADR-0039-name-flecker]
@@ -48,8 +48,8 @@ stay `private` and off npm.
 | 3 ✓ | Release audit before the repository goes public: nothing from the reference hero's site in the repository or its history (code, shaders, assets), and its name and code-level detail out of the published repository; the face photo's source and licence confirmed by the user (else a new photo is baked, or Portrait leaves the site and the gallery); licences of the fonts and Nowind noted; no secrets in history; one `PP_EDGE=1 pnpm verify` for NFR-020. Findings in `docs/01-research/release-audit.md` | NFR-020 | Every finding closed or accepted by the user. Done 2026-12-10 ([release audit](../01-research/release-audit.md)): the reference hero kept, its site's name and code-level notes removed; the face map published; Edge not claimed; the repository published as one fresh commit under the noreply address, to a new repository the user creates |
 | 4 ✓ | `tools/publish-site.mjs`: builds the site, runs the site checks, serves it under `/flecker/` and checks every page and example there, and with `--push` force-pushes `site/dist/` as the single commit of `gh-pages`; `--dry-run` stops before pushing. Tested in `tools/lib/` against a temporary git repository | FR-114 | The dry run passes; the test shows the branch holds one commit with exactly the site's files. Done 2026-12-10: the branch holds the site plus `.nojekyll` (Pages would otherwise run Jekyll), committed under this repository's own git identity; the page check also fails on any request outside `/flecker/` |
 | 5 ✓ | Front door: `README.md`, `llms.txt` and the site's home page link the live site; the clone route stays; `check:front` updated if it checks links | FR-096 | `pnpm check:front` passes. Done 2026-12-10: README.md and llms.txt link the site, and `check:front` now fails when either drops the link; the home page, being the site, links the repository and its clone route instead. Not pushed until task 6, so the public README links no dead site |
-| 6 | Publish, with the user: `tools/publish-site.mjs --push`; Pages source set to `gh-pages`; the live site checked | FR-114 | The live site's pages and examples load with no error in Chromium, Firefox and WebKit |
-| 7 | Close: milestone notes, `milestones.md`, `AGENTS.md` (repository public, site live) | — | Docs check; `pnpm verify` green |
+| 6 ✓ | Publish, with the user: `tools/publish-site.mjs --push`; Pages source set to `gh-pages`; the live site checked | FR-114 | The live site's pages and examples load with no error in Chromium, Firefox and WebKit. Done 2026-12-10: `gh-pages` pushed as one commit; pushing the branch turned Pages on with `gh-pages` as its source; at https://kimgranlund.github.io/flecker/ all 41 pages load with no error or failed request in the three browsers, and `e2e/m9-site.spec.ts` passes there (81 tests, `PP_SITE_URL` set to the live address) |
+| 7 ✓ | Close: milestone notes, `milestones.md`, `AGENTS.md` (repository public, site live) | — | Docs check; `pnpm verify` green. Done 2026-12-10 |
 
 ## Not in this plan
 - Publishing the packages to npm, and the package metadata, tarball checks and install route
