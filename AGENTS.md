@@ -21,7 +21,8 @@ The layers, from adapters to the WebGL2 backend: `docs/03-specs/architecture.md`
   Work is on `main`, pushed to [kimgranlund/flecker](https://github.com/kimgranlund/flecker) only when asked; no PRs or hosted CI
   ([ADR-0017](docs/06-decisions/ADR-0017-local-verification.md)).
 - **M12 First publish in progress** (`docs/04-plans/first-publish-plan.md`, ADR-0042): the
-  docs site on GitHub Pages and the repository public; no npm publish. Tasks 1 – 3 done.
+  docs site on GitHub Pages; no npm publish. Tasks 1 – 3 done; the repository is public
+  (one fresh commit; the earlier history is kept in a private repository).
 - **Open:** Q-012 and Q-015, waiting on the deferred
   device traces (`docs/01-research/m6-device-traces.md`).
 - What each milestone built and where it is tested: `docs/04-plans/milestone-notes.md`.

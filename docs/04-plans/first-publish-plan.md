@@ -19,14 +19,15 @@ related: [04-plans/milestones, 06-decisions/ADR-0042-docs-site-on-github-pages, 
 ## Goal
 Anyone can read Flecker's docs site at its GitHub Pages address: the API reference, the
 plugin catalogue, the guides and every live example, working as they do locally. People who
-want to use Flecker clone the repository, which becomes public with the site; the packages
+want to use Flecker clone the repository, which is public (2026-12-10); the packages
 stay `private` and off npm.
 
 ## What exists
 - The docs site builds to `site/dist/` with relative paths only, so it can live under
   `/flecker/`; nothing publishes it.
-- `kimgranlund/flecker` is a private repository; Pages is not set up on it. Pages on a private
-  repository needs a paid plan, so the repository goes public with the site.
+- `kimgranlund/flecker` went public on 2026-12-10 as a new repository holding one fresh
+  commit of the cleaned tree ([release audit](../01-research/release-audit.md)); the earlier
+  history is kept private as `kimgranlund/flecker-history`. Pages is not set up yet.
 - `README.md`, `llms.txt` and the getting-started guide route users through a clone; `pnpm
   check:front` holds that route (FR-096). It stays, with a link to the live site.
 - Not recorded anywhere: where the photo behind `examples/m7/face-map.png` came from and
@@ -47,7 +48,7 @@ stay `private` and off npm.
 | 3 ✓ | Release audit before the repository goes public: nothing from the reference hero's site in the repository or its history (code, shaders, assets), and its name and code-level detail out of the published repository; the face photo's source and licence confirmed by the user (else a new photo is baked, or Portrait leaves the site and the gallery); licences of the fonts and Nowind noted; no secrets in history; one `PP_EDGE=1 pnpm verify` for NFR-020. Findings in `docs/01-research/release-audit.md` | NFR-020 | Every finding closed or accepted by the user. Done 2026-12-10 ([release audit](../01-research/release-audit.md)): the reference hero kept, its site's name and code-level notes removed; the face map published; Edge not claimed; the repository published as one fresh commit under the noreply address, to a new repository the user creates |
 | 4 | `tools/publish-site.mjs`: builds the site, runs the site checks, serves it under `/flecker/` and checks every page and example there, and with `--push` force-pushes `site/dist/` as the single commit of `gh-pages`; `--dry-run` stops before pushing. Tested in `tools/lib/` against a temporary git repository | FR-114 | The dry run passes; the test shows the branch holds one commit with exactly the site's files |
 | 5 | Front door: `README.md`, `llms.txt` and the site's home page link the live site; the clone route stays; `check:front` updated if it checks links | FR-096 | `pnpm check:front` passes |
-| 6 | Publish, with the user: the user makes the repository public; `tools/publish-site.mjs --push`; Pages source set to `gh-pages`; the live site checked | FR-114 | The live site's pages and examples load with no error in Chromium, Firefox and WebKit |
+| 6 | Publish, with the user: `tools/publish-site.mjs --push`; Pages source set to `gh-pages`; the live site checked | FR-114 | The live site's pages and examples load with no error in Chromium, Firefox and WebKit |
 | 7 | Close: milestone notes, `milestones.md`, `AGENTS.md` (repository public, site live) | — | Docs check; `pnpm verify` green |
 
 ## Not in this plan
