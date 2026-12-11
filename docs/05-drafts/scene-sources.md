@@ -6,7 +6,9 @@ updated: 2026-12-10
 
 # Scene sources: meshes
 
-> Draft: not a commitment. Promote to a spec or withdraw within 60 days.
+> Promoted 2026-12-10: the [M13 mesh sources plan](../04-plans/mesh-sources-plan.md) and
+> [ADR-0043](../06-decisions/ADR-0043-mesh-sources.md) carry it from here; this sketch is
+> kept for its history.
 
 Images, SVG paths and text were built in M7 and M10 (`std/textPoints`, `std/imagePoints`,
 `std/pathPoints`; [ADR-0033](../06-decisions/ADR-0033-text-params-and-sampled-text.md),

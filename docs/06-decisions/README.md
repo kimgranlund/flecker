@@ -53,6 +53,7 @@ superseded ADRs stay, marked with the ADR that replaces them.
 | [0040](ADR-0040-front-door.md) | The README and llms.txt are a checked front door | accepted | 2026-12-10 |
 | [0041](ADR-0041-spring-simulation.md) | Pointer physics is one spring simulation with offset and velocity, integrated exactly | accepted | 2026-12-10 |
 | [0042](ADR-0042-docs-site-on-github-pages.md) | The docs site is published to GitHub Pages from a local build | accepted | 2026-12-10 |
+| [0043](ADR-0043-mesh-sources.md) | glTF meshes are loaded by std and sampled by area (amends ADR-0038) | accepted | 2026-12-10 |
 
 ## Writing a new ADR
 1. Copy [`_templates/adr.md`](../_templates/adr.md) to `ADR-NNNN-short-slug.md` (next number).

@@ -112,7 +112,7 @@ Priority: **M** = must (v1), **S** = should (v1 if time), **C** = could (later).
 | FR-096 | The repository's front door (`README.md`, `llms.txt`) SHOULD give agents one numbered route that runs as written, and a check in `pnpm verify` MUST fail when either, or the agent guide `AGENTS.md`, names a file that does not exist, when `AGENTS.md` is over its line budget, shows a code block that differs from its marked source region, gives a route whose commands differ from the other's, or keeps pre-release wording after a package is published. | S | `tools/lib/front-door.test.mjs`: the real files pass; a mutated copy fails each rule. | [ADR-0040](../06-decisions/ADR-0040-front-door.md) |
 
 ## 11. Showcase (100–109)
-Added with the [M7 showcase plan](../04-plans/showcase-plan.md) (approved 2026-12-08); FR-104 – FR-106 with the [M10 sources plan](../04-plans/sources-plan.md) (approved 2026-12-09).
+Added with the [M7 showcase plan](../04-plans/showcase-plan.md) (approved 2026-12-08); FR-104 – FR-106 with the [M10 sources plan](../04-plans/sources-plan.md) (approved 2026-12-09); FR-107 – FR-109 with the [M13 mesh sources plan](../04-plans/mesh-sources-plan.md) (approved 2026-12-10).
 
 | ID | Requirement | Pri | Acceptance | Spec |
 |---|---|---|---|---|
@@ -123,6 +123,9 @@ Added with the [M7 showcase plan](../04-plans/showcase-plan.md) (approved 2026-1
 | FR-104 | Particle positions SHOULD be sampled from a PNG, JPG or SVG image by brightness or coverage; the same image, params and seed MUST give the same points. | S | Unit tests of the sampler; position capture matches across two loads; e2e: every point lies on a pixel that passes the threshold. | [plugin-api](../03-specs/plugin-api.md) |
 | FR-105 | Particle positions SHOULD be laid along SVG path outlines, evenly by length, with each particle's position along the drawing available to the scene. | S | Unit tests cover every path command; points lie within `jitter` of the path; the same in every engine and in Node. | [plugin-api](../03-specs/plugin-api.md) |
 | FR-106 | A scene's image and SVG sources MUST be loadable before it is prepared, and a source that fails to load MUST give an `error` event with its scene path while `ready` still fires once. | M | e2e: a missing file and an unsupported SVG element each give one error with the path, and `ready` fires once. | [plugin-api](../03-specs/plugin-api.md) |
+| FR-107 | Particle positions SHOULD be sampled from a glTF mesh's surface, evenly by area; the same mesh, params and seed MUST give the same points. | S | Unit tests: a two-triangle mesh with a known area split; every point within 1e-5 of a triangle; the same seed gives the same points; positions captured across two loads match. | [ADR-0043](../06-decisions/ADR-0043-mesh-sources.md) |
+| FR-108 | A mesh source MUST be loadable by `loadSources`; a file that is missing, malformed or needs an unsupported glTF extension MUST give one `error` event with its scene path while `ready` still fires once. | M | e2e: a missing file, a truncated `.glb`, and one requiring `KHR_draco_mesh_compression`, each one `error` with its path; `ready` once. | [ADR-0043](../06-decisions/ADR-0043-mesh-sources.md) |
+| FR-109 | A set COULD morph from its incoming position into a mesh. | C | Positions captured at fixed times: the incoming shape at t = 0, on the mesh surface after `arrive`. | [ADR-0043](../06-decisions/ADR-0043-mesh-sources.md) |
 
 ## 12. Docs site (110–119)
 Added with the [M9 docs-site plan](../04-plans/docs-site-plan.md) (approved 2026-12-08).

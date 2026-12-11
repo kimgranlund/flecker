@@ -99,12 +99,13 @@ not listed here, it does not exist yet — add the row when you add the file.
 | [sources-plan.md](04-plans/sources-plan.md) | M10: particles sampled from images and laid along SVG paths |
 | [pointer-physics-plan.md](04-plans/pointer-physics-plan.md) | M11: springs with inertia, a wake along the pointer's path, and seeded masses |
 | [first-publish-plan.md](04-plans/first-publish-plan.md) | M12: the docs site on GitHub Pages and the repository public |
+| [mesh-sources-plan.md](04-plans/mesh-sources-plan.md) | M13: particles sampled from the surface of glTF meshes |
 
 ### 05 · Drafts
 | Doc | Idea |
 |---|---|
 | [webgpu-backend.md](05-drafts/webgpu-backend.md) | How a second backend would slot in |
-| [scene-sources.md](05-drafts/scene-sources.md) | Particles sampled from meshes (images, SVG and text are built) |
+| [scene-sources.md](05-drafts/scene-sources.md) | Particles sampled from meshes: promoted to the M13 plan and ADR-0043 |
 | [authoring-studio.md](05-drafts/authoring-studio.md) | A visual editor built on the runtime |
 
 ### 06 · Decisions
