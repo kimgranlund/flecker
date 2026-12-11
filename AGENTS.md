@@ -16,9 +16,9 @@ The layers, from adapters to the WebGL2 backend: `docs/03-specs/architecture.md`
 
 ## Current state
 
-- **M0 – M13 done** (M12 First publish, 2026-12-10: the docs site live at
-  https://kimgranlund.github.io/flecker/, ADR-0042; M13 Mesh sources, 2026-12-10: particles
-  from glTF models, ADR-0043). The repository is public (one fresh commit; the earlier history
+- **M0 – M14 done** (M12 First publish, 2026-12-10: the docs site live at
+  https://kimgranlund.github.io/flecker/, ADR-0042; M13 Mesh sources and M14 Mesh shading,
+  2026-12-10: particles from glTF models, lit by a fixed light, ADR-0043, ADR-0044). The repository is public (one fresh commit; the earlier history
   is kept in a private repository); the packages stay private and off npm.
   Work is on `main`, pushed to [kimgranlund/flecker](https://github.com/kimgranlund/flecker) only when asked; no PRs or hosted CI
   ([ADR-0017](docs/06-decisions/ADR-0017-local-verification.md)). Republish the site with

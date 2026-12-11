@@ -1,6 +1,6 @@
 ---
 title: Mesh shading plan — a fixed light on a turning model (M14)
-status: active
+status: done
 updated: 2026-12-10
 owner: project lead
 related: [04-plans/milestones, 04-plans/mesh-sources-plan, 06-decisions/ADR-0044-normals-in-extra, 06-decisions/ADR-0043-mesh-sources]
@@ -49,7 +49,7 @@ follow-up ADR-0043 named ("a look that shades by the normal").
 | 4 ✓ | `std/mesh` writes `x.normal`; `std/rotate` turns it | FR-046 | e2e: the captured normal after `rotate` is the rotated mesh normal Done 2026-12-10: `mesh` declares `normals` with a default `meshNormals()` (zeros), 1.54 KB; `x.normal = mix(x.normal, normals, e)`. `e2e/m14-light.spec.ts`: unit normals (to 1e-3: SwiftShader), rotation keeping each normal's dot product with its point, growth from zero while landing, no error without normals |
 | 5 ✓ | `std/light` (`direction`, `ambient`, `wrap`), each param described | FR-047 | Vitest compiles it; e2e: at two turns of the model, each particle's shade is its turned normal against the fixed direction, and it changes between them Done 2026-12-10: 478 B; shade `ambient + (1 − ambient) · clamp((n·d + wrap·|n|) / (1 + wrap))`, so a landing particle brightens as it comes. The acceptance first read "constant as the model turns", which a fixed light contradicts; corrected in FR-047 |
 | 6 ✓ | Seashell and example 17 lit; size-limits, registration, the catalogue at 68 plugins; the `particle-scene` loop | FR-100, FR-112 | `check-scene` in three browsers; the project lead has seen it Done 2026-12-10: Seashell lit from the upper left (`direction` [-0.5, 0.6, 0.6], `ambient` 0.12, `wrap` 0.35), its panel with Ambient and Wrap and the swatches Shadow, Middle, Lit; 5.4 – 5.5% lit in Chromium, Firefox and WebKit; the register bundle 15.44 of 16 KB. The project lead kept the first values |
-| 7 | Close: specs, notes, `milestones.md`, `AGENTS.md`; republish the site, after asking | — | `pnpm verify` green |
+| 7 ✓ | Close: specs, notes, `milestones.md`, `AGENTS.md`; republish the site, after asking | — | `pnpm verify` green Done 2026-12-10: `plugin-api` and `scene-api` (the `light` row), traceability, the milestone notes, `milestones.md`, `AGENTS.md`. The site republish waits for the project lead's go |
 
 ## Risks
 - Operators that bend a surface leave the normal as it was (ADR-0044); documented, not fixed.
