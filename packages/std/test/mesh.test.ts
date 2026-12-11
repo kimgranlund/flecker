@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
+  meshStream,
   packNormal,
   prepareMesh,
   readGltf,
@@ -279,6 +280,41 @@ describe('prepareMesh and sampleMesh (FR-107, ADR-0043)', () => {
   });
 });
 
+describe('meshStream and normals (FR-046, ADR-0044)', () => {
+  // Three triangles facing +z, +x and a slant, so every normal differs.
+  const world = new Float32Array([
+    0, 0, 0, 1, 0, 0, 0, 1, 0, 2, 0, 0, 2, 1, 0, 2, 0, 1, 0, 0, 2, 1, 0, 2, 0, 1, 3,
+  ]);
+
+  it('gives the unit normal of each pick with size 3, the one size 4 packs', () => {
+    const mesh = prepareMesh(world);
+    const pts = sampleMesh(mesh, 3000, meshStream('/a.glb', 1));
+    const nrm = sampleMesh(mesh, 3000, meshStream('/a.glb', 1), 3);
+    expect(nrm.length).toBe(9000);
+    const seen = new Set<string>();
+    for (let p = 0; p < 3000; p++) {
+      const n = [nrm[p * 3], nrm[p * 3 + 1], nrm[p * 3 + 2]] as number[];
+      expect(Math.hypot(...n)).toBeCloseTo(1, 5);
+      const u = unpackNormal(pts[p * 4 + 3] as number);
+      for (let k = 0; k < 3; k++)
+        expect(Math.abs((u[k] as number) - (n[k] as number))).toBeLessThan(2e-3);
+      seen.add(n.map((v) => v.toFixed(2)).join());
+    }
+    expect(seen.size).toBe(3);
+  });
+
+  it('is the same stream for the same src and seed, another for either changed', () => {
+    const take = (r: () => number) => Array.from({ length: 5 }, r);
+    expect(take(meshStream('/a.glb', 1))).toEqual(take(meshStream('/a.glb', 1)));
+    expect(take(meshStream('/a.glb', 1))).not.toEqual(take(meshStream('/a.glb', 2)));
+    expect(take(meshStream('/a.glb', 1))).not.toEqual(take(meshStream('/b.glb', 1)));
+    for (const v of take(meshStream('/a.glb', 7))) {
+      expect(v).toBeGreaterThanOrEqual(0);
+      expect(v).toBeLessThan(1);
+    }
+  });
+});
+
 describe('loadMesh and the walk (FR-108, ADR-0043)', () => {
   const b64 = (b: Uint8Array) => btoa(String.fromCharCode(...b));
   const { json, bin } = model([...TRI]);
@@ -289,8 +325,9 @@ describe('loadMesh and the walk (FR-108, ADR-0043)', () => {
     const scene = {
       a: [ref('std/meshPoints', '/m.glb'), ref('std/meshPoints', '/m.glb')],
       b: { c: ref('std/meshPoints'), d: ref('std/imagePoints', '/i.png') },
+      e: ref('std/meshNormals', '/n.glb'),
     };
-    expect(findSources(scene).sort()).toEqual(['image /i.png', 'mesh /m.glb']);
+    expect(findSources(scene).sort()).toEqual(['image /i.png', 'mesh /m.glb', 'mesh /n.glb']);
   });
 
   it('reads a mesh from its URL, ready to sample', async () => {

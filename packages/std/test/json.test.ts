@@ -88,17 +88,22 @@ describe('JSON scenes (FR-063)', () => {
     }
   });
 
-  it('round-trips a mesh scene, with its shape and morph, to an identical IR (FR-107, FR-109)', () => {
+  it('round-trips a lit mesh scene, with its shape and morph, to an identical IR (FR-107, FR-109, FR-047)', () => {
     const reg = new Registry();
     registerStd(reg);
     const scene = defineScene({
       particles: {
         model: particles({
           count: 200,
-          attributes: { surface: std.meshPoints({ src: 'model.glb' }) },
+          attributes: {
+            surface: std.meshPoints({ src: 'model.glb', seed: 3 }),
+            normals: std.meshNormals({ src: 'model.glb', seed: 3 }),
+          },
           position: pipe(
             std.shape(std.sphere()),
             std.mesh({ morph: std.linear() }),
+            std.rotate({ spin: 0.2 }),
+            std.light({ direction: [1, 0, 0] }),
             std.scale(0.5),
           ),
         }),

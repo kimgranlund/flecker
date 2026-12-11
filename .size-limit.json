@@ -399,9 +399,25 @@
     "gzip": true
   },
   {
+    "name": "@flecker/std meshNormals (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ meshNormals }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
     "name": "@flecker/std mesh (NFR-011: min+gzip)",
     "path": "packages/std/dist/index.js",
     "import": "{ mesh }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std light (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ light }",
     "ignore": ["@flecker/core"],
     "limit": "2 KB",
     "gzip": true

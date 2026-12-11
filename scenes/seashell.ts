@@ -1,9 +1,10 @@
-// Seashell (M13 mesh sources, docs/04-plans/mesh-sources-plan.md task 6): an original spiral
-// seashell, examples/m7/seashell.glb from tools/make-mesh.mjs. A sphere of particles gathers
-// onto the shell's surface (`std/mesh`), which leans towards the viewer and turns slowly,
-// lighter towards its front. The pointer's path blows particles aside and a spring swings
-// them back (std/spring). The model is loaded with `loadSources` before the scene mounts
-// (ADR-0038, ADR-0043). An original scene.
+// Seashell (M13 mesh sources, docs/04-plans/mesh-sources-plan.md task 6; lit in M14,
+// docs/04-plans/mesh-shading-plan.md): an original spiral seashell, examples/m7/seashell.glb
+// from tools/make-mesh.mjs. A sphere of particles gathers onto the shell's surface
+// (`std/mesh`), which leans towards the viewer and turns slowly under a light from the upper
+// left that stays put (`std/light`, after `rotate`; ADR-0044). The pointer's path blows
+// particles aside and a spring swings them back (std/spring). The model is loaded with
+// `loadSources` before the scene mounts (ADR-0038, ADR-0043). An original scene.
 import {
   defineScene,
   draw,
@@ -18,7 +19,9 @@ import {
 import {
   backdrop,
   displace,
+  light,
   mesh,
+  meshNormals,
   meshPoints,
   pointerTrail,
   ramp,
@@ -31,13 +34,14 @@ import {
 
 /**
  * Seashell: particles on the surface of an original spiral shell, gathered from a sphere,
- * turning slowly, swept aside by the pointer and sprung back.
+ * turning slowly under a fixed light, swept aside by the pointer and sprung back.
  *
- * Params: `particles.shell.position.1.arrive` and `.stagger` (the gathering, s),
- * `particles.shell.position.1.depth` (the depth `x.life` spans), `particles.shell.position.2.x`
- * (lean) and `.spin` (rad/s), `particles.shell.position.0.radius` (the sphere it gathers
- * from), `particles.shell.position.3.factor` (size), `passes.0.layer.*`
- * (backdrop), `passes.1.look.from`, `.mid`, `.to`, `.alpha`, `.size`.
+ * Params: `particles.shell.position.0.radius` (the sphere it gathers from),
+ * `particles.shell.position.1.arrive` and `.stagger` (the gathering, s),
+ * `particles.shell.position.2.x` (lean) and `.spin` (rad/s),
+ * `particles.shell.position.3.direction`, `.ambient` and `.wrap` (the light),
+ * `particles.shell.position.4.factor` (size), `passes.0.layer.*` (backdrop),
+ * `passes.1.look.from` (shadow), `.mid`, `.to` (lit), `.alpha`, `.size`.
  *
  * @example
  * ```ts
@@ -52,11 +56,15 @@ const seashell = defineScene({
   particles: {
     shell: particles({
       count: tier({ low: 15_000, medium: 30_000, high: 50_000 }),
-      attributes: { surface: meshPoints({ src: 'seashell.glb' }) },
+      attributes: {
+        surface: meshPoints({ src: 'seashell.glb' }),
+        normals: meshNormals({ src: 'seashell.glb' }),
+      },
       position: pipe(
         shape(sphere(), { radius: 0.6 }),
         mesh({ arrive: 3, stagger: 1.5 }),
         rotate({ x: 0.35, spin: 0.15 }),
+        light({ direction: [-0.5, 0.6, 0.6], ambient: 0.12, wrap: 0.35 }),
         scale(0.55, { of: 'height' }),
         displace(state('shell'), { speedHighlight: 300 }),
       ),

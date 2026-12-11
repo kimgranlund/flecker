@@ -271,14 +271,32 @@ export function prepareMesh(world: Float32Array): Mesh {
 }
 
 /**
- * Seeded points on a mesh's surface, evenly by area (FR-107, ADR-0043): `count × 4` floats,
- * per particle `x, y, z` in mesh heights and its triangle's packed normal. A triangle is
- * drawn in proportion to its area through the table, then a point uniformly inside it. A
- * mesh of no area gives zeros.
+ * The stream a mesh's points are drawn from (ADR-0044): Mulberry32 seeded by an FNV-1a hash
+ * of `src` and `seed`, so `std/meshPoints` and `std/meshNormals` with the same `src` and
+ * `seed` pick the same triangles and points.
  */
-export function sampleMesh(mesh: Mesh, count: number, rng: Rng): Float32Array {
+export function meshStream(src: string, seed: number): Rng {
+  let a = 0x811c9dc5 ^ seed;
+  for (let i = 0; i < src.length; i++) a = Math.imul(a ^ src.charCodeAt(i), 0x01000193);
+  return () => {
+    a = (a + 0x6d2b79f5) | 0;
+    let t = a;
+    t = Math.imul(t ^ (t >>> 15), t | 1);
+    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+/**
+ * Seeded points on a mesh's surface, evenly by area (FR-107, ADR-0043). With `size` 4,
+ * `count × 4` floats: per particle `x, y, z` in mesh heights and its triangle's packed
+ * normal. With `size` 3, the same picks' unit normals instead (ADR-0044). A triangle is drawn
+ * in proportion to its area through the table, then a point uniformly inside it. A mesh of
+ * no area gives zeros.
+ */
+export function sampleMesh(mesh: Mesh, count: number, rng: Rng, size: 3 | 4 = 4): Float32Array {
   const { tris, normals, cdf } = mesh;
-  const out = new Float32Array(count * 4);
+  const out = new Float32Array(count * size);
   const total = cdf[cdf.length - 1] ?? 0;
   if (!(total > 0)) return out;
   for (let p = 0; p < count; p++) {
@@ -295,6 +313,10 @@ export function sampleMesh(mesh: Mesh, count: number, rng: Rng): Float32Array {
     if (s + t > 1) {
       s = 1 - s;
       t = 1 - t;
+    }
+    if (size === 3) {
+      out.set(normals.subarray(lo * 3, lo * 3 + 3), p * 3);
+      continue;
     }
     const o = lo * 9;
     for (let a = 0; a < 3; a++) {

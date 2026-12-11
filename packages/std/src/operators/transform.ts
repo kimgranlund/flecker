@@ -4,7 +4,7 @@ import { defineStdOperator } from '../std.js';
 
 /**
  * Rotate positions about the x, then y, then z axis (radians), plus a steady `spin` about y
- * in rad/s.
+ * in rad/s. Turns `x.normal` the same way, so `std/light` after it stays fixed (ADR-0044).
  *
  * @example
  * ```ts
@@ -26,9 +26,9 @@ export const rotate = /* @__PURE__ */ defineStdOperator({
   requires: [rotateX, rotateY, rotateZ],
   glsl: /* glsl */ `
 vec3 $fn(vec3 p, Attribs a, inout Extra x) {
-  vec3 q = $helper(rotateX)(p, $p.x);
-  q = $helper(rotateY)(q, $p.y + $p.spin * $time);
-  return $helper(rotateZ)(q, $p.z);
+  float y = $p.y + $p.spin * $time;
+  x.normal = $helper(rotateZ)($helper(rotateY)($helper(rotateX)(x.normal, $p.x), y), $p.z);
+  return $helper(rotateZ)($helper(rotateY)($helper(rotateX)(p, $p.x), y), $p.z);
 }`,
 });
 

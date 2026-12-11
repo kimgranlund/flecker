@@ -330,17 +330,21 @@ describe('Sources plugins compile (FR-104, FR-105, ADR-0038)', () => {
   });
 });
 
-describe('Mesh plugins compile (FR-107, FR-109, ADR-0043)', () => {
-  const { mesh, meshPoints, ramp, linear, shape, sphere, rotate } = std;
+describe('Mesh plugins compile (FR-107, FR-109, FR-046, FR-047, ADR-0043, ADR-0044)', () => {
+  const { mesh, meshPoints, meshNormals, light, ramp, linear, shape, sphere, rotate } = std;
   const scene = defineScene({
     particles: {
       model: particles({
         count: 300,
-        attributes: { surface: meshPoints({ src: '/a.glb' }) },
+        attributes: {
+          surface: meshPoints({ src: '/a.glb' }),
+          normals: meshNormals({ src: '/a.glb' }),
+        },
         position: pipe(
           shape(sphere()),
           mesh({ morph: linear() }),
           rotate({ spin: 0.2 }),
+          light({ ambient: 0.2 }),
           scale(0.5),
         ),
       }),
@@ -356,6 +360,10 @@ describe('Mesh plugins compile (FR-107, FR-109, ADR-0043)', () => {
       structural: true,
     });
     expect(r.params.has('particles.model.position.1.arrive')).toBe(true);
+    expect(r.params.has('particles.model.position.3.direction')).toBe(true);
+    expect(r.params.get('particles.model.attributes.normals.seed')).toMatchObject({
+      structural: true,
+    });
   });
 
   it('names the attribute a set leaves out, which the operator does not bundle (NFR-011)', () => {
