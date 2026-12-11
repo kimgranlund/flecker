@@ -19,8 +19,8 @@ Docs, with the API reference, the plugin catalogue, the guides and every example
    `docs/03-specs/runtime-lifecycle.md`.
 4. Build the reference: `pnpm site` writes the API reference, the plugin catalogue with every
    param, and the live examples to `site/dist/` (generated, not in git).
-5. Write a scene by starting from the nearest file in `site/examples/` (fifteen, from
-   `01-morphing-shapes.js` to `15-dandelion.js`), then mount it as shown under "Use it".
+5. Write a scene by starting from the nearest file in `site/examples/` (seventeen, from
+   `01-morphing-shapes.js` to `17-mesh.js`), then mount it as shown under "Use it".
 6. Check: `pnpm verify` runs every check (lint, types, unit tests, sizes, docs, three browsers);
    exit code 0 means all passed. For one gallery scene, `node tools/check-scene.mjs <id>` exits
    0 when it draws without errors in Chromium, Firefox and WebKit, 1 when it does not, and 2 on
@@ -127,7 +127,7 @@ All are private until the first release.
 | Package | Holds |
 |---|---|
 | `@flecker/core` | Scene API, compiler, runtime and WebGL2 backend; no dependencies, at most 35 KB gzipped |
-| `@flecker/std` | Standard plugins: shapes, operators, looks, signals, helpers and image and SVG sources |
+| `@flecker/std` | Standard plugins: shapes, operators, looks, signals, helpers, and image, SVG and glTF sources |
 | `@flecker/vanilla` | `mount(element, scene)` for plain pages |
 | `@flecker/element` | The `<flecker-player>` custom element |
 | `@flecker/react` | `<Stage>` and `usePlayer()` for React |
