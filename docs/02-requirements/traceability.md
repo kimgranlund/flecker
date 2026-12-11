@@ -33,6 +33,7 @@ change as any requirement, spec scope or milestone edit.
 | FR-042 | plugin-api | M3 (`depthPoint`, `flatPoint`), M5 (`glowPoint`) |
 | FR-043, FR-045 | color-and-blending, scene-api | M3 (sRGB per draw; present pass M5) |
 | FR-044 | pass-graph | M1 |
+| FR-046, FR-047 | [mesh shading plan](../04-plans/mesh-shading-plan.md), [ADR-0044](../06-decisions/ADR-0044-normals-in-extra.md) | M14 |
 | FR-050 – FR-055 | runtime-lifecycle | M1 |
 | FR-056 | quality-tiers | M5 |
 | FR-060, FR-061, FR-064 | params | M2; FR-060 literal lint on `@flecker/std` from M3 |

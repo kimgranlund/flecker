@@ -54,6 +54,7 @@ superseded ADRs stay, marked with the ADR that replaces them.
 | [0041](ADR-0041-spring-simulation.md) | Pointer physics is one spring simulation with offset and velocity, integrated exactly | accepted | 2026-12-10 |
 | [0042](ADR-0042-docs-site-on-github-pages.md) | The docs site is published to GitHub Pages from a local build | accepted | 2026-12-10 |
 | [0043](ADR-0043-mesh-sources.md) | glTF meshes are loaded by std and sampled by area (amends ADR-0038) | accepted | 2026-12-10 |
+| [0044](ADR-0044-normals-in-extra.md) | Particles carry a surface normal through the pipe (amends ADR-0043) | accepted | 2026-12-10 |
 
 ## Writing a new ADR
 1. Copy [`_templates/adr.md`](../_templates/adr.md) to `ADR-NNNN-short-slug.md` (next number).

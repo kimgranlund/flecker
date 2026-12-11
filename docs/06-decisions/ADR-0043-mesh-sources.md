@@ -22,6 +22,9 @@ related: [FR-107, FR-108, FR-109, FR-106, NFR-011, ADR-0038, ADR-0008, ADR-0002,
 > the packed normal in GLSL needs the constants 4095 and 4096, which Rule 4's literal lint
 > refuses; an exemption was not worth it for a first look. The normal stays in `w`, unread,
 > for the follow-up look that shades by it.
+>
+> Amended 2026-12-10 by [ADR-0044](ADR-0044-normals-in-extra.md): points are drawn from a
+> stream seeded by `src` and a `seed` param, so `std/meshNormals` gives the same points' normals.
 
 ## Context
 - M13 ([mesh sources plan](../04-plans/mesh-sources-plan.md)) samples particles from the

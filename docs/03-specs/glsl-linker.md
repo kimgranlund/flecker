@@ -37,7 +37,7 @@ Program sources for: draw(set, look) · density(set) · simulate(sim) · emitter
    `$phase(x)` inside an operator that declares phase `x` reads `uPhase_<set>_x`.
    Use a tokenizer, not regex on raw text, so comments and strings are safe.
 3. **Generate declarations** from param schemas: `struct S_shape_3 { float coils; ... }; uniform S_shape_3 u_shape_3;`
-4. **Attribute access.** Generate `struct Attribs { float index; <one field per attribute> }` and a `readAttribs()` that pulls from vertex attributes `in <type> a_<name>` and `gl_VertexID`, so chunks are stage-agnostic. Each simulation of the set adds `vec4 state_<name>` (input `a_state_<name>`). Every program of a set (draw, density, simulate, capture) is a vertex program over the set ([ADR-0024](../06-decisions/ADR-0024-state-buffers-signals-density.md)). `struct Extra { float intro; float highlight; float density; }` is fixed (ADR-0021, ADR-0024).
+4. **Attribute access.** Generate `struct Attribs { float index; <one field per attribute> }` and a `readAttribs()` that pulls from vertex attributes `in <type> a_<name>` and `gl_VertexID`, so chunks are stage-agnostic. Each simulation of the set adds `vec4 state_<name>` (input `a_state_<name>`). Every program of a set (draw, density, simulate, capture) is a vertex program over the set ([ADR-0024](../06-decisions/ADR-0024-state-buffers-signals-density.md)). `struct Extra { float intro; float highlight; float density; float life; vec3 normal; }` is fixed (ADR-0021, ADR-0024, ADR-0026, ADR-0044); `normal` is zero until an operator writes it and stays in the vertex stage.
 5. **Compose pipes** into `position_<set>(Attribs a, inout Extra x)` (world) and `screen_<set>(vec3 s, Attribs a, inout Extra x)` (clip stage, CSS px). Operators are `op_<i>`; children are `op_<i>_<child>_<j>`, with dispatchers `op_<i>_<child>(int i, …)` for `many` children.
 6. **Shape selection.**
    - *Compiled mode (default):* a `many` child (a `sequence`'s shapes) gets a dispatcher: an `if` chain over only the listed children, indexed by an `int` the operator passes (`$o.from`, `$o.to`). The index is uniform per draw, so branches stay coherent.
@@ -60,7 +60,7 @@ CSS px, origin at the canvas centre, y up.
 out float vDepth; out float vJitter; out vec4 vExtra;   // intro, highlight, density, life
 void main() {
   Attribs a = readAttribs();
-  Extra x = Extra(1.0, 0.0, 0.0, 0.0);
+  Extra x = Extra(1.0, 0.0, 0.0, 0.0, vec3(0.0));
   vec3 world = position_${set}(a, x);
   vec3 s = screen_${set}(world, a, x);                  // ortho: world xy is screen px
   vec4 clip = vec4(s.xy / (uView.xy * 0.5), 0.0, 1.0);
@@ -73,7 +73,7 @@ void main() {
 // draw fragment template
 void main() {
   vec2 coord = gl_PointCoord * 2.0 - 1.0;
-  vec4 c = look_color(vec2(coord.x, -coord.y), vDepth, vJitter, Extra(vExtra.x, vExtra.y, vExtra.z, vExtra.w));
+  vec4 c = look_color(vec2(coord.x, -coord.y), vDepth, vJitter, Extra(vExtra.x, vExtra.y, vExtra.z, vExtra.w, vec3(0.0)));   // no normal here
   outColor = pp_encode(c);   // sRGB per draw until the present pass (ADR-0007, M5)
 }
 ```
@@ -100,4 +100,5 @@ rename uniforms or attributes (the binder looks them up by name).
 - **Conventions:** instances are `<kind>_<index>` (`layer_0`), so `$fn` → `layer_0_disc`, structs `S_layer_0` / `u_layer_0`; helpers are `h_<scope>_<name>`. `$a.x` is only valid in operators. Enum params read as `int` indices.
 - **Built (M3):** `compile/particles.ts` links each set once: `struct Attribs` from the set's attributes, child dispatchers (`op_<i>_<child>(int i, …)` if-chains over only the listed refs), `$c`, `$o` and an operator's own `$phase`, `position_<set>()`/`clip_<set>()`, the `draw` vertex and fragment templates around a look's chunks, and the `capture` program. Every pass that draws a set includes the same `position_<set>()` (FR-017).
 - **Built (M4):** `screen_<set>()` replaces `clip_<set>()`; `Extra` has `density`; `$st.<child>` becomes `a.state_<name>` and `$s.<child>.<field>` the signal uniform `uSig_<key>_<field>` (arrays keep their length, so `.length()` bounds loops). The `simulate`, `density` and screen-stage `capture` templates share the set's vertex prelude. A set's simulation functions are linked into every program of the set; drivers drop what a program doesn't call.
+- **Built (M14):** `Extra.normal` (`vec3`, zero) in every program; the fragment stage rebuilds `Extra` from `vExtra` with a zero normal, since only operators use it (ADR-0044). Tested by compiling every program in `e2e/`.
 - **Not yet:** live mode (devtools, M8); minification, lint for unused helpers, `highp` and loop bounds.

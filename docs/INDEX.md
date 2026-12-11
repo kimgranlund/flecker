@@ -101,6 +101,7 @@ not listed here, it does not exist yet — add the row when you add the file.
 | [pointer-physics-plan.md](04-plans/pointer-physics-plan.md) | M11: springs with inertia, a wake along the pointer's path, and seeded masses |
 | [first-publish-plan.md](04-plans/first-publish-plan.md) | M12: the docs site on GitHub Pages and the repository public |
 | [mesh-sources-plan.md](04-plans/mesh-sources-plan.md) | M13: particles sampled from the surface of glTF meshes |
+| [mesh-shading-plan.md](04-plans/mesh-shading-plan.md) | M14: a fixed light on a turning mesh, through normals carried in the pipe |
 
 ### 05 · Drafts
 | Doc | Idea |

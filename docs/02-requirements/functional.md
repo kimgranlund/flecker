@@ -64,6 +64,8 @@ Priority: **M** = must (v1), **S** = should (v1 if time), **C** = could (later).
 | FR-043 | Colours MUST be authored in sRGB and handled by an explicit pipeline with premultiplied alpha (I-24). | M | Hex #5E8484 measures as #5E8484 on a flat swatch. | [color-and-blending](../03-specs/color-and-blending.md) |
 | FR-044 | A `raw` pass MUST give plugins direct GL access while staying in the graph and lifecycle. | M | Example raw pass. | [pass-graph](../03-specs/pass-graph.md) |
 | FR-045 | Default camera MUST be orthographic in CSS-pixel units; perspective MAY be opted into. | M | Shape radius in px matches spec. | [ADR-0005](../06-decisions/ADR-0005-css-pixel-units.md) |
+| FR-046 | A particle SHOULD carry a surface normal through its position pipe, turned by the operators that turn its position. | S | e2e: a test operator writes `x.normal` into the captured position; after `rotate` it equals the rotated mesh normal. | [ADR-0044](../06-decisions/ADR-0044-normals-in-extra.md) |
+| FR-047 | A set COULD be shaded by a light that stays fixed while the set turns. | C | e2e: the shade of the same particle is the same whichever way the model faces the light. | [ADR-0044](../06-decisions/ADR-0044-normals-in-extra.md) |
 
 ## 6. Page lifecycle (050–059)
 | ID | Requirement | Pri | Acceptance | Spec |

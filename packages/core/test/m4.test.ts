@@ -138,7 +138,7 @@ describe('simulations, signals, density (ADR-0024)', () => {
     expect(v).toContain('in vec4 a_state_scatter;');
     expect(v).toContain('vec4 state_scatter;');
     expect(v).toContain(
-      'struct Extra { float intro; float highlight; float density; float life; };',
+      'struct Extra { float intro; float highlight; float density; float life; vec3 normal; };',
     );
     expect(v).toContain('vec3 screen_main(vec3 s, Attribs a, inout Extra x) {');
     expect(v).toMatch(/x\.highlight = a\.state_scatter\.z;/);

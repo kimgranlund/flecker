@@ -921,7 +921,9 @@ function vertexBody(set: LinkedSet, scope: ProgramScope, src: SourceBuilder): vo
   src.add(set.position);
 }
 
-const EXTRA = 'struct Extra { float intro; float highlight; float density; float life; };';
+// `normal` stays in the vertex stage: the fragment stage rebuilds Extra with a zero normal (ADR-0044).
+const EXTRA =
+  'struct Extra { float intro; float highlight; float density; float life; vec3 normal; };';
 
 /** Compile a `draw` pass: the set's pipe plus the look's size and colour chunks (glsl-linker spec). */
 export function compileDraw(
@@ -1018,7 +1020,7 @@ export function compileDraw(
     [
       'void main() {',
       '  Attribs a = readAttribs();',
-      '  Extra x = Extra(1.0, 0.0, 0.0, 0.0);',
+      '  Extra x = Extra(1.0, 0.0, 0.0, 0.0, vec3(0.0));',
       `  vec3 world = position_${set.name}(a, x);`,
       `  vec3 s = screen_${set.name}(world, a, x);`,
       '  vec4 clip = vec4(s.xy / (uView.xy * 0.5), 0.0, 1.0);',
@@ -1047,7 +1049,7 @@ export function compileDraw(
     [
       'void main() {',
       '  vec2 coord = gl_PointCoord * 2.0 - 1.0;',
-      `  vec4 c = ${fn}(vec2(coord.x, -coord.y), vDepth, vJitter, Extra(vExtra.x, vExtra.y, vExtra.z, vExtra.w));`,
+      `  vec4 c = ${fn}(vec2(coord.x, -coord.y), vDepth, vJitter, Extra(vExtra.x, vExtra.y, vExtra.z, vExtra.w, vec3(0.0)));`,
       `  ${writeColor(ctx.linear, 'c')}`,
       '}',
     ].join('\n'),
@@ -1105,7 +1107,7 @@ export function compileCapture(
     [
       'void main() {',
       '  Attribs a = readAttribs();',
-      '  Extra x = Extra(1.0, 0.0, 0.0, 0.0);',
+      '  Extra x = Extra(1.0, 0.0, 0.0, 0.0, vec3(0.0));',
       `  vCapture = position_${set.name}(a, x);`,
       stage === 'screen' ? `  vCapture = screen_${set.name}(vCapture, a, x);` : '',
       '  gl_Position = vec4(0.0, 0.0, 0.0, 1.0);',
@@ -1169,7 +1171,7 @@ export function compileSimulate(
     [
       'void main() {',
       '  Attribs a = readAttribs();',
-      '  Extra x = Extra(1.0, 0.0, 0.0, 0.0);',
+      '  Extra x = Extra(1.0, 0.0, 0.0, 0.0, vec3(0.0));',
       `  vec3 world = position_${set.name}(a, x);`,
       `  vNext = ${sim.fn}(a.state_${sim.name}, a, world.xy, uDt);`,
       '  gl_Position = vec4(0.0, 0.0, 0.0, 1.0);',
@@ -1276,7 +1278,7 @@ export function compileDensity(
     [
       'void main() {',
       '  Attribs a = readAttribs();',
-      '  Extra x = Extra(1.0, 0.0, 0.0, 0.0);',
+      '  Extra x = Extra(1.0, 0.0, 0.0, 0.0, vec3(0.0));',
       `  vec3 s = screen_${set.name}(position_${set.name}(a, x), a, x);`,
       '  gl_Position = vec4(s.xy / (uView.xy * 0.5), 0.0, 1.0);',
       '  gl_PointSize = 1.0;',
