@@ -10,6 +10,12 @@ related: [FR-107, FR-108, FR-109, FR-106, NFR-011, ADR-0038, ADR-0008, ADR-0002,
 
 > Amends [ADR-0038](ADR-0038-sources-loaded-by-std.md): `loadSources` learns a third kind
 > of source. Everything ADR-0038 decided about loading, errors and Node holds.
+>
+> Note 2026-12-10 (the project lead, after the plan's tasks 2 and 3): the reader lives in an
+> entry of its own, `@flecker/std/sources/mesh`, which `loadSources` imports only when a
+> scene names a mesh. Its size-limit is 3 KB, not 2 KB: the reader and mesh preparation are
+> 2,000 B min+gzip before loading, and its errors keep their reasons (FR-108). NFR-011's
+> 2 KB still holds for each plugin.
 
 ## Context
 - M13 ([mesh sources plan](../04-plans/mesh-sources-plan.md)) samples particles from the

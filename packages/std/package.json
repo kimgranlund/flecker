@@ -21,6 +21,11 @@
       "types": "./dist/sources.d.ts",
       "import": "./dist/sources.js",
       "default": "./dist/sources.js"
+    },
+    "./sources/mesh": {
+      "types": "./dist/sources-mesh.d.ts",
+      "import": "./dist/sources-mesh.js",
+      "default": "./dist/sources-mesh.js"
     }
   },
   "files": [

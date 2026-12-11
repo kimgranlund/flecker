@@ -425,8 +425,16 @@
     "name": "@flecker/std/sources (loadSources, min+gzip)",
     "path": "packages/std/dist/sources.js",
     "import": "{ loadSources }",
-    "ignore": ["@flecker/core"],
+    "ignore": ["@flecker/core", "./sources-mesh.js"],
     "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std/sources/mesh (loadMesh, min+gzip; ADR-0043)",
+    "path": "packages/std/dist/sources-mesh.js",
+    "import": "{ loadMesh }",
+    "ignore": ["@flecker/core"],
+    "limit": "3 KB",
     "gzip": true
   }
 ]

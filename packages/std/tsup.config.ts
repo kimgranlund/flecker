@@ -1,7 +1,7 @@
 import { defineConfig } from 'tsup';
 
 export default defineConfig({
-  entry: ['src/index.ts', 'src/register.ts', 'src/sources.ts'],
+  entry: ['src/index.ts', 'src/register.ts', 'src/sources.ts', 'src/sources-mesh.ts'],
   // No shared chunks: each entry inlines what it uses (the sources cache meets on globalThis).
   splitting: false,
   format: ['esm'],
@@ -9,5 +9,6 @@ export default defineConfig({
   clean: true,
   target: 'es2022',
   sourcemap: true,
-  external: ['@flecker/core', '@flecker/std'],
+  // ./sources-mesh.js stays a dynamic import of its own entry (ADR-0043).
+  external: ['@flecker/core', '@flecker/std', './sources-mesh.js'],
 });

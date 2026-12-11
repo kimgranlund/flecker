@@ -1,7 +1,7 @@
 /**
- * Every source a scene names (ADR-0038): the `src` of each `std/imagePoints` and
- * `std/pathPoints` ref, found anywhere in a scene or a JSON scene, once each, as
- * `image <url>` or `path <url>` keys of the cache. Refs that keep the default (no `src`)
+ * Every source a scene names (ADR-0038, ADR-0043): the `src` of each `std/imagePoints`,
+ * `std/pathPoints` and `std/meshPoints` ref, found anywhere in a scene or a JSON scene, once
+ * each, as `image <url>`, `path <url>` or `mesh <url>` keys of the cache. Refs that keep the default (no `src`)
  * name nothing.
  */
 export function findSources(scene: unknown): string[] {
@@ -15,6 +15,7 @@ export function findSources(scene: unknown): string[] {
     if (typeof src === 'string' && src) {
       if (r.name === 'std/imagePoints') keys.add(`image ${src}`);
       else if (r.name === 'std/pathPoints') keys.add(`path ${src}`);
+      else if (r.name === 'std/meshPoints') keys.add(`mesh ${src}`);
     }
     for (const v of Object.values(o)) visit(v);
   };

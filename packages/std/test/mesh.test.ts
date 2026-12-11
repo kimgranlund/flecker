@@ -6,6 +6,8 @@ import {
   sampleMesh,
   unpackNormal,
 } from '../src/sources/mesh.js';
+import { findSources } from '../src/sources/walk.js';
+import { loadMesh } from '../src/sources-mesh.js';
 
 /** A small seeded generator, so tests do not depend on core's internals. */
 const seeded = (seed: number) => {
@@ -274,5 +276,40 @@ describe('prepareMesh and sampleMesh (FR-107, ADR-0043)', () => {
       expect(pts[p * 4] as number).toBeLessThan((t[3] as number) + 1e-5);
     const none = prepareMesh(new Float32Array([0, 0, 0, 1, 1, 1, 2, 2, 2]));
     expect(sampleMesh(none, 10, seeded(1)).every((v) => v === 0)).toBe(true);
+  });
+});
+
+describe('loadMesh and the walk (FR-108, ADR-0043)', () => {
+  const b64 = (b: Uint8Array) => btoa(String.fromCharCode(...b));
+  const { json, bin } = model([...TRI]);
+  const url = `data:model/gltf-binary;base64,${b64(glb(json, bin))}`;
+
+  it('finds each std/meshPoints src once, beside images and paths', () => {
+    const ref = (name: string, src?: string) => ({ name, params: src ? { src } : {} });
+    const scene = {
+      a: [ref('std/meshPoints', '/m.glb'), ref('std/meshPoints', '/m.glb')],
+      b: { c: ref('std/meshPoints'), d: ref('std/imagePoints', '/i.png') },
+    };
+    expect(findSources(scene).sort()).toEqual(['image /i.png', 'mesh /m.glb']);
+  });
+
+  it('reads a mesh from its URL, ready to sample', async () => {
+    const src = await loadMesh(url);
+    expect(src.error).toBeUndefined();
+    expect(src.mesh?.tris.length).toBe(9);
+    expect(src.mesh?.cdf[0]).toBeGreaterThan(0);
+  });
+
+  it('gives an error naming the URL for a file it cannot read, and never rejects', async () => {
+    const bad = `data:model/gltf-binary;base64,${b64(new Uint8Array([1, 2, 3]))}`;
+    expect((await loadMesh(bad)).error).toBe(`${bad}: glTF: not a glTF file`);
+    const draco = `data:model/gltf+json;base64,${b64(enc.encode(JSON.stringify({ ...json, extensionsRequired: ['KHR_draco_mesh_compression'] })))}`;
+    expect((await loadMesh(draco)).error).toMatch(/: glTF: needs KHR_draco_mesh_compression/);
+  });
+
+  it('gives a fetch error for a host it cannot reach (the HTTP status is checked in e2e)', async () => {
+    expect((await loadMesh('http://127.0.0.1:1/x.glb')).error).toMatch(
+      /^http:\/\/127\.0\.0\.1:1\/x\.glb: could not be fetched/,
+    );
   });
 });

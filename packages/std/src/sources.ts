@@ -1,4 +1,5 @@
-// @flecker/std/sources: loads the images and SVG files a scene's sources name (ADR-0038).
+// @flecker/std/sources: loads the images, SVG files and meshes a scene's sources name
+// (ADR-0038, ADR-0043). Meshes are read by @flecker/std/sources/mesh, imported on first need.
 import { type Source, SVG_PX, store } from './sources/cache.js';
 import { findSources } from './sources/walk.js';
 
@@ -116,9 +117,22 @@ async function path(url: string): Promise<Source> {
   return { d: ds.join(' '), viewBox: box };
 }
 
+/** Reads a mesh with @flecker/std/sources/mesh, loaded the first time a scene names one. */
+async function mesh(url: string): Promise<Source> {
+  let m: typeof import('./sources-mesh.js');
+  try {
+    m = await import('./sources-mesh.js');
+  } catch (e) {
+    throw new Error(
+      `${url}: @flecker/std/sources/mesh could not be loaded: ${(e as Error).message}`,
+    );
+  }
+  return m.loadMesh(url);
+}
+
 /**
- * Load every image and SVG file a scene's sources name, so `std/imagePoints` and
- * `std/pathPoints` can sample them (FR-106, ADR-0038). Each URL is fetched and decoded once
+ * Load every image, SVG file and glTF mesh a scene's sources name, so `std/imagePoints`,
+ * `std/pathPoints` and `std/meshPoints` can sample them (FR-106, FR-108, ADR-0038, ADR-0043). Each URL is fetched and decoded once
  * and kept for the page's life; one that failed is tried again on the next call. Takes a
  * scene or a JSON scene; await it before `mount` or `setScene`. Never rejects: it resolves
  * to the sources that failed, and the player reports each as an `error` with the
@@ -140,7 +154,7 @@ export async function loadSources(scene: unknown): Promise<SourceError[]> {
       let p = pending.get(key);
       if (!p) {
         const [kind, url] = [key.slice(0, key.indexOf(' ')), key.slice(key.indexOf(' ') + 1)];
-        p = (kind === 'image' ? image(url) : path(url))
+        p = (kind === 'image' ? image(url) : kind === 'mesh' ? mesh(url) : path(url))
           .catch((e: Error): Source => ({ error: e.message }))
           .then((s) => {
             sources.set(key, s);
