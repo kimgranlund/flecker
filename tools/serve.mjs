@@ -4,6 +4,8 @@
 // the device trace (examples/m7/trace.html); it then refuses dot-paths (.git, .env, .claude).
 // `.ts` files are served as JavaScript with their types stripped (Node's built-in
 // stripTypeScriptTypes), so demos can import scenes such as scenes/reference-hero.ts.
+// `/` redirects to the gallery (the repository root has no page), and a folder asked for
+// without its trailing slash is redirected to it, so the page's relative links resolve.
 import { createReadStream, readFileSync, statSync } from 'node:fs';
 import { createServer } from 'node:http';
 import { stripTypeScriptTypes } from 'node:module';
@@ -34,6 +36,10 @@ createServer((req, res) => {
   }
   const url = new URL(req.url ?? '/', 'http://localhost');
   const path = decodeURIComponent(url.pathname);
+  if (path === '/') {
+    res.writeHead(302, { location: '/examples/m7/' }).end();
+    return;
+  }
   if (lan && path.split('/').some((seg) => seg.startsWith('.'))) {
     res.writeHead(403).end();
     return;
@@ -44,7 +50,13 @@ createServer((req, res) => {
     return;
   }
   try {
-    if (statSync(file).isDirectory()) file = join(file, 'index.html');
+    if (statSync(file).isDirectory()) {
+      if (!path.endsWith('/')) {
+        res.writeHead(301, { location: `${path}/${url.search}` }).end();
+        return;
+      }
+      file = join(file, 'index.html');
+    }
     statSync(file);
   } catch {
     res.writeHead(404).end('not found');
