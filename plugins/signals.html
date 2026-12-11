@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Signals · Flecker</title>
+    <link rel="stylesheet" href="../nowind.min.css" />
+  </head>
+  <body class="bg-neutral-1 fg-neutral-12">
+    <header class="flex items-center gap-4 px-6 py-4 border-b border-neutral-4">
+      <a href="../index.html" class="no-underline text-base font-semibold fg-neutral-12">Flecker</a>
+      <span class="text-sm font-mono fg-neutral-11">docs</span>
+    </header>
+    <div class="grid grid-cols-12 gap-x-6 px-6">
+      <nav aria-label="Site" class="col-span-12 md:col-span-3 lg:col-span-2 pt-4 md:py-8">
+        <!-- A disclosure (Nowind's accordion pattern): open on wide screens, closed on phones. -->
+        <details id="site-nav">
+          <summary class="flex items-center justify-between gap-4 px-3 py-2 list-none cursor-pointer text-sm font-medium hover:fg-accent-1-11">
+            <span>Contents<span class="fg-neutral-11"> · Signals</span></span>
+            <i class="icon caret fg-neutral-11" aria-hidden="true"></i>
+          </summary>
+          <div class="flex flex-col gap-6 pt-4">
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Start</span>
+              <a href="../index.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Overview</a>
+              <a href="../guides/getting-started.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Getting started</a>
+              <a href="../guides/scenes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Scenes and JSON</a>
+              <a href="../guides/params.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Params, presets and keyframes</a>
+              <a href="../guides/plugins.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Writing a plugin</a>
+              <a href="../guides/devtools.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Devtools and posters</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Plugins</span>
+              <a href="../plugins/index.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">All plugins</a>
+              <a href="../plugins/shapes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Shapes</a>
+              <a href="../plugins/operators.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Operators</a>
+              <a href="../plugins/morphs.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Morphs</a>
+              <a href="../plugins/looks.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Looks</a>
+              <a href="../plugins/passes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Passes</a>
+              <a href="../plugins/layers.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Layers</a>
+              <a href="../plugins/signals.html" aria-current="page" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Signals</a>
+              <a href="../plugins/simulations.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Simulations</a>
+              <a href="../plugins/attributes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Attributes</a>
+              <a href="../plugins/helpers.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Helpers</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Examples</span>
+              <a href="../examples/index.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">All examples</a>
+              <a href="../examples/morphing-shapes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Morphing shapes</a>
+              <a href="../examples/straight-lines.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Straight-line morphs</a>
+              <a href="../examples/galaxy.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">A galaxy over a backdrop</a>
+              <a href="../examples/arrival.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Arrival</a>
+              <a href="../examples/density-glow.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Density glow</a>
+              <a href="../examples/pointer.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Pointer play</a>
+              <a href="../examples/currents.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Currents</a>
+              <a href="../examples/tide.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Tide</a>
+              <a href="../examples/attractors.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Strange attractors</a>
+              <a href="../examples/words.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Words</a>
+              <a href="../examples/your-own-operator.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Your own operator</a>
+              <a href="../examples/portrait.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Portrait</a>
+              <a href="../examples/image.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Image</a>
+              <a href="../examples/path.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Path</a>
+              <a href="../examples/dandelion.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Dandelion</a>
+              <a href="../examples/pointer-physics.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Pointer physics</a>
+              <a href="../examples/mesh.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Mesh</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">API</span>
+              <a href="../api/core.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/core</a>
+              <a href="../api/std.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/std</a>
+              <a href="../api/vanilla.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/vanilla</a>
+              <a href="../api/element.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/element</a>
+              <a href="../api/react.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/react</a>
+              <a href="../api/devtools.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/devtools</a>
+            </div>
+          </div>
+        </details>
+        <script>
+          // Before first paint: open on wide screens (Nowind's md breakpoint), closed on phones.
+          document.getElementById('site-nav').open = matchMedia('(min-width: 768px)').matches;
+        </script>
+      </nav>
+      <main id="content" class="col-span-12 md:col-span-9 lg:col-span-10 min-w-0 py-8">
+        <article class="flex flex-col gap-4 max-w-text">
+<h1 id="signals" class="text-4xl font-extrabold font-display tracking-tight">Signals</h1>
+<p class="text-lg fg-neutral-11">Inputs from the page, such as the pointer and scroll, as uniforms.</p>
+<div class="flex flex-wrap gap-2"><a href="../plugins/signals.html#drops" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">drops</a> <a href="../plugins/signals.html#pointer" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">pointer</a> <a href="../plugins/signals.html#pointerTrail" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">pointerTrail</a> <a href="../plugins/signals.html#scroll" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">scroll</a> <a href="../plugins/signals.html#viewport" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">viewport</a></div>
+<section id="drops" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h2 class="flex items-baseline gap-3 text-xl font-bold"><a href="#drops" class="no-underline font-mono fg-neutral-12">std/drops</a></h2>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">import { drops } from '@flecker/std';</code></pre>
+<p>Recent pointer drops for ripples: <code class="font-mono">points[size]</code> = (x, y in CSS px from the centre, age in
+seconds, strength). A press drops one of strength 1; a move drops one of <code class="font-mono">moveStrength</code>
+at most every <code class="font-mono">interval</code> seconds (0 turns move drops off). Unlike the other pointer
+signals it stays on for touch, where taps are deliberate and the listeners passive
+(ADR-0032); off under reduced motion (FR-034).</p>
+<div class="overflow-x-auto"><table class="w-full">
+<thead><tr><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Param</th><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Type</th><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Default</th><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Range</th><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Unit</th><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Description</th></tr></thead>
+<tbody><tr><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono whitespace-nowrap">size</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm">int <span class="text-xs font-mono fg-accent-1-11" title="Changing it recompiles the scene">structural</span></td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">8</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">1 – 32</td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm"></td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm min-w-60">Number of recent drops kept.</td></tr>
+<tr><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono whitespace-nowrap">interval</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm">float</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">0.25</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">≥ 0</td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm">s</td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm min-w-60">Shortest time between drops from pointer moves; 0 turns move drops off.</td></tr>
+<tr><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono whitespace-nowrap">moveStrength</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm">float</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">0.35</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">0 – 1</td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm"></td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm min-w-60">Strength of a drop made by moving the pointer; a press gives 1.</td></tr></tbody>
+</table></div>
+<ul class="flex flex-col gap-1 ps-6 list-disc text-sm"><li>uniforms </li></ul>
+<span class="text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Example</span>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">signals: { drops: drops({ size: 8 }) }</code></pre>
+<p class="text-sm fg-neutral-11">Live in: <a href="../examples/tide.html">Tide</a></p>
+<p class="text-sm fg-neutral-11">Reference: <a href="../api/std.html#drops"><code class="font-mono">@flecker/std › drops</code></a></p>
+</section>
+<section id="pointer" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h2 class="flex items-baseline gap-3 text-xl font-bold"><a href="#pointer" class="no-underline font-mono fg-neutral-12">std/pointer</a></h2>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">import { pointer } from '@flecker/std';</code></pre>
+<p>The pointer over the canvas (FR-033): <code class="font-mono">pos</code> in CSS px from the centre (y up), <code class="font-mono">down</code>
+(0 or 1) and <code class="font-mono">velocity</code> in px/s. CPU values <code class="font-mono">active</code> and <code class="font-mono">idleFor</code> (s). Only with a fine
+pointer and without reduced motion (FR-034).</p>
+<p class="text-sm fg-neutral-11">No params.</p>
+<ul class="flex flex-col gap-1 ps-6 list-disc text-sm"><li>uniforms </li></ul>
+<span class="text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Example</span>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">signals: { mouse: pointer() }</code></pre>
+<p class="text-sm fg-neutral-11">Live in: <a href="../examples/your-own-operator.html">Your own operator</a></p>
+<p class="text-sm fg-neutral-11">Reference: <a href="../api/std.html#pointer"><code class="font-mono">@flecker/std › pointer</code></a></p>
+</section>
+<section id="pointerTrail" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h2 class="flex items-baseline gap-3 text-xl font-bold"><a href="#pointerTrail" class="no-underline font-mono fg-neutral-12">std/pointerTrail</a></h2>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">import { pointerTrail } from '@flecker/std';</code></pre>
+<p>A ring buffer of recent pointer points (FR-033, FR-037): <code class="font-mono">points[size]</code> = (x, y in CSS px
+from the centre, strength × envelope, age in s). Strength is <code class="font-mono">min(speed² × speedGain, 1)</code>
+with speed in min-side units per <code class="font-mono">1/rate</code> s; each point lives <code class="font-mono">life</code> frames (at <code class="font-mono">rate</code> per
+second), rising over the first <code class="font-mono">rise</code> of its life. With <code class="font-mono">every</code> 0 it records at most one
+point a frame; with <code class="font-mono">every</code> &gt; 0 it records on that clock, placing each point along the
+frame's move, so the ring holds the same stretch of time at any frame rate (ADR-0041). CPU
+values: <code class="font-mono">idleFor</code> (s) drives <code class="font-mono">scatter</code>'s sleep, <code class="font-mono">lifetime</code> is <code class="font-mono">life</code> in seconds. Fine
+pointers only, not under reduced motion (FR-034).</p>
+<div class="overflow-x-auto"><table class="w-full">
+<thead><tr><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Param</th><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Type</th><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Default</th><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Range</th><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Unit</th><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Description</th></tr></thead>
+<tbody><tr><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono whitespace-nowrap">size</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm">int <span class="text-xs font-mono fg-accent-1-11" title="Changing it recompiles the scene">structural</span></td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">24</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">1 – 64</td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm"></td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm min-w-60">Number of trail points kept in the ring buffer.</td></tr>
+<tr><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono whitespace-nowrap">life</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm">float</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">100</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">≥ 1</td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm"></td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm min-w-60">Lifetime of each trail point, in frames at <code class="font-mono">rate</code>.</td></tr>
+<tr><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono whitespace-nowrap">rise</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm">float</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">0.3</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">0.01 – 0.99</td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm"></td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm min-w-60">Fraction of a point's life spent rising to full strength.</td></tr>
+<tr><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono whitespace-nowrap">speedGain</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm">float</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">10000</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">≥ 0</td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm"></td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm min-w-60">Multiplier on squared pointer speed that gives a point's strength.</td></tr>
+<tr><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono whitespace-nowrap">rate</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm">float</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">60</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">≥ 1</td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm"></td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm min-w-60">Frames per second that <code class="font-mono">life</code> and pointer speed are measured in.</td></tr>
+<tr><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono whitespace-nowrap">every</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm">float</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">0</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">≥ 0</td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm">s</td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm min-w-60">Seconds between recorded points; 0 records once a frame the pointer moves.</td></tr></tbody>
+</table></div>
+<ul class="flex flex-col gap-1 ps-6 list-disc text-sm"><li>uniforms </li></ul>
+<span class="text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Example</span>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">signals: { pointer: pointerTrail({ size: 24, life: 100 }) }</code></pre>
+<p class="text-sm fg-neutral-11">Live in: <a href="../examples/pointer.html">Pointer play</a>, <a href="../examples/currents.html">Currents</a>, <a href="../examples/portrait.html">Portrait</a>, <a href="../examples/dandelion.html">Dandelion</a>, <a href="../examples/pointer-physics.html">Pointer physics</a>, <a href="../examples/mesh.html">Mesh</a></p>
+<p class="text-sm fg-neutral-11">Reference: <a href="../api/std.html#pointerTrail"><code class="font-mono">@flecker/std › pointerTrail</code></a></p>
+</section>
+<section id="scroll" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h2 class="flex items-baseline gap-3 text-xl font-bold"><a href="#scroll" class="no-underline font-mono fg-neutral-12">std/scroll</a></h2>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">import { scroll } from '@flecker/std';</code></pre>
+<p>Scroll progress as the canvas crosses the viewport (FR-033): <code class="font-mono">progress</code> 0 (canvas below the
+fold) → 1 (scrolled past the top) and <code class="font-mono">velocity</code> in progress per second.</p>
+<p class="text-sm fg-neutral-11">No params.</p>
+<ul class="flex flex-col gap-1 ps-6 list-disc text-sm"><li>uniforms </li></ul>
+<span class="text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Example</span>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">signals: { scroll: scroll() }</code></pre>
+<p class="text-sm fg-neutral-11">Live in: <a href="../examples/your-own-operator.html">Your own operator</a></p>
+<p class="text-sm fg-neutral-11">Reference: <a href="../api/std.html#scroll"><code class="font-mono">@flecker/std › scroll</code></a></p>
+</section>
+<section id="viewport" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h2 class="flex items-baseline gap-3 text-xl font-bold"><a href="#viewport" class="no-underline font-mono fg-neutral-12">std/viewport</a></h2>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">import { viewport } from '@flecker/std';</code></pre>
+<p>The canvas size as a signal: <code class="font-mono">size</code> = (width, height, minSide, dpr), the same values as
+<code class="font-mono">$view</code> (FR-033).</p>
+<p class="text-sm fg-neutral-11">No params.</p>
+<ul class="flex flex-col gap-1 ps-6 list-disc text-sm"><li>uniforms </li></ul>
+<span class="text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Example</span>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">signals: { view: viewport() }</code></pre>
+<p class="text-sm fg-neutral-11">Live in: <a href="../examples/your-own-operator.html">Your own operator</a></p>
+<p class="text-sm fg-neutral-11">Reference: <a href="../api/std.html#viewport"><code class="font-mono">@flecker/std › viewport</code></a></p>
+</section>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

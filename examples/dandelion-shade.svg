@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+<title>A dandelion clock in tone: a soft sphere of seeds, its core and stem (original drawing for Flecker)</title>
+<defs><radialGradient id="head">
+<stop offset="0" stop-color="#9aa" stop-opacity="0.08"/>
+<stop offset="0.55" stop-color="#cdd" stop-opacity="0.18"/>
+<stop offset="0.86" stop-color="#fff" stop-opacity="0.7"/>
+<stop offset="1" stop-color="#fff" stop-opacity="0"/>
+</radialGradient></defs>
+<circle cx="50" cy="36" r="28" fill="url(#head)"/>
+<circle cx="50" cy="36" r="3.6" fill="#887"/>
+<path d="M50 39.5C51.5 58 44.5 76 47 99" fill="none" stroke="#786" stroke-width="0.9"/>
+</svg>

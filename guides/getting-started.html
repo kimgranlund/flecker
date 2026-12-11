@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Getting started · Flecker</title>
+    <link rel="stylesheet" href="../nowind.min.css" />
+    <script type="importmap">{"imports":{"@flecker/core":"../lib/core/index.js","@flecker/std":"../lib/std/index.js","@flecker/std/register":"../lib/std/register.js","@flecker/std/sources":"../lib/std/sources.js","@flecker/std/sources/mesh":"../lib/std/sources-mesh.js","@flecker/vanilla":"../lib/vanilla/index.js","@flecker/element":"../lib/element/index.js","@flecker/element/define":"../lib/element/define.js","@flecker/devtools":"../lib/devtools/index.js"}}</script>
+  </head>
+  <body class="bg-neutral-1 fg-neutral-12">
+    <header class="flex items-center gap-4 px-6 py-4 border-b border-neutral-4">
+      <a href="../index.html" class="no-underline text-base font-semibold fg-neutral-12">Flecker</a>
+      <span class="text-sm font-mono fg-neutral-11">docs</span>
+    </header>
+    <div class="grid grid-cols-12 gap-x-6 px-6">
+      <nav aria-label="Site" class="col-span-12 md:col-span-3 lg:col-span-2 pt-4 md:py-8">
+        <!-- A disclosure (Nowind's accordion pattern): open on wide screens, closed on phones. -->
+        <details id="site-nav">
+          <summary class="flex items-center justify-between gap-4 px-3 py-2 list-none cursor-pointer text-sm font-medium hover:fg-accent-1-11">
+            <span>Contents<span class="fg-neutral-11"> · Getting started</span></span>
+            <i class="icon caret fg-neutral-11" aria-hidden="true"></i>
+          </summary>
+          <div class="flex flex-col gap-6 pt-4">
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Start</span>
+              <a href="../index.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Overview</a>
+              <a href="../guides/getting-started.html" aria-current="page" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Getting started</a>
+              <a href="../guides/scenes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Scenes and JSON</a>
+              <a href="../guides/params.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Params, presets and keyframes</a>
+              <a href="../guides/plugins.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Writing a plugin</a>
+              <a href="../guides/devtools.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Devtools and posters</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Plugins</span>
+              <a href="../plugins/index.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">All plugins</a>
+              <a href="../plugins/shapes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Shapes</a>
+              <a href="../plugins/operators.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Operators</a>
+              <a href="../plugins/morphs.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Morphs</a>
+              <a href="../plugins/looks.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Looks</a>
+              <a href="../plugins/passes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Passes</a>
+              <a href="../plugins/layers.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Layers</a>
+              <a href="../plugins/signals.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Signals</a>
+              <a href="../plugins/simulations.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Simulations</a>
+              <a href="../plugins/attributes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Attributes</a>
+              <a href="../plugins/helpers.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Helpers</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Examples</span>
+              <a href="../examples/index.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">All examples</a>
+              <a href="../examples/morphing-shapes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Morphing shapes</a>
+              <a href="../examples/straight-lines.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Straight-line morphs</a>
+              <a href="../examples/galaxy.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">A galaxy over a backdrop</a>
+              <a href="../examples/arrival.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Arrival</a>
+              <a href="../examples/density-glow.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Density glow</a>
+              <a href="../examples/pointer.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Pointer play</a>
+              <a href="../examples/currents.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Currents</a>
+              <a href="../examples/tide.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Tide</a>
+              <a href="../examples/attractors.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Strange attractors</a>
+              <a href="../examples/words.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Words</a>
+              <a href="../examples/your-own-operator.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Your own operator</a>
+              <a href="../examples/portrait.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Portrait</a>
+              <a href="../examples/image.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Image</a>
+              <a href="../examples/path.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Path</a>
+              <a href="../examples/dandelion.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Dandelion</a>
+              <a href="../examples/pointer-physics.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Pointer physics</a>
+              <a href="../examples/mesh.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Mesh</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">API</span>
+              <a href="../api/core.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/core</a>
+              <a href="../api/std.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/std</a>
+              <a href="../api/vanilla.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/vanilla</a>
+              <a href="../api/element.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/element</a>
+              <a href="../api/react.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/react</a>
+              <a href="../api/devtools.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/devtools</a>
+            </div>
+          </div>
+        </details>
+        <script>
+          // Before first paint: open on wide screens (Nowind's md breakpoint), closed on phones.
+          document.getElementById('site-nav').open = matchMedia('(min-width: 768px)').matches;
+        </script>
+      </nav>
+      <main id="content" class="col-span-12 md:col-span-9 lg:col-span-10 min-w-0 py-8">
+        <article class="flex flex-col gap-4 max-w-text">
+<h1 id="getting-started" class="text-4xl font-extrabold font-display tracking-tight text-balance">Getting started</h1>
+<p>A player needs a scene and an element to fill. Every way of adding one to a page takes the
+same scene and gives you the same player; they differ only in who creates and destroys it.</p>
+<p>The packages are not on npm yet (their name is still open), so these pages load copies of
+the built packages through an import map. In your own project, point an import map at the
+files in each package's <code class="font-mono">dist/</code>, or let a bundler resolve <code class="font-mono">@flecker/*</code> from the workspace.</p>
+<h2 id="a-scene" class="text-xl font-bold font-display tracking-tight text-balance pt-4">A scene</h2>
+<p>A scene is data: sets of particles, each with a position pipeline, and passes that draw
+them. This one places 20,000 particles on a sphere, tilts and spins it, sizes it to the
+canvas, and draws each particle as a soft point.</p>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="js">const scene = defineScene({
+  name: 'guide/sphere',
+  particles: {
+    main: particles({
+      count: 20_000,
+      position: pipe(
+        shape(sphere()),
+        rotate({ x: 0.3, spin: 0.2 }),
+        scale(0.35, { of: 'minSide' }),
+      ),
+    }),
+  },
+  passes: [draw('main', depthPoint({ color: '#cfe8ff', size: 1.5 }))],
+});</code></pre>
+<p>The <a href="scenes.html">scenes guide</a> covers each part; the <a href="../plugins/index.html">plugin catalogue</a>
+lists every shape, operator and look.</p>
+<h2 id="plain-javascript" class="text-xl font-bold font-display tracking-tight text-balance pt-4">Plain JavaScript</h2>
+<p><code class="font-mono">mount</code> from <code class="font-mono">@flecker/vanilla</code> adds a canvas that fills the element and creates a player on it.
+The element needs a size; it is made <code class="font-mono">position: relative</code> if it is static.</p>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="js">const hero = mount(stage, scene);
+hero.player.on('error', (err) =&gt; console.warn(`${err.path}: ${err.message}`));
+hero.player.on('ready', () =&gt; stage.classList.add('is-ready'));</code></pre>
+<p>The player starts when the canvas is in view, pauses when it is not, follows the
+reduced-motion setting and recovers from a lost WebGL context. <code class="font-mono">ready</code> fires exactly once,
+also after a failure. Errors never throw into your code: they come as <code class="font-mono">error</code> events that
+name the part of the scene they are about, such as <code class="font-mono">passes.0.look.size</code>.</p>
+<p>Destroy it when the element goes away:</p>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="js">return () =&gt; hero.unmount();</code></pre>
+<figure class="flex flex-col gap-2 m-0"><div class="relative aspect-video w-full rounded-md overflow-hidden border border-neutral-4 bg-black" data-run="../guides/code/vanilla.js" data-state="idle"></div><figcaption class="text-sm fg-neutral-11"><span role="status" class="font-medium fg-neutral-12" data-run-status>Starts when it is in view</span> · runs <code>site/guides/vanilla.js</code></figcaption></figure>
+<h2 id="a-web-component" class="text-xl font-bold font-display tracking-tight text-balance pt-4">A web component</h2>
+<p><code class="font-mono">&lt;flecker-player&gt;</code> from <code class="font-mono">@flecker/element</code> loads a JSON scene from <code class="font-mono">src</code> and takes each param as a
+<code class="font-mono">param-&lt;path&gt;</code> attribute. A JSON scene names its plugins, so register them before the
+element is defined:</p>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="html">&lt;script type=&quot;module&quot;&gt;
+  import { registry } from '@flecker/core';
+  import { registerStd } from '@flecker/std/register';
+
+  // Register the plugins the JSON names, then define the element.
+  registerStd(registry);
+  await import('@flecker/element/define');
+&lt;/script&gt;</code></pre>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="html">&lt;flecker-player
+  src=&quot;rings.json&quot;
+  param-passes.0.look.color=&quot;#cfe8ff&quot;
+  style=&quot;position: fixed; inset: 0&quot;
+&gt;&lt;/flecker-player&gt;</code></pre>
+<figure class="flex flex-col gap-2 m-0"><iframe src="../guides/code/element.html" title="site/guides/element.html, running" loading="lazy" class="relative aspect-video w-full rounded-md overflow-hidden border border-neutral-4 bg-black block"></iframe><figcaption class="text-sm fg-neutral-11">Runs <code>site/guides/element.html</code>.</figcaption></figure>
+<p>The element sends <code class="font-mono">flecker-ready</code> and <code class="font-mono">flecker-error</code> events, and its <code class="font-mono">player</code> property is the player.</p>
+<h2 id="react" class="text-xl font-bold font-display tracking-tight text-balance pt-4">React</h2>
+<p><code class="font-mono">&lt;Stage&gt;</code> from <code class="font-mono">@flecker/react</code> renders the canvas and creates the player in an effect, so it is
+safe in a server render. A new <code class="font-mono">scene</code> object swaps scenes without a remount, and <code class="font-mono">params</code>
+are set in one batch when they change. Children reach the player with <code class="font-mono">usePlayer()</code>; the
+canvas fills the stage, so position them to show above it.</p>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="tsx">'use client';
+
+import { defineScene, draw, particles, pipe } from '@flecker/core';
+import { Stage, usePlayer } from '@flecker/react';
+import { depthPoint, rotate, scale, shape, sphere } from '@flecker/std';
+import { useState } from 'react';
+
+// A module-level scene: the same object on every render, so &lt;Stage&gt; keeps its player.
+const scene = defineScene({
+  name: 'guide/sphere',
+  particles: {
+    main: particles({
+      count: 20_000,
+      position: pipe(
+        shape(sphere()),
+        rotate({ x: 0.3, spin: 0.2 }),
+        scale(0.35, { of: 'minSide' }),
+      ),
+    }),
+  },
+  passes: [draw('main', depthPoint({ color: '#cfe8ff', size: 1.5 }))],
+});
+
+export function Hero() {
+  const [size, setSize] = useState(1.5);
+  const [ready, setReady] = useState(false);
+  return (
+    &lt;section style={{ position: 'relative', height: '70vh' }}&gt;
+      &lt;Stage
+        scene={scene}
+        params={{ 'passes.0.look.size': size }}
+        onReady={() =&gt; setReady(true)}
+        onError={(err) =&gt; console.warn(`${err.path}: ${err.message}`)}
+        style={{ position: 'absolute', inset: 0 }}
+      &gt;
+        &lt;PauseButton /&gt;
+      &lt;/Stage&gt;
+      &lt;input
+        type=&quot;range&quot;
+        min={0.5}
+        max={4}
+        step={0.5}
+        value={size}
+        onChange={(e) =&gt; setSize(Number(e.target.value))}
+        aria-label=&quot;Point size&quot;
+      /&gt;
+      &lt;output&gt;{ready ? 'ready' : 'starting'}&lt;/output&gt;
+    &lt;/section&gt;
+  );
+}
+
+// Children of &lt;Stage&gt; reach its player with usePlayer(). The canvas fills the stage, so
+// position them to show above it.
+function PauseButton() {
+  const player = usePlayer();
+  return (
+    &lt;button
+      type=&quot;button&quot;
+      onClick={() =&gt; player?.pause()}
+      style={{ position: 'absolute', top: 12, left: 12 }}
+    &gt;
+      Pause
+    &lt;/button&gt;
+  );
+}</code></pre>
+<p>This file is a page of the Next.js example in <code class="font-mono">examples/next/</code>, which the tests run. Make
+the scene once, outside the component: a new scene object on each render would swap the
+scene each time.</p><script type="module">
+  for (const stage of document.querySelectorAll('[data-run]')) {
+    const status = stage.parentElement.querySelector('[data-run-status]');
+    const show = (state, text) => {
+      stage.dataset.state = state;
+      status.textContent = text;
+    };
+    let cleanup = null;
+    let wanted = false;
+    let busy = false;
+    const sync = async () => {
+      if (busy) return;
+      busy = true;
+      try {
+        if (wanted && !cleanup) {
+          show('loading', 'Starting…');
+          const run = (await import(stage.dataset.run)).default;
+          cleanup = (await run(stage)) ?? (() => {});
+          show('ready', 'Running');
+        } else if (!wanted && cleanup) {
+          cleanup();
+          cleanup = null;
+          show('idle', 'Paused while out of view');
+        }
+      } catch (err) {
+        show('error', `Error: ${err.message}`);
+        return; // stays busy: one failure is enough to report
+      }
+      busy = false;
+      if (wanted !== !!cleanup) sync();
+    };
+    new IntersectionObserver(
+      (entries) => {
+        wanted = entries.at(-1).isIntersecting;
+        sync();
+      },
+      { rootMargin: '100px' },
+    ).observe(stage);
+  }
+</script>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

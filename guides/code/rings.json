@@ -1,0 +1,57 @@
+{
+  "kind": "scene",
+  "version": 1,
+  "name": "guide/rings",
+  "particles": {
+    "main": {
+      "kind": "particles",
+      "count": 12000,
+      "position": [
+        {
+          "kind": "operator",
+          "name": "std/shape",
+          "children": {
+            "shape": {
+              "kind": "shape",
+              "name": "std/shell",
+              "params": {
+                "coils": 3
+              }
+            }
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/rotate",
+          "params": {
+            "x": 0.5,
+            "spin": 0.15
+          }
+        },
+        {
+          "kind": "operator",
+          "name": "std/scale",
+          "params": {
+            "of": "minSide",
+            "factor": 0.32
+          }
+        }
+      ]
+    }
+  },
+  "passes": [
+    {
+      "kind": "pass",
+      "name": "std/draw",
+      "set": "main",
+      "look": {
+        "kind": "look",
+        "name": "std/flatPoint",
+        "params": {
+          "color": "#ffd59e",
+          "size": 1.4
+        }
+      }
+    }
+  ]
+}

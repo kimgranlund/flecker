@@ -1,0 +1,1056 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@flecker/core · Flecker</title>
+    <link rel="stylesheet" href="../nowind.min.css" />
+  </head>
+  <body class="bg-neutral-1 fg-neutral-12">
+    <header class="flex items-center gap-4 px-6 py-4 border-b border-neutral-4">
+      <a href="../index.html" class="no-underline text-base font-semibold fg-neutral-12">Flecker</a>
+      <span class="text-sm font-mono fg-neutral-11">docs</span>
+    </header>
+    <div class="grid grid-cols-12 gap-x-6 px-6">
+      <nav aria-label="Site" class="col-span-12 md:col-span-3 lg:col-span-2 pt-4 md:py-8">
+        <!-- A disclosure (Nowind's accordion pattern): open on wide screens, closed on phones. -->
+        <details id="site-nav">
+          <summary class="flex items-center justify-between gap-4 px-3 py-2 list-none cursor-pointer text-sm font-medium hover:fg-accent-1-11">
+            <span>Contents<span class="fg-neutral-11"> · @flecker/core</span></span>
+            <i class="icon caret fg-neutral-11" aria-hidden="true"></i>
+          </summary>
+          <div class="flex flex-col gap-6 pt-4">
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Start</span>
+              <a href="../index.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Overview</a>
+              <a href="../guides/getting-started.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Getting started</a>
+              <a href="../guides/scenes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Scenes and JSON</a>
+              <a href="../guides/params.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Params, presets and keyframes</a>
+              <a href="../guides/plugins.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Writing a plugin</a>
+              <a href="../guides/devtools.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Devtools and posters</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Plugins</span>
+              <a href="../plugins/index.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">All plugins</a>
+              <a href="../plugins/shapes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Shapes</a>
+              <a href="../plugins/operators.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Operators</a>
+              <a href="../plugins/morphs.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Morphs</a>
+              <a href="../plugins/looks.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Looks</a>
+              <a href="../plugins/passes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Passes</a>
+              <a href="../plugins/layers.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Layers</a>
+              <a href="../plugins/signals.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Signals</a>
+              <a href="../plugins/simulations.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Simulations</a>
+              <a href="../plugins/attributes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Attributes</a>
+              <a href="../plugins/helpers.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Helpers</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Examples</span>
+              <a href="../examples/index.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">All examples</a>
+              <a href="../examples/morphing-shapes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Morphing shapes</a>
+              <a href="../examples/straight-lines.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Straight-line morphs</a>
+              <a href="../examples/galaxy.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">A galaxy over a backdrop</a>
+              <a href="../examples/arrival.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Arrival</a>
+              <a href="../examples/density-glow.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Density glow</a>
+              <a href="../examples/pointer.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Pointer play</a>
+              <a href="../examples/currents.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Currents</a>
+              <a href="../examples/tide.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Tide</a>
+              <a href="../examples/attractors.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Strange attractors</a>
+              <a href="../examples/words.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Words</a>
+              <a href="../examples/your-own-operator.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Your own operator</a>
+              <a href="../examples/portrait.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Portrait</a>
+              <a href="../examples/image.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Image</a>
+              <a href="../examples/path.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Path</a>
+              <a href="../examples/dandelion.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Dandelion</a>
+              <a href="../examples/pointer-physics.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Pointer physics</a>
+              <a href="../examples/mesh.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Mesh</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">API</span>
+              <a href="../api/core.html" aria-current="page" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/core</a>
+              <a href="../api/std.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/std</a>
+              <a href="../api/vanilla.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/vanilla</a>
+              <a href="../api/element.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/element</a>
+              <a href="../api/react.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/react</a>
+              <a href="../api/devtools.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/devtools</a>
+            </div>
+          </div>
+        </details>
+        <script>
+          // Before first paint: open on wide screens (Nowind's md breakpoint), closed on phones.
+          document.getElementById('site-nav').open = matchMedia('(min-width: 768px)').matches;
+        </script>
+      </nav>
+      <main id="content" class="col-span-12 md:col-span-9 lg:col-span-10 min-w-0 py-8">
+        <article class="flex flex-col gap-4 max-w-text">
+<h1 id="flecker-core" class="text-4xl font-extrabold font-display tracking-tight">@flecker/core</h1>
+<p class="text-lg fg-neutral-11">Flecker core: scene API, compiler, runtime and WebGL2 backend.</p>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">import { … } from '@flecker/core';</code></pre>
+<nav aria-label="Functions" class="flex flex-col gap-2"><span class="text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Functions</span><div class="flex flex-wrap gap-2"><a href="#createPlayer" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">createPlayer</a> <a href="#defineAttribute" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">defineAttribute</a> <a href="#defineHelper" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">defineHelper</a> <a href="#defineLayer" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">defineLayer</a> <a href="#defineLook" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">defineLook</a> <a href="#defineMorph" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">defineMorph</a> <a href="#defineOperator" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">defineOperator</a> <a href="#definePass" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">definePass</a> <a href="#defineScene" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">defineScene</a> <a href="#defineShape" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">defineShape</a> <a href="#defineSignal" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">defineSignal</a> <a href="#defineSimulation" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">defineSimulation</a> <a href="#density" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">density</a> <a href="#draw" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">draw</a> <a href="#emitFrom" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">emitFrom</a> <a href="#loadScene" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">loadScene</a> <a href="#particles" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">particles</a> <a href="#pipe" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">pipe</a> <a href="#sceneToJSON" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">sceneToJSON</a> <a href="#screen" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">screen</a> <a href="#signal" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">signal</a> <a href="#simulate" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">simulate</a> <a href="#state" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">state</a> <a href="#tier" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">tier</a></div></nav>
+<nav aria-label="Values" class="flex flex-col gap-2"><span class="text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Values</span><div class="flex flex-wrap gap-2"><a href="#DEF" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">DEF</a> <a href="#halton" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">halton</a> <a href="#p" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">p</a> <a href="#random" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">random</a> <a href="#random2" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">random2</a> <a href="#registry" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">registry</a> <a href="#STD" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">STD</a> <a href="#unitVector" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">unitVector</a> <a href="#VERSION" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">VERSION</a></div></nav>
+<nav aria-label="Classes" class="flex flex-col gap-2"><span class="text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Classes</span><div class="flex flex-wrap gap-2"><a href="#Clock" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">Clock</a> <a href="#PlayerError" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">PlayerError</a> <a href="#Registry" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">Registry</a> <a href="#WebGL2Backend" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">WebGL2Backend</a></div></nav>
+<nav aria-label="Types" class="flex flex-col gap-2"><span class="text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Types</span><div class="flex flex-wrap gap-2"><a href="#AttributeIR" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">AttributeIR</a> <a href="#Backend" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">Backend</a> <a href="#BufferIR" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">BufferIR</a> <a href="#Capabilities" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">Capabilities</a> <a href="#IR" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">IR</a> <a href="#Issue" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">Issue</a> <a href="#Keyframe" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">Keyframe</a> <a href="#LoadSceneResult" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">LoadSceneResult</a> <a href="#ParamMap" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">ParamMap</a> <a href="#Params" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">Params</a> <a href="#PassIR" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">PassIR</a> <a href="#PhaseIR" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">PhaseIR</a> <a href="#Prepared" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">Prepared</a> <a href="#PrepareOptions" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">PrepareOptions</a> <a href="#PrepareStep" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">PrepareStep</a> <a href="#ProgramIR" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">ProgramIR</a> <a href="#RawPass" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">RawPass</a> <a href="#RegisterResult" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">RegisterResult</a> <a href="#Rng" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">Rng</a> <a href="#Scene" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">Scene</a> <a href="#SceneInput" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">SceneInput</a> <a href="#SceneJSON" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">SceneJSON</a> <a href="#SourceMapEntry" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">SourceMapEntry</a> <a href="#TierTable" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">TierTable</a> <a href="#Timeline" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">Timeline</a> <a href="#UniformIR" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">UniformIR</a> <a href="#UniformType" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">UniformType</a></div></nav>
+<h2 id="functions" class="text-2xl font-bold font-display tracking-tight pt-8">Functions</h2>
+<section id="createPlayer" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#createPlayer" class="no-underline font-mono fg-neutral-12">createPlayer</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function createPlayer&lt;M&gt;(
+  canvas: HTMLCanvasElement,
+  scene: SceneOf&lt;M&gt;,
+  options: PlayerOptions = {},
+): Player&lt;M&gt;</code></pre>
+<p>Create a player for <code class="font-mono">scene</code> on <code class="font-mono">canvas</code> (FR-001). Start-up runs after the current task,
+so listeners added right after this call see <code class="font-mono">ready</code>. Never throws: problems are
+reported as <code class="font-mono">error</code> events and the player falls back.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const player = createPlayer(canvas, scene, { reveal: { duration: 1 } });
+player.on('ready', (t) =&gt; console.log('ready at', t));</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/runtime/player.ts:100</code></p>
+</section>
+<section id="defineAttribute" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#defineAttribute" class="no-underline font-mono fg-neutral-12">defineAttribute</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function defineAttribute&lt;S extends ParamSchema = Record&lt;never, never&gt;&gt;(def: {
+  name: string;
+  size: 1 | 2 | 3 | 4;
+  params?: S;
+  generate: (count: number, rng: Rng, values: ValuesOf&lt;S&gt;) =&gt; Float32Array;
+  version?: number;
+  [STD]?: true;
+}): Factory&lt;'attribute', S&gt;</code></pre>
+<p>Define an attribute generator (FR-012): <code class="font-mono">size</code> floats per particle, filled from a seeded
+<code class="font-mono">rng</code>. Read in GLSL as <code class="font-mono">$a.&lt;name&gt;</code>, where the name is the key the set gives it.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const ramp = defineAttribute({
+  name: 'acme/ramp',
+  size: 1,
+  generate: (count) =&gt; Float32Array.from({ length: count }, (_, i) =&gt; i / count),
+});
+particles({ count: 1000, attributes: { t: ramp() }, position: pipe(...) });</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/attributes/define.ts:22</code></p>
+</section>
+<section id="defineHelper" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#defineHelper" class="no-underline font-mono fg-neutral-12">defineHelper</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function defineHelper(
+  def: Omit&lt;ChunkInput&lt;Record&lt;never, never&gt;&gt;, 'params'&gt;,
+): Factory&lt;'helper', Record&lt;never, never&gt;&gt;</code></pre>
+<p>Define a shared GLSL helper, included once however many chunks use it (FR-073).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const rotateY = defineHelper({ name: 'acme/rotateY', glsl: `vec3 $fn(vec3 p, float a) { float c = cos(a), s = sin(a); return vec3(c * p.x + s * p.z, p.y, -s * p.x + c * p.z); }` });</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:169</code></p>
+</section>
+<section id="defineLayer" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#defineLayer" class="no-underline font-mono fg-neutral-12">defineLayer</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function defineLayer&lt;S extends ParamSchema = Record&lt;never, never&gt;&gt;(
+  def: ChunkInput&lt;S&gt;,
+): Factory&lt;'layer', S&gt;</code></pre>
+<p>Define a layer for <code class="font-mono">screen()</code> passes: <code class="font-mono">vec4 $fn(vec2 p)</code>, where <code class="font-mono">p</code> is in CSS px from
+the canvas centre (y up) and the result is premultiplied linear colour.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const disc = defineLayer({
+  name: 'acme/disc',
+  params: { radius: p.float(80, { min: 0 }), color: p.color('#5E8484') },
+  glsl: `vec4 $fn(vec2 p) { float a = step(length(p), $p.radius); return vec4($p.color * a, a); }`,
+});</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:188</code></p>
+</section>
+<section id="defineLook" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#defineLook" class="no-underline font-mono fg-neutral-12">defineLook</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function defineLook&lt;S extends ParamSchema = Record&lt;never, never&gt;&gt;(def: {
+  name: string;
+  params?: S;
+  vertex: string;
+  fragment: string;
+  requires?: readonly HelperLike[];
+  version?: number;
+  [STD]?: true;
+}): Factory&lt;'look', S&gt;</code></pre>
+<p>Define a look for <code class="font-mono">draw</code> passes (plugin-api spec). <code class="font-mono">vertex</code> is
+<code class="font-mono">float $fn(vec3 world, Attribs a, Extra x, out float depth)</code> and returns the point size in
+CSS px; <code class="font-mono">fragment</code> is <code class="font-mono">vec4 $fn(vec2 coord, float depth, float jitter, Extra x)</code> and
+returns premultiplied linear colour, with <code class="font-mono">coord</code> −1…1 across the point.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const dot = defineLook({
+  name: 'acme/dot',
+  params: { size: p.float(3, { unit: 'px' }), color: p.color('#5E8484') },
+  vertex: `float $fn(vec3 world, Attribs a, Extra x, out float depth) { depth = 0.5; return $p.size; }`,
+  fragment: `vec4 $fn(vec2 c, float depth, float jitter, Extra x) { float m = step(dot(c, c), 1.0); return vec4($p.color * m, m); }`,
+});</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:149</code></p>
+</section>
+<section id="defineMorph" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#defineMorph" class="no-underline font-mono fg-neutral-12">defineMorph</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function defineMorph&lt;S extends ParamSchema = Record&lt;never, never&gt;&gt;(
+  def: ChunkInput&lt;S&gt;,
+): Factory&lt;'morph', S&gt;</code></pre>
+<p>Define a morph: <code class="font-mono">vec3 $fn(vec3 a, vec3 b, float k)</code> blends two positions as <code class="font-mono">k</code> goes 0→1
+(plugin-api spec). <code class="font-mono">sequence</code> takes one as its <code class="font-mono">morph</code> child.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const lerp = defineMorph({ name: 'acme/lerp', glsl: `vec3 $fn(vec3 a, vec3 b, float k) { return mix(a, b, k); }` });</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:127</code></p>
+</section>
+<section id="defineOperator" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#defineOperator" class="no-underline font-mono fg-neutral-12">defineOperator</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function defineOperator&lt;
+  S extends ParamSchema = Record&lt;never, never&gt;,
+  const C extends ChildSpecs = Record&lt;never, never&gt;,
+&gt;(
+  def: ChunkInput&lt;S&gt; &amp; {
+    stage?: 'world' | 'clip';
+    children?: C;
+    outputs?: Readonly&lt;Record&lt;string, 'float' | 'int'&gt;&gt;;
+    attributes?: Readonly&lt;Record&lt;string, Ref&lt;'attribute'&gt;&gt;&gt;;
+    hooks?: OperatorHooks&lt;ValuesOf&lt;S&gt;&gt;;
+  },
+): Factory&lt;'operator', S, C&gt;</code></pre>
+<p>Define an operator: <code class="font-mono">vec3 $fn(vec3 p, Attribs a, inout Extra x)</code>, applied in pipe order.
+It may hold child plugins (<code class="font-mono">$c.name(...)</code>), write per-frame <code class="font-mono">outputs</code> from <code class="font-mono">hooks.frame</code>
+(<code class="font-mono">$o.name</code>), add clock phases from <code class="font-mono">hooks.phases</code> and declare the attributes it reads
+(plugin-api spec, ADR-0021).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const lift = defineOperator({
+  name: 'acme/lift',
+  params: { by: p.float(10, { unit: 'px' }) },
+  glsl: `vec3 $fn(vec3 p, Attribs a, inout Extra x) { return p + vec3(0.0, $p.by, 0.0); }`,
+});
+pipe(shape(sphere()), lift({ by: 20 }));</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:98</code></p>
+</section>
+<section id="definePass" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#definePass" class="no-underline font-mono fg-neutral-12">definePass</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function definePass&lt;S extends ParamSchema = Record&lt;never, never&gt;, St = undefined&gt;(def: {
+  name: string;
+  params?: S;
+  hooks: RawPassHooks&lt;ValuesOf&lt;S&gt;, St&gt;;
+  version?: number;
+}): Factory&lt;'pass', S&gt;</code></pre>
+<p>Define a raw pass: direct GL access in <code class="font-mono">hooks</code> (FR-044, FR-070). GL resources made in
+<code class="font-mono">setup</code> are re-created after a context restore and released in <code class="font-mono">dispose</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const clear = definePass({
+  name: 'acme/clear',
+  params: { level: p.float(0.5, { min: 0, max: 1 }) },
+  hooks: {
+    execute: ({ gl, params }) =&gt; {
+      gl.clearColor(params.level, params.level, params.level, 1);
+      gl.clear(gl.COLOR_BUFFER_BIT);
+    },
+  },
+});</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:212</code></p>
+</section>
+<section id="defineScene" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#defineScene" class="no-underline font-mono fg-neutral-12">defineScene</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function defineScene&lt;
+  const Ps extends readonly PassRef[] = readonly [],
+  const Pt extends Readonly&lt;Record&lt;string, ParticleSet&gt;&gt; = Record&lt;never, never&gt;,
+  const St extends Readonly&lt;Record&lt;string, SimulateRef&gt;&gt; = Record&lt;never, never&gt;,
+  const Sg extends Readonly&lt;Record&lt;string, Ref&lt;'signal'&gt;&gt;&gt; = Record&lt;never, never&gt;,
+&gt;(input: SceneInput&lt;Ps, Pt, St, Sg&gt; = {}): Scene&lt;ParamMap&lt;Ps, Pt, St, Sg&gt;&gt;</code></pre>
+<p>Define a scene (scene-api spec). Param paths are typed from the passes you pass in.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const scene = defineScene({ clock: { startOffset: 4 }, passes: [screen(disc())] });
+player.params.set('passes.0.layers.0.radius', 40); // type-checked</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/scene.ts:140</code></p>
+</section>
+<section id="defineShape" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#defineShape" class="no-underline font-mono fg-neutral-12">defineShape</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function defineShape&lt;S extends ParamSchema = Record&lt;never, never&gt;&gt;(
+  def: ChunkInput&lt;S&gt;,
+): Factory&lt;'shape', S&gt;</code></pre>
+<p>Define a shape: <code class="font-mono">vec3 $fn(float r, float t, vec2 uv)</code> (plugin-api spec).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const ring = defineShape({
+  name: 'acme/ring',
+  params: { tilt: p.angle(20) },
+  glsl: `vec3 $fn(float r, float t, vec2 uv) { return vec3(r * cos(uv.x), r * sin(uv.x) * cos($p.tilt), 0.0); }`,
+});</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:76</code></p>
+</section>
+<section id="defineSignal" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#defineSignal" class="no-underline font-mono fg-neutral-12">defineSignal</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function defineSignal&lt;S extends ParamSchema = Record&lt;never, never&gt;, St = undefined&gt;(def: {
+  name: string;
+  params?: S;
+  uniforms: (values: ValuesOf&lt;S&gt;) =&gt; Readonly&lt;Record&lt;string, SignalField&gt;&gt;;
+  cpu?: Readonly&lt;Record&lt;string, number&gt;&gt;;
+  hooks?: SignalHooks&lt;ValuesOf&lt;S&gt;, St&gt;;
+  version?: number;
+  [STD]?: true;
+}): Factory&lt;'signal', S&gt;</code></pre>
+<p>Define a signal: page input turned into uniforms once per frame (FR-033, FR-035, signals
+spec). <code class="font-mono">uniforms</code> gives the layout from param values; <code class="font-mono">update</code> writes the arrays in place.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const level = defineSignal({
+  name: 'acme/level',
+  uniforms: () =&gt; ({ value: 'float' }),
+  hooks: { update: (_s, ctx, u) =&gt; { u.value[0] = Math.sin(ctx.elapsed); } },
+});</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:312</code></p>
+</section>
+<section id="defineSimulation" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#defineSimulation" class="no-underline font-mono fg-neutral-12">defineSimulation</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function defineSimulation&lt;
+  S extends ParamSchema = Record&lt;never, never&gt;,
+  const C extends ChildSpecs = Record&lt;never, never&gt;,
+&gt;(
+  def: ChunkInput&lt;S&gt; &amp; {
+    children?: C;
+    attributes?: Readonly&lt;Record&lt;string, Ref&lt;'attribute'&gt;&gt;&gt;;
+    hooks?: SimulationHooks&lt;ValuesOf&lt;S&gt;&gt;;
+  },
+): Factory&lt;'simulation', S, C&gt;</code></pre>
+<p>Define a simulation: per-particle <code class="font-mono">vec4</code> state updated every frame (FR-030, ADR-0024).
+<code class="font-mono">glsl</code> is <code class="font-mono">vec4 $fn(vec4 prev, Attribs a, vec2 s, float dt)</code>, where <code class="font-mono">s</code> is the particle's
+position in CSS px from the canvas centre and <code class="font-mono">dt</code> elapsed seconds. Attach it with
+<code class="font-mono">simulate(set, sim)</code> in <code class="font-mono">scene.state</code>; plugins read it through a <code class="font-mono">state(name)</code> child.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const fade = defineSimulation({
+  name: 'acme/fade',
+  params: { rate: p.float(1) },
+  glsl: `vec4 $fn(vec4 prev, Attribs a, vec2 s, float dt) { return prev * exp(-$p.rate * dt); }`,
+});</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:286</code></p>
+</section>
+<section id="density" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#density" class="no-underline font-mono fg-neutral-12">density</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function density(
+  set: string,
+  params: { size?: number; contribution?: number } = {},
+): DensityRef</code></pre>
+<p>Count a set's particles into a small additive target (pass-graph spec, FR-041). Draws of
+the set read it as <code class="font-mono">x.density</code>. Params live at <code class="font-mono">passes.&lt;i&gt;.size</code> and <code class="font-mono">passes.&lt;i&gt;.contribution</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">passes: [density('main', { contribution: 0.07 }), draw('main', depthPoint())]</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:262</code></p>
+</section>
+<section id="draw" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#draw" class="no-underline font-mono fg-neutral-12">draw</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function draw&lt;const L extends Ref&lt;'look'&gt;&gt;(set: string, look: L): DrawRef&lt;L&gt;</code></pre>
+<p>Draw a particle set as points with a look (pass-graph spec). Look params live at
+<code class="font-mono">passes.&lt;i&gt;.look.&lt;name&gt;</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">defineScene({ particles: { main }, passes: [draw('main', flatPoint({ color: '#5E8484' }))] });</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:389</code></p>
+</section>
+<section id="emitFrom" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#emitFrom" class="no-underline font-mono fg-neutral-12">emitFrom</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function emitFrom(set: string): Ref&lt;'operator', Record&lt;never, never&gt;&gt;</code></pre>
+<p>Start a pipe from another set's world-stage operators, run on this set's own attributes
+(FR-018, ADR-0026): the set lies on the source's shape and follows its params, but not
+its screen-stage operators such as <code class="font-mono">displace</code>. Must be first in the pipe.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">sparks: particles({ count: 4000, position: pipe(emitFrom('main'), drift()) })</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:416</code></p>
+</section>
+<section id="loadScene" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#loadScene" class="no-underline font-mono fg-neutral-12">loadScene</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function loadScene(
+  json: string | SceneJSON | unknown,
+  options: { registry?: Registry } = {},
+): LoadSceneResult</code></pre>
+<p>Load a scene from JSON text or parsed data (FR-063). Plugins are looked up by name in
+<code class="font-mono">registry</code> (default: the global one) when the scene compiles; names in <code class="font-mono">plugins</code> must
+already be registered. Never throws: problems come back as issues with dot paths.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">registerStd(registry);
+const r = loadScene(await (await fetch('/scenes/hero.json')).text());
+if (r.ok) player.setScene(r.scene);</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/json.ts:70</code></p>
+</section>
+<section id="particles" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#particles" class="no-underline font-mono fg-neutral-12">particles</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function particles&lt;
+  const Ops extends readonly Ref&lt;'operator'&gt;[],
+  const A extends Readonly&lt;Record&lt;string, Ref&lt;'attribute'&gt;&gt;&gt; = Record&lt;never, never&gt;,
+&gt;(set: { count: number; attributes?: A; position: Ops }): ParticleSet&lt;Ops, A&gt;</code></pre>
+<p>A particle set (FR-011): <code class="font-mono">count</code> particles, their attributes and a position pipe.
+Every set gets <code class="font-mono">uv</code> (Halton × 2π) and <code class="font-mono">jitter</code> (random) unless it names its own, and
+<code class="font-mono">index</code> is always available (scene-api spec).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const main = particles({ count: 70_000, position: pipe(shape(sphere()), scale(200)) });</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:443</code></p>
+</section>
+<section id="pipe" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#pipe" class="no-underline font-mono fg-neutral-12">pipe</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function pipe&lt;const Ops extends readonly Ref&lt;'operator'&gt;[]&gt;(...ops: Ops): Ops</code></pre>
+<p>A particle set's position pipe (FR-011): operators applied in order, each to the position
+the one before it made. The first is usually <code class="font-mono">shape</code> (or <code class="font-mono">emitFrom</code>).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">particles({ count: 20000, position: pipe(shape(sphere()), scale(240), repel(signal('pointer'))) })</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:429</code></p>
+</section>
+<section id="sceneToJSON" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#sceneToJSON" class="no-underline font-mono fg-neutral-12">sceneToJSON</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function sceneToJSON(scene: Scene&lt;unknown&gt;): SceneJSON</code></pre>
+<p>A scene as plain JSON data (FR-063): refs keep their names and values, <code class="font-mono">tier()</code> tables
+become <code class="font-mono">{ &quot;$tier&quot;: { low, medium, high } }</code>, and scene-local plugins become names.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const text = JSON.stringify(sceneToJSON(hero));</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/json.ts:38</code></p>
+</section>
+<section id="screen" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#screen" class="no-underline font-mono fg-neutral-12">screen</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function screen&lt;const L extends readonly LayerRef[]&gt;(...layers: L): ScreenRef&lt;L&gt;</code></pre>
+<p>A full-screen pass that composites <code class="font-mono">layer</code> plugins in order, later layers on top.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const scene = defineScene({ passes: [screen(disc(), disc({ radius: 20 }))] });</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:369</code></p>
+</section>
+<section id="signal" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#signal" class="no-underline font-mono fg-neutral-12">signal</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function signal(name: string): SignalRef</code></pre>
+<p>Refer to the scene signal <code class="font-mono">signals.&lt;name&gt;</code> from a plugin's <code class="font-mono">signal</code> child.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">scatter({ trail: signal('pointer') })</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:357</code></p>
+</section>
+<section id="simulate" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#simulate" class="no-underline font-mono fg-neutral-12">simulate</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function simulate&lt;const S extends Ref&lt;'simulation'&gt;&gt;(set: string, sim: S): SimulateRef&lt;S&gt;</code></pre>
+<p>Attach a simulation to a particle set (ADR-0024). Use it in <code class="font-mono">scene.state</code>; its params
+live at <code class="font-mono">state.&lt;name&gt;.&lt;param&gt;</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">defineScene({ state: { scatter: simulate('main', scatter({ trail: signal('pointer') })) } });</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:333</code></p>
+</section>
+<section id="state" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#state" class="no-underline font-mono fg-neutral-12">state</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function state(name: string): StateRef</code></pre>
+<p>Refer to the scene simulation <code class="font-mono">state.&lt;name&gt;</code> from a plugin's <code class="font-mono">state</code> child.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(shape(sphere()), displace({ by: state('scatter') }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/define.ts:345</code></p>
+</section>
+<section id="tier" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#tier" class="no-underline font-mono fg-neutral-12">tier</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function tier&lt;T&gt;(table: { low: T; medium: T; high: T }): T</code></pre>
+<p>A value that depends on the quality tier (FR-013, quality-tiers spec). Use it for a set's
+<code class="font-mono">count</code> or any plugin param; the compiler picks the entry for the player's tier, and a
+tier change recompiles with the new entry. Typed as <code class="font-mono">T</code> so it fits wherever <code class="font-mono">T</code> does.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">particles({ count: tier({ low: 25_000, medium: 45_000, high: 70_000 }), position })</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/tier.ts:23</code></p>
+</section>
+<h2 id="values" class="text-2xl font-bold font-display tracking-tight pt-8">Values</h2>
+<section id="DEF" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#DEF" class="no-underline font-mono fg-neutral-12">DEF</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const DEF: unique symbol</code></pre>
+<p>Symbol under which a ref carries its definition (not serialised to JSON). A ref built in
+code has it; one parsed from JSON does not, and is resolved through the registry.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const def = (ref as { [DEF]?: Definition })[DEF] ?? registry.get(ref.name);</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/types.ts:30</code></p>
+</section>
+<section id="halton" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#halton" class="no-underline font-mono fg-neutral-12">halton</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const halton = defineAttribute(…)</code></pre>
+<p>Halton(2), Halton(3), scaled: a low-discrepancy 2D sequence, the default <code class="font-mono">uv</code> (FR-012).
+Deterministic; the seed doesn't change it.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">attributes: { uv: halton({ scale: [Math.PI * 2, Math.PI] }) }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/attributes/define.ts:44</code></p>
+</section>
+<section id="p" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#p" class="no-underline font-mono fg-neutral-12">p</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const p = { … }</code></pre>
+<p>Param builders: every tunable value is a typed param with a default, range and
+metadata (FR-060, ADR-0006, ADR-0012).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const params = {
+  radius: p.float(80, { min: 0, max: 400, unit: 'px' }),
+  color: p.color('#5E8484'),
+  mode: p.enum(['fill', 'ring'], 'fill'),
+};</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/params/builders.ts:33</code></p>
+</section>
+<section id="random" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#random" class="no-underline font-mono fg-neutral-12">random</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const random = defineAttribute(…)</code></pre>
+<p>One uniform random value per particle in <code class="font-mono">[min, max)</code>, the default <code class="font-mono">jitter</code> (FR-012).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">attributes: { phase: random({ max: Math.PI * 2 }) }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/attributes/define.ts:70</code></p>
+</section>
+<section id="random2" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#random2" class="no-underline font-mono fg-neutral-12">random2</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const random2 = defineAttribute(…)</code></pre>
+<p>Two uniform random values per particle in <code class="font-mono">[min, max)</code> each (FR-012).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">attributes: { home: random2() }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/attributes/define.ts:95</code></p>
+</section>
+<section id="registry" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#registry" class="no-underline font-mono fg-neutral-12">registry</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const registry: Registry</code></pre>
+<p>The global plugin registry: plugins a JSON scene may name (FR-063). <code class="font-mono">define*</code> functions
+don't register; register what JSON scenes need, or all of <code class="font-mono">@flecker/std</code> with <code class="font-mono">registerStd</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">import { loadScene, registry } from '@flecker/core';
+registry.register(acmeDisc);
+const scene = loadScene(json); // may now name `acme/disc`</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/registry.ts:73</code></p>
+</section>
+<section id="STD" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#STD" class="no-underline font-mono fg-neutral-12">STD</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const STD: unique symbol</code></pre>
+<p>Marks a definition as standard (shipped by <code class="font-mono">@flecker/core</code> or <code class="font-mono">@flecker/std</code>), which may use a
+reserved <code class="font-mono">std/*</code> name. A guard against accidents, not misuse (ADR-0022).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">// How @flecker/std defines its plugins; scene authors never need it.
+const sphere = defineShape({ ...def, [STD]: true });</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/types.ts:42</code></p>
+</section>
+<section id="unitVector" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#unitVector" class="no-underline font-mono fg-neutral-12">unitVector</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const unitVector = defineAttribute(…)</code></pre>
+<p>A random direction per particle, uniform on the unit sphere (FR-012).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">attributes: { dir: unitVector() }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/attributes/define.ts:123</code></p>
+</section>
+<section id="VERSION" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#VERSION" class="no-underline font-mono fg-neutral-12">VERSION</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const VERSION: string</code></pre>
+<p>The <code class="font-mono">@flecker/core</code> package version.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">import { VERSION } from '@flecker/core';
+console.log(VERSION); // &quot;0.0.0&quot;</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/index.ts:79</code></p>
+</section>
+<h2 id="classes" class="text-2xl font-bold font-display tracking-tight pt-8">Classes</h2>
+<section id="Clock" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#Clock" class="no-underline font-mono fg-neutral-12">Clock</a><span class="text-xs font-mono fg-neutral-11">class</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">class Clock {
+  /** Seconds since the player started running, unaffected by pause. */
+  wall = 0;
+  /** Seconds of play: pausable and seekable, unscaled. */
+  elapsed = 0;
+  /** Scene time in seconds. */
+  time = 0;
+  /** Phase progress values, 0→1, by name. */
+  readonly phases: Record&lt;string, number&gt;;
+  /** Elapsed time at which the last phase ends (0 with no phases). */
+  end = 0;
+  constructor(private readonly options: ClockOptions = {});
+  /**
+   * Set the phases operators declare (`main.intro`), alongside the scene's own
+   * (clock-timeline spec). Not for the frame loop: it allocates.
+   */
+  setPhases(extra: Readonly&lt;Record&lt;string, PhaseOptions&gt;&gt;): void;
+  /** Advance elapsed time by `dt` seconds. */
+  tick(dt: number): void;
+  /** Set elapsed time to `t` seconds (never negative). */
+  seek(t: number): void;
+}</code></pre>
+<p>Turns elapsed play time into scene time and phase progress (clock-timeline spec).
+Scene time = <code class="font-mono">(elapsed + startOffset) × timeScale</code>, optionally wrapped by <code class="font-mono">loop</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const clock = new Clock({ timeScale: 0.5, phases: { intro: { delay: 1, duration: 2 } } });
+clock.tick(2);
+clock.time;           // 1
+clock.phases.intro;   // 0.5</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/runtime/clock.ts:22</code></p>
+</section>
+<section id="PlayerError" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#PlayerError" class="no-underline font-mono fg-neutral-12">PlayerError</a><span class="text-xs font-mono fg-neutral-11">class</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">class PlayerError extends Error {
+  override readonly name = 'PlayerError';
+  /** Scene path, such as `passes[1]`, or a runtime area such as `startup`. */
+  readonly path: string;
+  constructor(path: string, message: string, cause?: unknown);
+}</code></pre>
+<p>An error reported through a player's <code class="font-mono">error</code> event. Carries the scene path that
+caused it (NFR-053).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">player.on('error', (e) =&gt; console.warn(e.path, e.message));</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/errors.ts:10</code></p>
+</section>
+<section id="Registry" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#Registry" class="no-underline font-mono fg-neutral-12">Registry</a><span class="text-xs font-mono fg-neutral-11">class</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">class Registry {
+  /** Register a plugin. Registering a different definition under a taken name fails unless `override`. */
+  register(plugin: DefLike, options: { override?: boolean } = {}): RegisterResult;
+  /** Look up a definition by name (built-ins first). */
+  get(name: string): Definition | undefined;
+  /** Remove a plugin (tests, hot reload). */
+  unregister(name: string): void;
+}</code></pre>
+<p>Plugins by name, so JSON scenes can reference them (FR-071). Use the global <code class="font-mono">registry</code>
+or pass <code class="font-mono">plugins</code> to <code class="font-mono">defineScene</code> for scene-local ones.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">registry.register(disc);
+registry.get('acme/disc'); // the definition</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/registry.ts:34</code></p>
+</section>
+<section id="WebGL2Backend" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#WebGL2Backend" class="no-underline font-mono fg-neutral-12">WebGL2Backend</a><span class="text-xs font-mono fg-neutral-11">class</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">class WebGL2Backend implements Backend {
+   = { tex: null, fbo: null, w: 0, h: 0 };
+  | null = null;
+  /**
+   * @param options.floatTargets `false` forces 8-bit density targets (tests of the fallback).
+   */
+  constructor(options: { floatTargets?: boolean } = {});
+  init(canvas: HTMLCanvasElement): Capabilities | null;
+  // Enable the extensions and check that a half-float colour target renders. private probe(gl: WebGL2RenderingContext): void;
+  // Size the linear scene target to the drawing buffer; reallocates only when the size changes. private sceneTarget(gl: WebGL2RenderingContext, w: number, h: number): WebGLFramebuffer | null;
+  *prepare( ir: IR, raw: ReadonlyMap&lt;string, RawPass&gt;, opts: PrepareOptions, ): Generator&lt;PrepareStep, Prepared&gt;;
+  // Release what an unfinished prepare built, if those objects still belong to a live context. private abandon(b: Build): void;
+  // A density target: RG16F when float colour buffers are available, else RGBA8 (¼ scale). private createTarget(gl: WebGL2RenderingContext, ir: TargetIR): TargetRec;
+  setUniform(pass: string, name: string, data: ArrayLike&lt;number&gt;): void;
+  setActive(pass: string, active: boolean): void;
+  clearStates(): void;
+  readState(name: string): Float32Array | null;
+  releasePasses(): void;
+  resize(width: number, height: number): void;
+  setTiming(on: boolean): boolean;
+  timings(): ReadonlyMap&lt;string, number&gt;;
+  execute(frame: FrameValues): void;
+  poster(frame: FrameValues): Uint8Array | null;
+  clear(): void;
+  dispose(): void;
+  onContextLost(cb: () =&gt; void): void;
+  onContextRestored(cb: () =&gt; void): void;
+  // ---- programs ---------------------------------------------------------------- private issue(gl: WebGL2RenderingContext, rec: ProgramRec): void;
+  // Check link status (blocks until the driver is done) and look up uniform locations. private check(gl: WebGL2RenderingContext, rec: ProgramRec, opts: PrepareOptions): void;
+  // Map compiler log lines back to plugin uses through the source map (NFR-040, NFR-053). private annotate(gl: WebGL2RenderingContext, rec: ProgramRec): [string, string][];
+  // The 1×1 RGBA8 off-screen warm target, made on first use. private offscreenWarm(gl: WebGL2RenderingContext): WebGLFramebuffer | null;
+  // One draw of `rec` into a 1×1 scissor of the canvas (hidden during start-up and cleared // before reveal), with the pass's blend state, then a fence the caller polls. Drivers // specialise programs per target and state, so an off-screen target doesn't warm this one. private warm( gl: WebGL2RenderingContext, rec: ProgramRec, slot: PassSlot, presenting: boolean, offscreen: boolean, ): WebGLSync | null;
+  // ---- passes ------------------------------------------------------------------ private setupRaw(gl: WebGL2RenderingContext, slot: PassSlot, opts: PrepareOptions): void;
+  // Point state attributes at each state's current read buffer (the vertex array is bound). private pointStates(gl: WebGL2RenderingContext, slot: PassSlot): void;
+  // One simulation step: read state → write the other buffer by transform feedback (ADR-0024). private simulate( gl: WebGL2RenderingContext, slot: PassSlot, rec: ProgramRec, frame: FrameValues, ): void;
+  // Count the set's particles into its density target, additively. private density( gl: WebGL2RenderingContext, slot: PassSlot, rec: ProgramRec, frame: FrameValues, ): void;
+  capture(pass: string, frame: FrameValues): Float32Array | null;
+  // Use the program and upload this pass's uniforms and the built-ins. private bind( gl: WebGL2RenderingContext, slot: PassSlot, rec: ProgramRec, frame: FrameValues, ): void;
+  // The GL state the runtime relies on: default framebuffer, full viewport, nothing bound. private resetState(gl: WebGL2RenderingContext, frame: FrameValues): void;
+}</code></pre>
+<p>The WebGL2 backend (ADR-0003). It builds linked programs from the IR (with
+<code class="font-mono">KHR_parallel_shader_compile</code> when present), keeps uniform values per pass, runs raw
+passes, resets GL state around each pass, and skips a pass that fails (ADR-0018, ADR-0019).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const player = createPlayer(canvas, scene, { backend: new WebGL2Backend() });</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/backend/webgl2.ts:146</code></p>
+</section>
+<h2 id="types" class="text-2xl font-bold font-display tracking-tight pt-8">Types</h2>
+<section id="AttributeIR" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#AttributeIR" class="no-underline font-mono fg-neutral-12">AttributeIR</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface AttributeIR {
+  readonly name: string;
+  readonly buffer: string;
+  readonly size: 1 | 2 | 3 | 4;
+  /** Set for `state_&lt;name&gt;` attributes: the state (`state:&lt;name&gt;`) whose current buffer to read. */
+  readonly state?: string;
+}</code></pre>
+<p>A vertex attribute a pass binds: <code class="font-mono">in &lt;type&gt; a_&lt;name&gt;</code> from a buffer, or from a state's current buffer.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/compile/ir.ts:40</code></p>
+</section>
+<section id="Backend" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#Backend" class="no-underline font-mono fg-neutral-12">Backend</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface Backend {
+  /** Acquire a context on `canvas`. Returns `null` when the backend can't run (tier `none`). */
+  init(canvas: HTMLCanvasElement): Capabilities | null;
+  /**
+   * Build the resources for `ir` in steps (scheduler spec). The current passes keep
+   * rendering until the generator returns; then the new ones swap in atomically and
+   * unused old resources are released.
+   */
+  prepare(
+    ir: IR,
+    raw: ReadonlyMap&lt;string, RawPass&gt;,
+    opts: PrepareOptions,
+  ): Generator&lt;PrepareStep, Prepared&gt;;
+  /** Set a uniform of one pass (FR-061: no recompile). `data` holds up to 4 components. */
+  setUniform(pass: string, name: string, data: ArrayLike&lt;number&gt;): void;
+  /** Release the current passes' resources. */
+  releasePasses(): void;
+  /** Resize the drawing buffer, in device pixels. */
+  resize(width: number, height: number): void;
+  /** Run every active pass for one frame. */
+  execute(frame: FrameValues): void;
+  /**
+   * Positions from the capture pass `pass` (`capture.&lt;set&gt;` world, `capture.&lt;set&gt;.screen`
+   * after screen-stage operators) at `frame`'s time (ADR-0022): `count × 3` floats, or
+   * `null` without that pass. Optional capability.
+   */
+  capture?(pass: string, frame: FrameValues): Float32Array | null;
+  /** Run or skip a pass (a sleeping simulation keeps its last state; NFR-005). */
+  setActive?(pass: string, active: boolean): void;
+  /** Zero every simulation state (seek, reduced motion; pass-graph spec). */
+  clearStates?(): void;
+  /** The current state of simulation `name`, `count × 4` floats (tests, devtools). */
+  readState?(name: string): Float32Array | null;
+  /**
+   * Run every active pass but simulations into an offscreen RGBA8 target of `frame`'s buffer
+   * size and read it back: premultiplied RGBA rows, bottom row first (FR-093). `null` when
+   * it can't (lost context, too large). Optional capability.
+   */
+  poster?(frame: FrameValues): Uint8Array | null;
+  /** Time each active pass on the GPU, or stop (ADR-0034). Returns whether it can. */
+  setTiming?(on: boolean): boolean;
+  /** Latest GPU ms by pass id while timing is on; a reused map. */
+  timings?(): ReadonlyMap&lt;string, number&gt;;
+  /** Clear the screen to transparent. */
+  clear(): void;
+  /** Release everything. The backend can't be used afterwards. */
+  dispose(): void;
+  onContextLost(cb: () =&gt; void): void;
+  onContextRestored(cb: () =&gt; void): void;
+}</code></pre>
+<p>The contract between the runtime and a rendering backend (ir spec). The backend is the
+only place GL calls happen, apart from raw passes.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/backend/types.ts:58</code></p>
+</section>
+<section id="BufferIR" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#BufferIR" class="no-underline font-mono fg-neutral-12">BufferIR</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface BufferIR {
+  /** `&lt;set&gt;.&lt;attribute&gt;`. */
+  readonly id: string;
+  /** Hash of generator, params, count and seed: equal keys hold equal data. */
+  readonly key: string;
+  readonly size: 1 | 2 | 3 | 4;
+  readonly count: number;
+}</code></pre>
+<p>Vertex attribute data of one particle set (ir spec).</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/compile/ir.ts:30</code></p>
+</section>
+<section id="Capabilities" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#Capabilities" class="no-underline font-mono fg-neutral-12">Capabilities</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface Capabilities {
+  readonly maxTextureSize: number;
+  /** `KHR_parallel_shader_compile` is available (scheduler spec). */
+  readonly parallelCompile: boolean;
+  /** Density targets are RG16F; otherwise RGBA8, saturating at 4 (pass-graph spec). */
+  readonly floatTargets?: boolean;
+  /** RGBA16F renders: the scene can draw in linear and present once (ADR-0007). */
+  readonly linearTargets?: boolean;
+}</code></pre>
+<p>What a backend reports after a successful <code class="font-mono">init</code>.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/backend/types.ts:13</code></p>
+</section>
+<section id="IR" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#IR" class="no-underline font-mono fg-neutral-12">IR</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface IR {
+  readonly hash: string;
+  readonly programs: readonly ProgramIR[];
+  readonly buffers: readonly BufferIR[];
+  readonly states: readonly StateIR[];
+  readonly targets: readonly TargetIR[];
+  readonly passes: readonly PassIR[];
+}</code></pre>
+<p>Compiler output: backend-agnostic data with no GL enums (ADR-0003).</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/compile/ir.ts:111</code></p>
+</section>
+<section id="Issue" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#Issue" class="no-underline font-mono fg-neutral-12">Issue</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface Issue {
+  readonly path: string;
+  readonly message: string;
+}</code></pre>
+<p>A problem found while resolving a scene, with its dot path (ADR-0019).</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/resolve.ts:9</code></p>
+</section>
+<section id="Keyframe" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#Keyframe" class="no-underline font-mono fg-neutral-12">Keyframe</a><span class="text-xs font-mono fg-neutral-11">type</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">type Keyframe = readonly [time: number, value: unknown, ease?: Ease];</code></pre>
+<p>One key of a timeline track: <code class="font-mono">[time, value, ease?]</code>, time in scene seconds (ADR-0035).</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/compile/timeline.ts:7</code></p>
+</section>
+<section id="LoadSceneResult" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#LoadSceneResult" class="no-underline font-mono fg-neutral-12">LoadSceneResult</a><span class="text-xs font-mono fg-neutral-11">type</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">type LoadSceneResult =
+  | { readonly ok: true; readonly scene: Scene }
+  | { readonly ok: false; readonly issues: readonly Issue[] };</code></pre>
+<p>Result of <code class="font-mono">loadScene</code>.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/json.ts:25</code></p>
+</section>
+<section id="ParamMap" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#ParamMap" class="no-underline font-mono fg-neutral-12">ParamMap</a><span class="text-xs font-mono fg-neutral-11">type</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">type ParamMap&lt;
+  Ps extends readonly unknown[],
+  Pt = Record&lt;never, never&gt;,
+  St = Record&lt;never, never&gt;,
+  Sg = Record&lt;never, never&gt;,
+&gt; = [PassPaths&lt;Ps&gt; | SetPaths&lt;Pt&gt; | StatePaths&lt;St&gt; | SignalPaths&lt;Sg&gt;] extends [never]
+  ? Record&lt;never, never&gt;
+  : Flat&lt;U2I&lt;PassPaths&lt;Ps&gt; | SetPaths&lt;Pt&gt; | StatePaths&lt;St&gt; | SignalPaths&lt;Sg&gt;&gt;&gt;;</code></pre>
+<p>Param paths and value types of a scene, for type-checked <code class="font-mono">params.set</code> (NFR-050):
+<code class="font-mono">passes.&lt;i&gt;.layers.&lt;j&gt;.&lt;p&gt;</code>, <code class="font-mono">passes.&lt;i&gt;.look.&lt;p&gt;</code>, <code class="font-mono">particles.&lt;set&gt;.position.&lt;i&gt;.&lt;p&gt;</code>
+and children such as <code class="font-mono">particles.&lt;set&gt;.position.&lt;i&gt;.shapes.&lt;j&gt;.&lt;p&gt;</code>.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/scene.ts:70</code></p>
+</section>
+<section id="Params" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#Params" class="no-underline font-mono fg-neutral-12">Params</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface Params&lt;M = Record&lt;string, unknown&gt;&gt; {
+  /** Current value at `path`, or `undefined` for an unknown path. */
+  get&lt;K extends keyof M &amp; string&gt;(path: K): M[K] | undefined;
+  /**
+   * Set a value. Values update uniforms without recompiling (FR-061); structural params
+   * re-prepare the scene. Bad values are rejected with an `error`, out-of-range ones are
+   * clamped with a `warn` (FR-064). Never throws.
+   */
+  set&lt;K extends keyof M &amp; string&gt;(path: K, value: M[K]): void;
+  /** Apply several sets with at most one re-prepare. */
+  batch(fn: () =&gt; void): void;
+  /** Call `cb` after each change at `path`. Returns an unsubscribe function. */
+  subscribe&lt;K extends keyof M &amp; string&gt;(path: K, cb: (value: M[K]) =&gt; void): () =&gt; void;
+  /**
+   * Every current value as a preset (FR-063): `{ version: 1, scene, params }`, where
+   * `scene` is the scene's `name` and `params` maps dot paths to values.
+   */
+  toJSON(): Preset;
+  /**
+   * Apply a preset in one batch (at most one re-prepare). Unknown paths are reported with
+   * `warn` and skipped (forward compatibility); bad values are `error`s. Never throws.
+   */
+  load(preset: Preset | string): void;
+}</code></pre>
+<p>Typed access to a player's params (params spec). <code class="font-mono">M</code> maps dot paths to value types.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/runtime/params.ts:5</code></p>
+</section>
+<section id="PassIR" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#PassIR" class="no-underline font-mono fg-neutral-12">PassIR</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface PassIR {
+  /** Scene path, e.g. `passes.0`; `capture.&lt;set&gt;` for capture passes. */
+  readonly id: string;
+  readonly kind: 'screen' | 'raw' | 'draw' | 'capture' | 'simulate' | 'density' | 'present';
+  readonly program?: string;
+  readonly primitive?: 'fullscreen' | 'points';
+  readonly blend: 'none' | 'premultiplied';
+  /** Param uniforms this pass uploads. Values are kept per pass, even when the program is shared. */
+  readonly uniforms: readonly UniformIR[];
+  /** Built-in uniforms the program reads (`uTime`, `uView`). */
+  readonly builtins: readonly string[];
+  /** Phase uniforms the program reads. */
+  readonly phases: readonly PhaseIR[];
+  /** Particle set drawn (draw, capture): `count` points with these attributes. */
+  readonly set?: string;
+  readonly count?: number;
+  readonly attributes?: readonly AttributeIR[];
+  /** Resources read and written (`state:&lt;name&gt;`, `density:&lt;set&gt;`, `screen`); they order the passes. */
+  readonly reads: readonly string[];
+  readonly writes: readonly string[];
+  /** Simulate passes: the state written (ping-pong). Density passes: the target written. */
+  readonly state?: string;
+  readonly target?: string;
+  /** Targets sampled: sampler uniform → target id. */
+  readonly textures?: readonly { readonly uniform: string; readonly target: string }[];
+  /** Signal uniforms the program reads. */
+  readonly signals?: readonly SignalUniformIR[];
+}</code></pre>
+<p>One pass, in execution order. <code class="font-mono">capture</code> passes run only on <code class="font-mono">capture(set)</code>.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/compile/ir.ts:81</code></p>
+</section>
+<section id="PhaseIR" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#PhaseIR" class="no-underline font-mono fg-neutral-12">PhaseIR</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface PhaseIR {
+  readonly uniform: string;
+  readonly name: string;
+}</code></pre>
+<p>A clock phase a program reads: <code class="font-mono">uPhase_&lt;x&gt;</code> ← <code class="font-mono">clock.phases[name]</code>.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/compile/ir.ts:75</code></p>
+</section>
+<section id="Prepared" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#Prepared" class="no-underline font-mono fg-neutral-12">Prepared</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface Prepared {
+  /** Passes that will run. */
+  readonly active: number;
+  /** Passes skipped because they failed to compile, link or set up. */
+  readonly failed: number;
+}</code></pre>
+<p>Outcome of a finished <code class="font-mono">prepare</code>.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/backend/types.ts:47</code></p>
+</section>
+<section id="PrepareOptions" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#PrepareOptions" class="no-underline font-mono fg-neutral-12">PrepareOptions</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface PrepareOptions {
+  /** Report a failure; the pass at `path` (or the plugin use inside it) is skipped. */
+  onError(path: string, err: unknown): void;
+  /** Write the current value of the param at `path` into `out` (uniform data). */
+  uniform(path: string, out: Float32Array): void;
+  /** Attribute data of buffer `id` (`count × size` floats), generated on demand. */
+  buffer(id: string): Float32Array;
+  /** When true, don't wait on parallel compile: block on link status instead (hidden tab, sync swap). */
+  sync(): boolean;
+  /**
+   * When true, the canvas is showing frames (after reveal): warm programs that draw to the
+   * canvas in a 1×1 off-screen target instead, since any draw to the canvas between frames
+   * would present a cleared buffer (FR-062).
+   */
+  offscreen?(): boolean;
+  /** The live array of signal uniform `name` (`uSig_pointer_pos`), uploaded every frame. */
+  signal?(name: string): Float32Array | undefined;
+}</code></pre>
+<p>Options for <code class="font-mono">Backend.prepare</code>.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/backend/types.ts:24</code></p>
+</section>
+<section id="PrepareStep" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#PrepareStep" class="no-underline font-mono fg-neutral-12">PrepareStep</a><span class="text-xs font-mono fg-neutral-11">type</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">type PrepareStep = 'wait' | undefined;</code></pre>
+<p>A step result: <code class="font-mono">'wait'</code> means the GPU is still compiling; yield to a timer, not a busy loop.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/backend/types.ts:44</code></p>
+</section>
+<section id="ProgramIR" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#ProgramIR" class="no-underline font-mono fg-neutral-12">ProgramIR</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface ProgramIR {
+  readonly id: string;
+  readonly lang: 'glsl300es';
+  readonly vertex: string;
+  readonly fragment: string;
+  /** Fragment line ranges → plugin use, for annotated compile errors (NFR-053). */
+  readonly sourceMap: readonly SourceMapEntry[];
+  /** The same for the vertex shader. */
+  readonly vertexSourceMap?: readonly SourceMapEntry[];
+  /** Transform-feedback outputs (position capture, ADR-0022). */
+  readonly feedback?: readonly string[];
+}</code></pre>
+<p>A linked program (ir spec). <code class="font-mono">id</code> is the hash of its sources, so identical programs are shared.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/compile/ir.ts:16</code></p>
+</section>
+<section id="RawPass" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#RawPass" class="no-underline font-mono fg-neutral-12">RawPass</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface RawPass {
+  readonly path: string;
+  readonly hooks: RawPassHooks&lt;unknown, unknown&gt;;
+  readonly params: Readonly&lt;Record&lt;string, unknown&gt;&gt;;
+}</code></pre>
+<p>A raw pass ready to run: its hooks, live param values and scene path.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/backend/types.ts:6</code></p>
+</section>
+<section id="RegisterResult" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#RegisterResult" class="no-underline font-mono fg-neutral-12">RegisterResult</a><span class="text-xs font-mono fg-neutral-11">type</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">type RegisterResult =
+  | { readonly ok: true }
+  | { readonly ok: false; readonly reason: string };</code></pre>
+<p>Result of <code class="font-mono">register</code>.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/registry.ts:20</code></p>
+</section>
+<section id="Rng" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#Rng" class="no-underline font-mono fg-neutral-12">Rng</a><span class="text-xs font-mono fg-neutral-11">type</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">type Rng = () =&gt; number;</code></pre>
+<p>A seeded generator of floats in [0, 1).</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/attributes/rng.ts:4</code></p>
+</section>
+<section id="Scene" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#Scene" class="no-underline font-mono fg-neutral-12">Scene</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface Scene&lt;M = Record&lt;string, unknown&gt;&gt; {
+  readonly kind: 'scene';
+  readonly version: 1;
+  /** Optional scene name, such as `acme/hero`; presets name the scene they were saved from. */
+  readonly name?: string;
+  /** Seed of every attribute generator (ADR-0008). Default 1. */
+  readonly seed: number;
+  readonly clock: ClockOptions;
+  /** Particle sets by name (FR-011). */
+  readonly particles: Readonly&lt;Record&lt;string, ParticleSet&gt;&gt;;
+  readonly passes: readonly PassRef[];
+  /** Simulations by name, each attached to a set (ADR-0024). */
+  readonly state: Readonly&lt;Record&lt;string, SimulateRef&gt;&gt;;
+  /** Signals by name (signals spec). */
+  readonly signals: Readonly&lt;Record&lt;string, Ref&lt;'signal'&gt;&gt;&gt;;
+  /** Scene-local plugins, used before the global registry. */
+  readonly plugins: readonly Definition[];
+  /** Keyframes by param path, in scene time (FR-023, ADR-0035). */
+  readonly timeline?: Timeline;
+  /** Type-only: param paths → value types. */
+  readonly __params?: M;
+}</code></pre>
+<p>A scene: plain data plus plugin refs (scene-api spec, M2 subset). <code class="font-mono">M</code> maps param paths to value types.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/scene.ts:86</code></p>
+</section>
+<section id="SceneInput" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#SceneInput" class="no-underline font-mono fg-neutral-12">SceneInput</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface SceneInput&lt;
+  Ps extends readonly PassRef[],
+  Pt extends Readonly&lt;Record&lt;string, ParticleSet&gt;&gt; = Record&lt;never, never&gt;,
+  St extends Readonly&lt;Record&lt;string, SimulateRef&gt;&gt; = Record&lt;never, never&gt;,
+  Sg extends Readonly&lt;Record&lt;string, Ref&lt;'signal'&gt;&gt;&gt; = Record&lt;never, never&gt;,
+&gt; {
+  name?: string;
+  seed?: number;
+  clock?: ClockOptions;
+  particles?: Pt;
+  passes?: Ps;
+  state?: St;
+  signals?: Sg;
+  plugins?: readonly (Definition | Factory&lt;Kind, ParamSchema&gt;)[];
+  /**
+   * Keyframes by param path: `[time, value, ease?]` keys in scene time (FR-023, ADR-0035).
+   * Value params only; colours mix in linear light.
+   */
+  timeline?: Timeline;
+}</code></pre>
+<p>Input to <code class="font-mono">defineScene</code>.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/scene.ts:110</code></p>
+</section>
+<section id="SceneJSON" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#SceneJSON" class="no-underline font-mono fg-neutral-12">SceneJSON</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface SceneJSON {
+  readonly kind: 'scene';
+  readonly version: 1;
+  readonly name?: string;
+  readonly seed?: number;
+  readonly clock?: Record&lt;string, unknown&gt;;
+  readonly particles?: Record&lt;string, unknown&gt;;
+  readonly passes?: readonly unknown[];
+  readonly state?: Record&lt;string, unknown&gt;;
+  readonly signals?: Record&lt;string, unknown&gt;;
+  /** Keyframes by param path (ADR-0035). */
+  readonly timeline?: Record&lt;string, unknown&gt;;
+  /** Names of plugins the scene needs, each registered before loading. */
+  readonly plugins?: readonly string[];
+}</code></pre>
+<p>A scene as JSON (FR-063): plugins are referenced by their registered names.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/json.ts:8</code></p>
+</section>
+<section id="SourceMapEntry" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#SourceMapEntry" class="no-underline font-mono fg-neutral-12">SourceMapEntry</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface SourceMapEntry {
+  /** First and last program line of the block, 1-based and inclusive. */
+  readonly start: number;
+  readonly end: number;
+  /** Scene path of the plugin use, e.g. `passes.0.layers.1`. */
+  readonly path: string;
+  /** Plugin name, e.g. `acme/disc`. */
+  readonly plugin: string;
+}</code></pre>
+<p>One block of program lines and where it came from (glsl-linker spec, step 8).</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/compile/link.ts:14</code></p>
+</section>
+<section id="TierTable" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#TierTable" class="no-underline font-mono fg-neutral-12">TierTable</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface TierTable&lt;T&gt; {
+  readonly [TIER]: true;
+  readonly low: T;
+  readonly medium: T;
+  readonly high: T;
+}</code></pre>
+<p>A value per quality tier, made with <code class="font-mono">tier()</code>.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/define/tier.ts:6</code></p>
+</section>
+<section id="Timeline" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#Timeline" class="no-underline font-mono fg-neutral-12">Timeline</a><span class="text-xs font-mono fg-neutral-11">type</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">type Timeline = Readonly&lt;Record&lt;string, readonly Keyframe[]&gt;&gt;;</code></pre>
+<p>A scene's keyframes: param path → keys, strictly increasing in time (FR-023).</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/compile/timeline.ts:10</code></p>
+</section>
+<section id="UniformIR" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#UniformIR" class="no-underline font-mono fg-neutral-12">UniformIR</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface UniformIR {
+  /** Uniform name in the program, e.g. `u_layer_0.radius`. */
+  readonly name: string;
+  readonly type: UniformType;
+  /** Param path whose value feeds it, e.g. `passes.0.layers.0.radius`. */
+  readonly path: string;
+}</code></pre>
+<p>A param-driven uniform of one pass. Built-ins (<code class="font-mono">uTime</code>, <code class="font-mono">uView</code>, <code class="font-mono">uPhase_*</code>) are listed in <code class="font-mono">PassIR.builtins</code>.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/compile/ir.ts:7</code></p>
+</section>
+<section id="UniformType" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#UniformType" class="no-underline font-mono fg-neutral-12">UniformType</a><span class="text-xs font-mono fg-neutral-11">type</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">type UniformType = 'float' | 'int' | 'bool' | 'vec2' | 'vec3' | 'vec4';</code></pre>
+<p>GLSL types a uniform can have.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/core/src/compile/ir.ts:4</code></p>
+</section>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Passes · Flecker</title>
+    <link rel="stylesheet" href="../nowind.min.css" />
+  </head>
+  <body class="bg-neutral-1 fg-neutral-12">
+    <header class="flex items-center gap-4 px-6 py-4 border-b border-neutral-4">
+      <a href="../index.html" class="no-underline text-base font-semibold fg-neutral-12">Flecker</a>
+      <span class="text-sm font-mono fg-neutral-11">docs</span>
+    </header>
+    <div class="grid grid-cols-12 gap-x-6 px-6">
+      <nav aria-label="Site" class="col-span-12 md:col-span-3 lg:col-span-2 pt-4 md:py-8">
+        <!-- A disclosure (Nowind's accordion pattern): open on wide screens, closed on phones. -->
+        <details id="site-nav">
+          <summary class="flex items-center justify-between gap-4 px-3 py-2 list-none cursor-pointer text-sm font-medium hover:fg-accent-1-11">
+            <span>Contents<span class="fg-neutral-11"> · Passes</span></span>
+            <i class="icon caret fg-neutral-11" aria-hidden="true"></i>
+          </summary>
+          <div class="flex flex-col gap-6 pt-4">
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Start</span>
+              <a href="../index.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Overview</a>
+              <a href="../guides/getting-started.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Getting started</a>
+              <a href="../guides/scenes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Scenes and JSON</a>
+              <a href="../guides/params.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Params, presets and keyframes</a>
+              <a href="../guides/plugins.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Writing a plugin</a>
+              <a href="../guides/devtools.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Devtools and posters</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Plugins</span>
+              <a href="../plugins/index.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">All plugins</a>
+              <a href="../plugins/shapes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Shapes</a>
+              <a href="../plugins/operators.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Operators</a>
+              <a href="../plugins/morphs.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Morphs</a>
+              <a href="../plugins/looks.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Looks</a>
+              <a href="../plugins/passes.html" aria-current="page" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Passes</a>
+              <a href="../plugins/layers.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Layers</a>
+              <a href="../plugins/signals.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Signals</a>
+              <a href="../plugins/simulations.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Simulations</a>
+              <a href="../plugins/attributes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Attributes</a>
+              <a href="../plugins/helpers.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Helpers</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Examples</span>
+              <a href="../examples/index.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">All examples</a>
+              <a href="../examples/morphing-shapes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Morphing shapes</a>
+              <a href="../examples/straight-lines.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Straight-line morphs</a>
+              <a href="../examples/galaxy.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">A galaxy over a backdrop</a>
+              <a href="../examples/arrival.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Arrival</a>
+              <a href="../examples/density-glow.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Density glow</a>
+              <a href="../examples/pointer.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Pointer play</a>
+              <a href="../examples/currents.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Currents</a>
+              <a href="../examples/tide.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Tide</a>
+              <a href="../examples/attractors.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Strange attractors</a>
+              <a href="../examples/words.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Words</a>
+              <a href="../examples/your-own-operator.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Your own operator</a>
+              <a href="../examples/portrait.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Portrait</a>
+              <a href="../examples/image.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Image</a>
+              <a href="../examples/path.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Path</a>
+              <a href="../examples/dandelion.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Dandelion</a>
+              <a href="../examples/pointer-physics.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Pointer physics</a>
+              <a href="../examples/mesh.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Mesh</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">API</span>
+              <a href="../api/core.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/core</a>
+              <a href="../api/std.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/std</a>
+              <a href="../api/vanilla.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/vanilla</a>
+              <a href="../api/element.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/element</a>
+              <a href="../api/react.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/react</a>
+              <a href="../api/devtools.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/devtools</a>
+            </div>
+          </div>
+        </details>
+        <script>
+          // Before first paint: open on wide screens (Nowind's md breakpoint), closed on phones.
+          document.getElementById('site-nav').open = matchMedia('(min-width: 768px)').matches;
+        </script>
+      </nav>
+      <main id="content" class="col-span-12 md:col-span-9 lg:col-span-10 min-w-0 py-8">
+        <article class="flex flex-col gap-4 max-w-text">
+<h1 id="passes" class="text-4xl font-extrabold font-display tracking-tight">Passes</h1>
+<p class="text-lg fg-neutral-11">The built-in passes for a scene's <code class="font-mono">passes</code>: draw a set, count its density, or fill the screen with layers.</p>
+<div class="flex flex-wrap gap-2"><a href="../plugins/passes.html#density" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">density</a> <a href="../plugins/passes.html#draw" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">draw</a> <a href="../plugins/passes.html#screen" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">screen</a></div>
+<section id="density" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h2 class="flex items-baseline gap-3 text-xl font-bold"><a href="#density" class="no-underline font-mono fg-neutral-12">std/density</a></h2>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">import { density } from '@flecker/core';</code></pre>
+<p>Count a set's particles into a small additive target (pass-graph spec, FR-041). Draws of
+the set read it as <code class="font-mono">x.density</code>. Params live at <code class="font-mono">passes.&lt;i&gt;.size</code> and <code class="font-mono">passes.&lt;i&gt;.contribution</code>.</p>
+<div class="overflow-x-auto"><table class="w-full">
+<thead><tr><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Param</th><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Type</th><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Default</th><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Range</th><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Unit</th><th class="text-start py-2 pe-4 text-sm font-medium fg-neutral-11 border-b border-neutral-4">Description</th></tr></thead>
+<tbody><tr><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono whitespace-nowrap">size</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm">int <span class="text-xs font-mono fg-accent-1-11" title="Changing it recompiles the scene">structural</span></td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">128</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">8 – 1024</td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm"></td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm min-w-60">Side of the square density texture, in texels; it keeps this size on every tier.</td></tr>
+<tr><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono whitespace-nowrap">contribution</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm">float</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">0.07</td><td class="py-2 pe-4 align-top border-b border-neutral-2 font-mono text-sm whitespace-nowrap">≥ 0</td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm"></td><td class="py-2 pe-4 align-top border-b border-neutral-2 text-sm min-w-60">Amount each particle adds to the density where it lands.</td></tr></tbody>
+</table></div>
+<span class="text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Example</span>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">passes: [density('main', { contribution: 0.07 }), draw('main', depthPoint())]</code></pre>
+<p class="text-sm fg-neutral-11">Live in: <a href="../examples/density-glow.html">Density glow</a></p>
+<p class="text-sm fg-neutral-11">Reference: <a href="../api/core.html#density"><code class="font-mono">@flecker/core › density</code></a></p>
+</section>
+<section id="draw" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h2 class="flex items-baseline gap-3 text-xl font-bold"><a href="#draw" class="no-underline font-mono fg-neutral-12">std/draw</a></h2>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">import { draw } from '@flecker/core';</code></pre>
+<p>Draw a particle set as points with a look (pass-graph spec). Look params live at
+<code class="font-mono">passes.&lt;i&gt;.look.&lt;name&gt;</code>.</p>
+<p class="text-sm fg-neutral-11">No params.</p>
+<span class="text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Example</span>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">defineScene({ particles: { main }, passes: [draw('main', flatPoint({ color: '#5E8484' }))] });</code></pre>
+<p class="text-sm fg-neutral-11">Live in: <a href="../examples/morphing-shapes.html">Morphing shapes</a>, <a href="../examples/straight-lines.html">Straight-line morphs</a>, <a href="../examples/galaxy.html">A galaxy over a backdrop</a>, <a href="../examples/arrival.html">Arrival</a>, <a href="../examples/density-glow.html">Density glow</a>, <a href="../examples/pointer.html">Pointer play</a>, <a href="../examples/currents.html">Currents</a>, <a href="../examples/tide.html">Tide</a>, <a href="../examples/attractors.html">Strange attractors</a>, <a href="../examples/words.html">Words</a>, <a href="../examples/your-own-operator.html">Your own operator</a>, <a href="../examples/portrait.html">Portrait</a>, <a href="../examples/image.html">Image</a>, <a href="../examples/path.html">Path</a>, <a href="../examples/dandelion.html">Dandelion</a>, <a href="../examples/pointer-physics.html">Pointer physics</a>, <a href="../examples/mesh.html">Mesh</a></p>
+<p class="text-sm fg-neutral-11">Reference: <a href="../api/core.html#draw"><code class="font-mono">@flecker/core › draw</code></a></p>
+</section>
+<section id="screen" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h2 class="flex items-baseline gap-3 text-xl font-bold"><a href="#screen" class="no-underline font-mono fg-neutral-12">std/screen</a></h2>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">import { screen } from '@flecker/core';</code></pre>
+<p>A full-screen pass that composites <code class="font-mono">layer</code> plugins in order, later layers on top.</p>
+<p class="text-sm fg-neutral-11">No params.</p>
+<span class="text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Example</span>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const scene = defineScene({ passes: [screen(disc(), disc({ radius: 20 }))] });</code></pre>
+<p class="text-sm fg-neutral-11">Live in: <a href="../examples/galaxy.html">A galaxy over a backdrop</a>, <a href="../examples/currents.html">Currents</a>, <a href="../examples/tide.html">Tide</a>, <a href="../examples/attractors.html">Strange attractors</a>, <a href="../examples/words.html">Words</a>, <a href="../examples/portrait.html">Portrait</a>, <a href="../examples/image.html">Image</a>, <a href="../examples/path.html">Path</a>, <a href="../examples/dandelion.html">Dandelion</a>, <a href="../examples/mesh.html">Mesh</a></p>
+<p class="text-sm fg-neutral-11">Reference: <a href="../api/core.html#screen"><code class="font-mono">@flecker/core › screen</code></a></p>
+</section>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

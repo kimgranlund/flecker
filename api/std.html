@@ -1,0 +1,841 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@flecker/std · Flecker</title>
+    <link rel="stylesheet" href="../nowind.min.css" />
+  </head>
+  <body class="bg-neutral-1 fg-neutral-12">
+    <header class="flex items-center gap-4 px-6 py-4 border-b border-neutral-4">
+      <a href="../index.html" class="no-underline text-base font-semibold fg-neutral-12">Flecker</a>
+      <span class="text-sm font-mono fg-neutral-11">docs</span>
+    </header>
+    <div class="grid grid-cols-12 gap-x-6 px-6">
+      <nav aria-label="Site" class="col-span-12 md:col-span-3 lg:col-span-2 pt-4 md:py-8">
+        <!-- A disclosure (Nowind's accordion pattern): open on wide screens, closed on phones. -->
+        <details id="site-nav">
+          <summary class="flex items-center justify-between gap-4 px-3 py-2 list-none cursor-pointer text-sm font-medium hover:fg-accent-1-11">
+            <span>Contents<span class="fg-neutral-11"> · @flecker/std</span></span>
+            <i class="icon caret fg-neutral-11" aria-hidden="true"></i>
+          </summary>
+          <div class="flex flex-col gap-6 pt-4">
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Start</span>
+              <a href="../index.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Overview</a>
+              <a href="../guides/getting-started.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Getting started</a>
+              <a href="../guides/scenes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Scenes and JSON</a>
+              <a href="../guides/params.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Params, presets and keyframes</a>
+              <a href="../guides/plugins.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Writing a plugin</a>
+              <a href="../guides/devtools.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Devtools and posters</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Plugins</span>
+              <a href="../plugins/index.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">All plugins</a>
+              <a href="../plugins/shapes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Shapes</a>
+              <a href="../plugins/operators.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Operators</a>
+              <a href="../plugins/morphs.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Morphs</a>
+              <a href="../plugins/looks.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Looks</a>
+              <a href="../plugins/passes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Passes</a>
+              <a href="../plugins/layers.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Layers</a>
+              <a href="../plugins/signals.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Signals</a>
+              <a href="../plugins/simulations.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Simulations</a>
+              <a href="../plugins/attributes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Attributes</a>
+              <a href="../plugins/helpers.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Helpers</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Examples</span>
+              <a href="../examples/index.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">All examples</a>
+              <a href="../examples/morphing-shapes.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Morphing shapes</a>
+              <a href="../examples/straight-lines.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Straight-line morphs</a>
+              <a href="../examples/galaxy.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">A galaxy over a backdrop</a>
+              <a href="../examples/arrival.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Arrival</a>
+              <a href="../examples/density-glow.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Density glow</a>
+              <a href="../examples/pointer.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Pointer play</a>
+              <a href="../examples/currents.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Currents</a>
+              <a href="../examples/tide.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Tide</a>
+              <a href="../examples/attractors.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Strange attractors</a>
+              <a href="../examples/words.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Words</a>
+              <a href="../examples/your-own-operator.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Your own operator</a>
+              <a href="../examples/portrait.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Portrait</a>
+              <a href="../examples/image.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Image</a>
+              <a href="../examples/path.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Path</a>
+              <a href="../examples/dandelion.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Dandelion</a>
+              <a href="../examples/pointer-physics.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Pointer physics</a>
+              <a href="../examples/mesh.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">Mesh</a>
+            </div>
+            <div class="flex flex-col gap-1">
+              <span class="px-3 text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">API</span>
+              <a href="../api/core.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/core</a>
+              <a href="../api/std.html" aria-current="page" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/std</a>
+              <a href="../api/vanilla.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/vanilla</a>
+              <a href="../api/element.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/element</a>
+              <a href="../api/react.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/react</a>
+              <a href="../api/devtools.html" aria-current="false" class="flex items-center min-h-8 py-1 px-3 rounded-sm no-underline text-base fg-neutral-12 hover:bg-accent-1-4 hover:fg-accent-1-11 current:bg-accent-1-9 current:fg-accent-1-contrast">@flecker/devtools</a>
+            </div>
+          </div>
+        </details>
+        <script>
+          // Before first paint: open on wide screens (Nowind's md breakpoint), closed on phones.
+          document.getElementById('site-nav').open = matchMedia('(min-width: 768px)').matches;
+        </script>
+      </nav>
+      <main id="content" class="col-span-12 md:col-span-9 lg:col-span-10 min-w-0 py-8">
+        <article class="flex flex-col gap-4 max-w-text">
+<h1 id="flecker-std" class="text-4xl font-extrabold font-display tracking-tight">@flecker/std</h1>
+<p class="text-lg fg-neutral-11">Flecker standard plugins: shapes, morphs, operators and looks.</p>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">import { … } from '@flecker/std';</code></pre>
+<nav aria-label="Functions" class="flex flex-col gap-2"><span class="text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Functions</span><div class="flex flex-wrap gap-2"><a href="#loadMesh" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">loadMesh</a> <a href="#loadSources" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">loadSources</a> <a href="#registerStd" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">registerStd</a></div></nav>
+<nav aria-label="Values" class="flex flex-col gap-2"><span class="text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Values</span><div class="flex flex-wrap gap-2"><a href="#aizawa" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">aizawa</a> <a href="#aizawaOrbit" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">aizawaOrbit</a> <a href="#backdrop" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">backdrop</a> <a href="#braid" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">braid</a> <a href="#curl" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">curl</a> <a href="#depthPoint" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">depthPoint</a> <a href="#displace" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">displace</a> <a href="#drift" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">drift</a> <a href="#drops" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">drops</a> <a href="#flatPoint" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">flatPoint</a> <a href="#flow" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">flow</a> <a href="#galaxy" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">galaxy</a> <a href="#glowPoint" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">glowPoint</a> <a href="#grid" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">grid</a> <a href="#hash" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">hash</a> <a href="#image" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">image</a> <a href="#imagePoints" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">imagePoints</a> <a href="#intro" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">intro</a> <a href="#lemniscate" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">lemniscate</a> <a href="#light" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">light</a> <a href="#linear" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">linear</a> <a href="#lorenz" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">lorenz</a> <a href="#lorenzOrbit" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">lorenzOrbit</a> <a href="#mesh" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">mesh</a> <a href="#meshNormals" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">meshNormals</a> <a href="#meshPoints" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">meshPoints</a> <a href="#noise" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">noise</a> <a href="#oscillate" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">oscillate</a> <a href="#path" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">path</a> <a href="#pathPoints" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">pathPoints</a> <a href="#pi" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">pi</a> <a href="#point" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">point</a> <a href="#pointer" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">pointer</a> <a href="#pointerTrail" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">pointerTrail</a> <a href="#polarLerp" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">polarLerp</a> <a href="#ramp" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">ramp</a> <a href="#repel" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">repel</a> <a href="#ripple" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">ripple</a> <a href="#rotate" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">rotate</a> <a href="#rotateX" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">rotateX</a> <a href="#rotateY" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">rotateY</a> <a href="#rotateZ" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">rotateZ</a> <a href="#saddle" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">saddle</a> <a href="#scale" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">scale</a> <a href="#scatter" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">scatter</a> <a href="#screenField" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">screenField</a> <a href="#scroll" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">scroll</a> <a href="#sequence" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">sequence</a> <a href="#shape" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">shape</a> <a href="#shell" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">shell</a> <a href="#sphere" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">sphere</a> <a href="#spring" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">spring</a> <a href="#streams" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">streams</a> <a href="#text" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">text</a> <a href="#textPoints" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">textPoints</a> <a href="#thomas" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">thomas</a> <a href="#thomasOrbit" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">thomasOrbit</a> <a href="#translate" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">translate</a> <a href="#viewport" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">viewport</a> <a href="#vortex" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">vortex</a> <a href="#waves" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">waves</a></div></nav>
+<nav aria-label="Types" class="flex flex-col gap-2"><span class="text-xs font-mono font-medium uppercase tracking-widest fg-neutral-11">Types</span><div class="flex flex-wrap gap-2"><a href="#SourceError" class="inline-flex items-center h-6 px-2.5 rounded-full bg-neutral-2 border border-neutral-6 hover:border-accent-1-7 no-underline fg-neutral-12 text-sm font-mono whitespace-nowrap">SourceError</a></div></nav>
+<h2 id="functions" class="text-2xl font-bold font-display tracking-tight pt-8">Functions</h2>
+<section id="loadMesh" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#loadMesh" class="no-underline font-mono fg-neutral-12">loadMesh</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">async function loadMesh(url: string): Promise&lt;Source&gt;</code></pre>
+<p>Fetches a <code class="font-mono">.glb</code> (or a <code class="font-mono">.gltf</code> with embedded buffers) and reads it into a mesh ready to
+sample: triangles in mesh heights, their normals and the area table (FR-108, ADR-0043).
+Never rejects: a file that cannot be fetched or read gives a source with an <code class="font-mono">error</code>
+naming the URL and the reason. <code class="font-mono">loadSources</code> calls it for each mesh a scene names, so a
+page rarely needs it directly.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">import { loadMesh } from '@flecker/std/sources/mesh';
+const source = await loadMesh('/models/kettle.glb');
+if (source.error) console.warn(source.error);</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/sources-mesh.ts:20</code> · import from <code class="font-mono">@flecker/std/sources/mesh</code></p>
+</section>
+<section id="loadSources" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#loadSources" class="no-underline font-mono fg-neutral-12">loadSources</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">async function loadSources(scene: unknown): Promise&lt;SourceError[]&gt;</code></pre>
+<p>Load every image, SVG file and glTF mesh a scene's sources name, so <code class="font-mono">std/imagePoints</code>,
+<code class="font-mono">std/pathPoints</code> and <code class="font-mono">std/meshPoints</code> can sample them (FR-106, FR-108, ADR-0038, ADR-0043). Each URL is fetched and decoded once
+and kept for the page's life; one that failed is tried again on the next call. Takes a
+scene or a JSON scene; await it before <code class="font-mono">mount</code> or <code class="font-mono">setScene</code>. Never rejects: it resolves
+to the sources that failed, and the player reports each as an <code class="font-mono">error</code> with the
+attribute's path. In Node it does nothing.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">import { loadSources } from '@flecker/std/sources';
+await loadSources(scene);
+const player = mount(canvas, scene);</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/sources.ts:148</code> · import from <code class="font-mono">@flecker/std/sources</code></p>
+</section>
+<section id="registerStd" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#registerStd" class="no-underline font-mono fg-neutral-12">registerStd</a><span class="text-xs font-mono fg-neutral-11">function</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">function registerStd(registry: Registry): void</code></pre>
+<p>Register every <code class="font-mono">std/*</code> plugin, so JSON scenes can name them (FR-063). Importing this
+pulls in all of <code class="font-mono">@flecker/std</code>; code-built scenes don't need it.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">import { loadScene, registry } from '@flecker/core';
+import { registerStd } from '@flecker/std/register';
+registerStd(registry);
+const r = loadScene(json);</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/register.ts:145</code> · import from <code class="font-mono">@flecker/std/register</code></p>
+</section>
+<h2 id="values" class="text-2xl font-bold font-display tracking-tight pt-8">Values</h2>
+<section id="aizawa" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#aizawa" class="no-underline font-mono fg-neutral-12">aizawa</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const aizawa = defineStdOperator(…)</code></pre>
+<p>The Aizawa attractor (a sphere pierced by a tube along its axis) as a streaming cloud,
+like <code class="font-mono">lorenz</code>: dx = (z − b)x − dy, dy = dx + (z − b)y,
+dz = c + az − z³/3 − (x² + y²)(1 + ez) + fzx³. Writes <code class="font-mono">x.life</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(aizawa(), rotate({ x: -1.2, spin: 0.2 }), scale(0.4, { of: 'minSide' }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/attractors.ts:194</code></p>
+</section>
+<section id="aizawaOrbit" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#aizawaOrbit" class="no-underline font-mono fg-neutral-12">aizawaOrbit</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const aizawaOrbit = defineStdAttribute(…)</code></pre>
+<p>Samples of the Aizawa orbit for <code class="font-mono">aizawa</code> (xyz, and a lifetime phase in w). Give it the
+same coefficients as the operator.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">attributes: { aizawaOrbit: aizawaOrbit() }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/attractors.ts:177</code></p>
+</section>
+<section id="backdrop" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#backdrop" class="no-underline font-mono fg-neutral-12">backdrop</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const backdrop = defineStdLayer(…)</code></pre>
+<p>An opaque radial gradient from <code class="font-mono">inner</code> at the canvas centre to <code class="font-mono">outer</code> at <code class="font-mono">radius</code> ×
+maxSide, shaped by <code class="font-mono">falloff</code>. Put it first in a <code class="font-mono">screen</code> pass under additive looks:
+light added onto a transparent canvas has alpha 0, and the page composites it away
+(color-and-blending).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">passes: [screen(backdrop({ inner: '#1A1430', outer: '#05050A' })), draw('stars', ramp())]</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/layers.ts:15</code></p>
+</section>
+<section id="braid" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#braid" class="no-underline font-mono fg-neutral-12">braid</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const braid = defineStdShape(…)</code></pre>
+<p>A (p, q) torus knot with a round tube, spinning along the knot and tumbling.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">shape(braid({ knotP: 2, knotQ: 5, tube: 0.43 }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/shapes/braid.ts:13</code></p>
+</section>
+<section id="curl" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#curl" class="no-underline font-mono fg-neutral-12">curl</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const curl = defineStdHelper(…)</code></pre>
+<p>A divergence-free 2D field: the curl of two octaves of <code class="font-mono">std/noise</code> at lattice coordinates
+<code class="font-mono">q</code>, the octaves sliding apart by <code class="font-mono">shift</code> cells; <code class="font-mono">detail</code> weighs the finer octave. Streams
+that follow it swirl without bunching up (FR-103).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="glsl">q += dt * $helper(curl)(q, $time * 0.5, 0.5);</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/helpers.ts:117</code></p>
+</section>
+<section id="depthPoint" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#depthPoint" class="no-underline font-mono fg-neutral-12">depthPoint</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const depthPoint = defineStdLook(…)</code></pre>
+<p>Soft round points with depth cues: nearer points are larger and more opaque, each point's
+size varies by its <code class="font-mono">jitter</code>, and points fade in with <code class="font-mono">Extra.intro</code> (FR-043). Depth runs
+0 (near) to 1 (far) across ±<code class="font-mono">depthRange</code> × minSide, matching <code class="font-mono">scale(0.48, { of: 'minSide' })</code>.
+With a <code class="font-mono">density</code> pass, dense regions brighten by <code class="font-mono">1 + boost·log(1 + densityScale·density)</code>,
+where boost goes from <code class="font-mono">introDensityBoost</code> to <code class="font-mono">densityBoost</code> as each particle arrives
+(FR-041). <code class="font-mono">x.highlight</code> (from <code class="font-mono">displace</code>) tints towards <code class="font-mono">touchAccent</code> and brightens.
+Colours clamp at white, so the glow shows on colours darker than white.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">draw('main', depthPoint({ color: '#5E8484', size: 1.6, depthRange: 0.48 }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/looks.ts:44</code></p>
+</section>
+<section id="displace" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#displace" class="no-underline font-mono fg-neutral-12">displace</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const displace = withDefinition(…)</code></pre>
+<p>Offset screen positions by a simulation's state <code class="font-mono">xy</code> (CSS px) and raise <code class="font-mono">x.highlight</code> to
+its <code class="font-mono">z</code> (FR-032), or with <code class="font-mono">speedHighlight</code> to its speed in <code class="font-mono">zw</code> (FR-039). A screen-stage
+operator: it runs after the world pipe.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(sequence([shell(), braid()]), scale(0.48, { of: 'minSide' }), displace(state('scatter')))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/pointer.ts:36</code></p>
+</section>
+<section id="drift" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#drift" class="no-underline font-mono fg-neutral-12">drift</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const drift = defineStdOperator(…)</code></pre>
+<p>Move each particle outward over a repeating lifetime and write its life fraction to
+<code class="font-mono">x.life</code> (0 at birth, 1 at death; ADR-0026), for looks such as <code class="font-mono">glowPoint</code> to fade by.
+Particles start where the pipe put them and travel <code class="font-mono">distance</code> × their distance from the
+centre, along the outward direction bent by a per-particle random unit vector
+(<code class="font-mono">dirJitter</code>). Lifetimes are staggered by a seeded phase, in seconds of scene time.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">sparks: particles({ count: 4000, position: pipe(emitFrom('main'), drift({ life: 5, distance: 1.4 })) })</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/drift.ts:16</code></p>
+</section>
+<section id="drops" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#drops" class="no-underline font-mono fg-neutral-12">drops</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const drops = defineStdSignal(…)</code></pre>
+<p>Recent pointer drops for ripples: <code class="font-mono">points[size]</code> = (x, y in CSS px from the centre, age in
+seconds, strength). A press drops one of strength 1; a move drops one of <code class="font-mono">moveStrength</code>
+at most every <code class="font-mono">interval</code> seconds (0 turns move drops off). Unlike the other pointer
+signals it stays on for touch, where taps are deliberate and the listeners passive
+(ADR-0032); off under reduced motion (FR-034).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">signals: { drops: drops({ size: 8 }) }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/signals.ts:353</code></p>
+</section>
+<section id="flatPoint" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#flatPoint" class="no-underline font-mono fg-neutral-12">flatPoint</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const flatPoint = defineStdLook(…)</code></pre>
+<p>Round points of one size and colour (FR-043).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">draw('main', flatPoint({ color: '#5E8484', size: 2 }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/looks.ts:12</code></p>
+</section>
+<section id="flow" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#flow" class="no-underline font-mono fg-neutral-12">flow</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const flow = defineStdOperator(…)</code></pre>
+<p>Stream particles through a 2D curl-noise field without per-particle state (FR-103). Each
+lifetime of <code class="font-mono">life</code> seconds starts at a seeded point spread over the view (<code class="font-mono">spread</code>), and
+the position at age <code class="font-mono">t</code> integrates <code class="font-mono">steps</code> midpoint steps of the field over <code class="font-mono">[0, t]</code>, so it
+is a function of scene time (ADR-0002). The field is two octaves of <code class="font-mono">std/noise</code> with
+cells of <code class="font-mono">scale</code> × minSide, drifting by <code class="font-mono">evolve</code> cells a second; <code class="font-mono">speed</code> is in minSide per
+second. Runs of particles from <code class="font-mono">std/streams</code> follow one streamline <code class="font-mono">trail</code> seconds apart
+end to end, which draws a trail. Writes <code class="font-mono">x.life</code> for looks such as <code class="font-mono">glowPoint</code>. Ignores the
+incoming position.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">currents: particles({ count: 24_000, position: pipe(flow({ life: 6, trail: 0.5 })) })</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/flow.ts:55</code></p>
+</section>
+<section id="galaxy" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#galaxy" class="no-underline font-mono fg-neutral-12">galaxy</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const galaxy = defineStdShape(…)</code></pre>
+<p>A spiral galaxy in the xy plane, unit-sized when <code class="font-mono">r</code> is 1: <code class="font-mono">arms</code> logarithmic-looking arms
+that turn <code class="font-mono">wind</code> radians from <code class="font-mono">inner</code> to the rim, each particle off its arm's centre line
+by up to <code class="font-mono">spread</code> radians (bunched to the centre by <code class="font-mono">spreadPow</code>) and <code class="font-mono">radialJitter</code> of its
+radius. A <code class="font-mono">field</code> fraction is spread evenly between the arms instead, and a <code class="font-mono">bulge</code>
+fraction fills a core ellipsoid of radius <code class="font-mono">bulgeSize</code>, flattened by <code class="font-mono">bulgeFlat</code>. The
+pattern turns at <code class="font-mono">spin</code> rad/s and the core <code class="font-mono">coreSpin</code> times faster again, so the middle
+visibly outruns the arms without winding them up. Extra random values per particle come
+from <code class="font-mono">std/hash</code> (ADR-0031). <code class="font-mono">thickness</code> puffs the disc, thinning to half at the rim. Tilt it with
+<code class="font-mono">rotate({ x })</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(shape(galaxy({ arms: 2, wind: 4.5 })), rotate({ x: -1.1 }), scale(0.45, { of: 'minSide' }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/shapes/galaxy.ts:21</code></p>
+</section>
+<section id="glowPoint" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#glowPoint" class="no-underline font-mono fg-neutral-12">glowPoint</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const glowPoint = defineStdLook(…)</code></pre>
+<p>Soft glowing points for short-lived particles such as sparks (FR-042). Each point has a
+solid <code class="font-mono">core</code> (a fraction of its radius) and a halo that falls off to its edge, so it shows
+around bright neighbours too. It fades in over the first <code class="font-mono">fadeIn</code> of its life and out
+between <code class="font-mono">fadeOut[0]</code> and <code class="font-mono">fadeOut[1]</code>, reading <code class="font-mono">x.life</code> from <code class="font-mono">drift</code> (ADR-0026), and is
+hidden until its intro has run (<code class="font-mono">x.intro</code>). <code class="font-mono">additive</code> 1 adds light (premultiplied with
+zero alpha); 0 paints over like <code class="font-mono">depthPoint</code>. Without a lifetime operator set
+<code class="font-mono">fadeIn: 0</code> so <code class="font-mono">x.life = 0</code> doesn't hide every point.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">draw('sparks', glowPoint({ color: '#E0E0E0', alpha: 0.45, fadeIn: 0.04, fadeOut: [0.3, 1] }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/looks.ts:113</code></p>
+</section>
+<section id="grid" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#grid" class="no-underline font-mono fg-neutral-12">grid</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const grid = defineStdOperator(…)</code></pre>
+<p>A flat lattice of <code class="font-mono">cols</code> × <code class="font-mono">rows</code> points, <code class="font-mono">width</code> × <code class="font-mono">depth</code> across, centred on the origin
+in the x–y plane (z = 0), by particle index: give the set <code class="font-mono">cols × rows</code> particles. An
+operator, not a shape, because shapes see <code class="font-mono">uv</code> but not the index. Ignores the incoming
+position.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">sheet: particles({ count: 200 * 120, position: pipe(grid({ cols: 200, rows: 120 })) })</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/tide.ts:16</code></p>
+</section>
+<section id="hash" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#hash" class="no-underline font-mono fg-neutral-12">hash</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const hash = defineStdHelper(…)</code></pre>
+<p>A hash of <code class="font-mono">p</code> in <code class="font-mono">[0, 1)</code>: the public-domain lowbias32 integer hash over the bits of each
+component. Salt the third component for independent values per particle:
+<code class="font-mono">$helper(hash)(vec3(uv, 1.0))</code>. Its constants are exempt from the literal lint (ADR-0031).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="glsl">float r = $helper(hash)(vec3($a.uv, $p.salt));</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/helpers.ts:65</code></p>
+</section>
+<section id="image" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#image" class="no-underline font-mono fg-neutral-12">image</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const image = defineStdOperator(…)</code></pre>
+<p>A picture that assembles out of a cloud (FR-104, ADR-0038): each particle flies from a
+seeded point up to <code class="font-mono">scatter</code> image heights away to its pixel of <code class="font-mono">pixels</code>, a
+<code class="font-mono">std/imagePoints</code> the set must give, over <code class="font-mono">assemble</code> seconds from scene time 0, each
+starting up to <code class="font-mono">stagger</code> seconds late. Once home it is lifted by <code class="font-mono">relief</code> × its tone in
+depth and drifts by <code class="font-mono">breathe</code> at <code class="font-mono">breatheSpeed</code> rad/s. Writes the tone to <code class="font-mono">x.life</code>, for
+<code class="font-mono">std/ramp</code> with <code class="font-mono">by: 'life'</code>, and the flight (rising and falling) to <code class="font-mono">x.highlight</code>. Output
+is in image heights from the centre; follow with <code class="font-mono">scale</code>. Ignores the incoming position.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">particles({
+  attributes: { pixels: imagePoints({ src: '/art/moth.png', by: 'dark' }) },
+  position: pipe(image({ assemble: 3 }), scale(0.8, { of: 'height' })),
+})</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/image.ts:78</code></p>
+</section>
+<section id="imagePoints" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#imagePoints" class="no-underline font-mono fg-neutral-12">imagePoints</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const imagePoints = defineStdAttribute(…)</code></pre>
+<p>Particles sampled from an image (FR-104, ADR-0038): <code class="font-mono">src</code> (a PNG, JPG, SVG or <code class="font-mono">data:</code> URL)
+is drawn at <code class="font-mono">size</code> px on its long side, and each particle takes a seeded pixel, drawn in
+proportion to its weight: brightness (<code class="font-mono">luma</code>), darkness (<code class="font-mono">dark</code>) or coverage (<code class="font-mono">alpha</code>),
+counted from <code class="font-mono">threshold</code> and raised to <code class="font-mono">gamma</code>. <code class="font-mono">xy</code> is in image heights from the centre,
+y up; <code class="font-mono">z</code> the pixel's tone, 0–1; <code class="font-mono">w</code> its sRGB packed as one integer (R × 65536 + G × 256</p>
+<ul class="flex flex-col gap-1 ps-6 list-disc"><li>B). The page must <code class="font-mono">await loadSources(scene)</code> from <code class="font-mono">@flecker/std/sources</code> first; a source not
+loaded, or one that failed, is an <code class="font-mono">error</code> with this attribute's path. Without a DOM (in
+Node) every point is 0.</li></ul>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">attributes: { pixels: imagePoints({ src: '/art/moth.png', by: 'dark' }) }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/image.ts:36</code></p>
+</section>
+<section id="intro" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#intro" class="no-underline font-mono fg-neutral-12">intro</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const intro = withDefinition(…)</code></pre>
+<p>Bring particles in from a start <code class="font-mono">field</code> (an operator, such as <code class="font-mono">screenField</code>) over the
+set's <code class="font-mono">intro</code> phase, then hand over to the rest of the pipe (FR-042). <code class="font-mono">order</code> picks who
+arrives first: <code class="font-mono">center-out</code> by distance from the centre, <code class="font-mono">random</code>, <code class="font-mono">linear</code> by index, or
+<code class="font-mono">custom</code> from the set's own <code class="font-mono">introOrder</code> attribute. Sets <code class="font-mono">Extra.intro</code> 0→1 for looks.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(sequence(shapes), scale(0.48, { of: 'minSide' }), intro(screenField(), { delay: 2.8, duration: 1.2 }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/intro.ts:58</code></p>
+</section>
+<section id="lemniscate" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#lemniscate" class="no-underline font-mono fg-neutral-12">lemniscate</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const lemniscate = defineStdShape(…)</code></pre>
+<p>A Bernoulli figure-eight swept into a twisted tube; the two crossings pass over each
+other by <code class="font-mono">cross</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">shape(lemniscate({ lobeSize: 1.05, thickness: 0.35 }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/shapes/lemniscate.ts:14</code></p>
+</section>
+<section id="light" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#light" class="no-underline font-mono fg-neutral-12">light</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const light = defineStdOperator(…)</code></pre>
+<p>A light that stays where it is while the set turns (FR-047, ADR-0044): shades each
+particle by its surface normal <code class="font-mono">x.normal</code> against <code class="font-mono">direction</code>, the way the light comes
+from (x right, y up, z towards the viewer), and writes the shade, <code class="font-mono">ambient</code> in shadow to 1
+facing the light, to <code class="font-mono">x.life</code>, for <code class="font-mono">std/ramp</code> with <code class="font-mono">by: 'life'</code>. <code class="font-mono">wrap</code> lets the light
+reach round the edge (0 is a hard terminator, 1 lights all but the far side). Put it
+after the operators that turn the set (<code class="font-mono">rotate</code>), so the normal is turned first; a
+particle with no normal (zero) gets <code class="font-mono">ambient</code>, and one still landing on a mesh is lit in
+proportion to how far it has come. Leaves the position as it is.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(shape(sphere()), mesh(), rotate({ spin: 0.2 }), light({ direction: [-0.4, 0.6, 0.7] }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/light.ts:19</code></p>
+</section>
+<section id="linear" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#linear" class="no-underline font-mono fg-neutral-12">linear</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const linear = defineStdMorph(…)</code></pre>
+<p>Straight-line blend between positions.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">sequence([shell(), braid()], { morph: linear() })</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/morphs.ts:35</code></p>
+</section>
+<section id="lorenz" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#lorenz" class="no-underline font-mono fg-neutral-12">lorenz</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const lorenz = defineStdOperator(…)</code></pre>
+<p>The Lorenz attractor as a streaming cloud (FR-103): each particle starts on a sample of
+the orbit (<code class="font-mono">lorenzOrbit</code>) and slides along it for its lifetime of <code class="font-mono">life</code> seconds, at
+<code class="font-mono">speed</code> units of the system's time a second, in <code class="font-mono">steps</code> midpoint steps of
+dx = σ(y − x), dy = x(ρ − z) − y, dz = xy − βz; then the wrap starts it over. Steps
+longer than about 0.05 of the system's time diverge (the default is 28 over 1.05). Output is
+<code class="font-mono">(q − center) × size</code>, about unit size. Writes <code class="font-mono">x.life</code>. Ignores the incoming position.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(lorenz(), rotate({ x: -1.4, spin: 0.15 }), scale(0.42, { of: 'minSide' }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/attractors.ts:136</code></p>
+</section>
+<section id="lorenzOrbit" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#lorenzOrbit" class="no-underline font-mono fg-neutral-12">lorenzOrbit</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const lorenzOrbit = defineStdAttribute(…)</code></pre>
+<p>Samples of the Lorenz orbit for <code class="font-mono">lorenz</code>, made on the CPU at prepare time (xyz, and a
+lifetime phase in w). Give it the same coefficients as the operator.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">attributes: { lorenzOrbit: lorenzOrbit({ rho: 30 }) }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/attractors.ts:116</code></p>
+</section>
+<section id="mesh" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#mesh" class="no-underline font-mono fg-neutral-12">mesh</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const mesh = defineStdOperator(…)</code></pre>
+<p>A model that particles gather into (FR-107, FR-109, ADR-0043): each particle moves from
+its incoming position to its point of <code class="font-mono">surface</code>, a <code class="font-mono">std/meshPoints</code> the set must give,
+over <code class="font-mono">arrive</code> seconds from scene time 0, each starting up to <code class="font-mono">stagger</code> seconds late, along
+<code class="font-mono">morph</code> (<code class="font-mono">polarLerp</code> by default). So <code class="font-mono">pipe(shape(sphere()), mesh(...))</code> turns a sphere into
+the model; with nothing before it the particles start at the centre. Writes the model's
+own depth, 0 at its back to 1 at its front, to <code class="font-mono">x.life</code> (it turns with the model: use
+<code class="font-mono">std/ramp</code> with <code class="font-mono">by: 'depth'</code> for depth as seen), and the move (rising and falling) to
+<code class="font-mono">x.highlight</code>. Carries the model's normal from <code class="font-mono">normals</code>, a <code class="font-mono">std/meshNormals</code> (zeros if the
+set leaves it out), to <code class="font-mono">x.normal</code>, growing from the incoming one as each particle lands,
+for <code class="font-mono">std/light</code> (ADR-0044). Output is in mesh heights from the centre; follow with <code class="font-mono">scale</code>
+and <code class="font-mono">rotate</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">particles({
+  attributes: { surface: meshPoints({ src: '/models/kettle.glb' }) },
+  position: pipe(shape(sphere()), mesh({ arrive: 3 }), rotate({ spin: 0.2 }), scale(0.5)),
+})</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/mesh.ts:89</code></p>
+</section>
+<section id="meshNormals" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#meshNormals" class="no-underline font-mono fg-neutral-12">meshNormals</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const meshNormals = defineStdAttribute(…)</code></pre>
+<p>The surface normal of each point <code class="font-mono">std/meshPoints</code> gives (FR-046, ADR-0044): three floats,
+a unit vector in the model's own frame. It draws from the same stream as <code class="font-mono">meshPoints</code>,
+seeded by <code class="font-mono">src</code> and <code class="font-mono">seed</code>, so give both the same: the normal at index i is that of the
+point at index i. <code class="font-mono">std/mesh</code> reads it as <code class="font-mono">normals</code> and carries it to <code class="font-mono">x.normal</code>. Without
+a DOM (in Node) every normal is 0.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">attributes: {
+  surface: meshPoints({ src: '/models/kettle.glb' }),
+  normals: meshNormals({ src: '/models/kettle.glb' }),
+}</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/mesh.ts:53</code></p>
+</section>
+<section id="meshPoints" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#meshPoints" class="no-underline font-mono fg-neutral-12">meshPoints</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const meshPoints = defineStdAttribute(…)</code></pre>
+<p>Particles on the surface of a glTF mesh (FR-107, ADR-0043): <code class="font-mono">src</code> (a <code class="font-mono">.glb</code>, or a <code class="font-mono">.gltf</code>
+with embedded buffers) is read with node transforms applied, and each particle takes a
+seeded triangle, drawn in proportion to its area, then a seeded point inside it, so any
+count covers the surface evenly. <code class="font-mono">xyz</code> is in mesh heights from the centre of the mesh's
+bounds, y up; <code class="font-mono">w</code> the triangle's normal packed into one float, which no look reads yet.
+The page must <code class="font-mono">await loadSources(scene)</code> from <code class="font-mono">@flecker/std/sources</code> first; a source not
+loaded, or one that failed, is an <code class="font-mono">error</code> with this attribute's path. Without a DOM (in
+Node) every point is 0.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">attributes: { surface: meshPoints({ src: '/models/kettle.glb' }) }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/mesh.ts:23</code></p>
+</section>
+<section id="noise" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#noise" class="no-underline font-mono fg-neutral-12">noise</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const noise = defineStdHelper(…)</code></pre>
+<p>2D value noise with its gradient, smooth (C1) between lattice points: returns
+<code class="font-mono">vec3(n, dn/dx, dn/dy)</code> with <code class="font-mono">n</code> in <code class="font-mono">[0, 1]</code>, for lattice coordinates <code class="font-mono">q</code>. <code class="font-mono">salt</code> picks an
+independent field. Built on <code class="font-mono">std/hash</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="glsl">vec3 n = $helper(noise)(q, 1.0); vec2 curl = vec2(n.z, -n.y);</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/helpers.ts:89</code></p>
+</section>
+<section id="oscillate" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#oscillate" class="no-underline font-mono fg-neutral-12">oscillate</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const oscillate = defineStdHelper(…)</code></pre>
+<p>One coordinate of a damped harmonic oscillator stepped exactly over <code class="font-mono">h</code> s: from position
+<code class="font-mono">x0</code> and velocity <code class="font-mono">v0</code>, toward the rest point <code class="font-mono">eq</code>, at natural frequency <code class="font-mono">w</code> (rad/s) and
+damping ratio <code class="font-mono">z</code>. Returns (x, v). Critically damped within <code class="font-mono">band</code> of 1. Stable for any <code class="font-mono">h</code>,
+so the motion does not depend on frame rate (ADR-0041).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="glsl">vec2 xv = $helper(oscillate)(prev.x, prev.z, 0.0, $p.omega, $p.damping, dt, $p.band);</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/helpers.ts:140</code></p>
+</section>
+<section id="path" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#path" class="no-underline font-mono fg-neutral-12">path</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const path = defineStdOperator(…)</code></pre>
+<p>A drawing that draws itself on (FR-105, ADR-0038): a pen runs along <code class="font-mono">line</code>, a
+<code class="font-mono">std/pathPoints</code> the set must give, in document order over <code class="font-mono">draw</code> seconds; particles
+behind it show, those ahead are hidden (<code class="font-mono">x.intro</code> 0, which looks multiply into alpha).
+The drawing holds <code class="font-mono">hold</code> seconds, then with <code class="font-mono">loop</code> it lets go over <code class="font-mono">release</code> seconds,
+each particle drifting up to <code class="font-mono">drift</code> viewBox heights as it fades, and starts again.
+Writes the arc position to <code class="font-mono">x.life</code>, for <code class="font-mono">std/ramp</code> with <code class="font-mono">by: 'life'</code>, and the pen's last
+<code class="font-mono">tip</code> of the drawing to <code class="font-mono">x.highlight</code>, for <code class="font-mono">glint</code>. Output is in viewBox heights from the
+centre; follow with <code class="font-mono">scale</code>. Ignores the incoming position.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">particles({
+  attributes: { line: pathPoints({ src: '/art/fern.svg' }) },
+  position: pipe(path({ draw: 4 }), scale(0.8, { of: 'height' })),
+})</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/path.ts:70</code></p>
+</section>
+<section id="pathPoints" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#pathPoints" class="no-underline font-mono fg-neutral-12">pathPoints</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const pathPoints = defineStdAttribute(…)</code></pre>
+<p>Particles laid along SVG path data, evenly by length (FR-105, ADR-0038): inline <code class="font-mono">d</code> in the
+units of <code class="font-mono">viewBox</code>, or <code class="font-mono">src</code>, the URL of an <code class="font-mono">.svg</code> file whose paths and basic shapes are
+used (it wins over <code class="font-mono">d</code>). <code class="font-mono">xy</code> is in viewBox heights from its centre, y up; <code class="font-mono">z</code> the
+particle's position along the whole drawing, 0–1 in document order; <code class="font-mono">w</code> its subpath's
+index over the last index. <code class="font-mono">jitter</code> spreads points across the stroke. A <code class="font-mono">src</code> needs
+<code class="font-mono">await loadSources(scene)</code> from <code class="font-mono">@flecker/std/sources</code> first, as images do; inline <code class="font-mono">d</code> needs
+nothing and samples in Node too.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">attributes: { line: pathPoints({ d: 'M10 80 C40 10 65 10 95 80', viewBox: '0 0 100 100' }) }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/path.ts:21</code></p>
+</section>
+<section id="pi" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#pi" class="no-underline font-mono fg-neutral-12">pi</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const pi = defineStdHelper(…)</code></pre>
+<p>π, without a literal in plugin GLSL (FR-060).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="glsl">float a = 2.0 * $helper(pi)() * $a.uv.x;</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/helpers.ts:11</code></p>
+</section>
+<section id="point" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#point" class="no-underline font-mono fg-neutral-12">point</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const point = defineStdOperator(…)</code></pre>
+<p>Every particle at one point (CSS px). Ignores the incoming position; used as an <code class="font-mono">intro</code>
+field or a placeholder.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">intro(point({ y: -300 }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/fields.ts:53</code></p>
+</section>
+<section id="pointer" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#pointer" class="no-underline font-mono fg-neutral-12">pointer</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const pointer = defineStdSignal(…)</code></pre>
+<p>The pointer over the canvas (FR-033): <code class="font-mono">pos</code> in CSS px from the centre (y up), <code class="font-mono">down</code>
+(0 or 1) and <code class="font-mono">velocity</code> in px/s. CPU values <code class="font-mono">active</code> and <code class="font-mono">idleFor</code> (s). Only with a fine
+pointer and without reduced motion (FR-034).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">signals: { mouse: pointer() }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/signals.ts:112</code></p>
+</section>
+<section id="pointerTrail" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#pointerTrail" class="no-underline font-mono fg-neutral-12">pointerTrail</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const pointerTrail = defineStdSignal(…)</code></pre>
+<p>A ring buffer of recent pointer points (FR-033, FR-037): <code class="font-mono">points[size]</code> = (x, y in CSS px
+from the centre, strength × envelope, age in s). Strength is <code class="font-mono">min(speed² × speedGain, 1)</code>
+with speed in min-side units per <code class="font-mono">1/rate</code> s; each point lives <code class="font-mono">life</code> frames (at <code class="font-mono">rate</code> per
+second), rising over the first <code class="font-mono">rise</code> of its life. With <code class="font-mono">every</code> 0 it records at most one
+point a frame; with <code class="font-mono">every</code> &gt; 0 it records on that clock, placing each point along the
+frame's move, so the ring holds the same stretch of time at any frame rate (ADR-0041). CPU
+values: <code class="font-mono">idleFor</code> (s) drives <code class="font-mono">scatter</code>'s sleep, <code class="font-mono">lifetime</code> is <code class="font-mono">life</code> in seconds. Fine
+pointers only, not under reduced motion (FR-034).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">signals: { pointer: pointerTrail({ size: 24, life: 100 }) }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/signals.ts:181</code></p>
+</section>
+<section id="polarLerp" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#polarLerp" class="no-underline font-mono fg-neutral-12">polarLerp</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const polarLerp = defineStdMorph(…)</code></pre>
+<p>Blend direction and distance separately (normalise, mix, renormalise, scale by the mixed
+length), so a morph never collapses through the centre. The default morph.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">sequence([shell(), braid()], { morph: polarLerp() })</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/morphs.ts:12</code></p>
+</section>
+<section id="ramp" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#ramp" class="no-underline font-mono fg-neutral-12">ramp</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const ramp = defineStdLook(…)</code></pre>
+<p>Soft points coloured from a three-stop ramp (FR-102). Each particle's place on the ramp,
+0 to 1, comes from <code class="font-mono">by</code>: <code class="font-mono">radius</code> (distance from the origin over <code class="font-mono">extent</code> × minSide),
+<code class="font-mono">depth</code> (near 0 to far 1 across ±<code class="font-mono">extent</code> × minSide) or <code class="font-mono">life</code> (<code class="font-mono">x.life</code> from a lifetime
+operator). The ramp runs <code class="font-mono">from</code> → <code class="font-mono">mid</code> (at <code class="font-mono">midAt</code>) → <code class="font-mono">to</code>, mixed in linear light
+(ADR-0007), and point size runs <code class="font-mono">sizeFrom</code> → <code class="font-mono">sizeTo</code> along it. <code class="font-mono">glint</code> brightens points by
+<code class="font-mono">x.highlight</code> (wave crests, ripples); <code class="font-mono">fade</code> fades points in over the first and out over
+the last <code class="font-mono">fade</code> of <code class="font-mono">x.life</code> (0 turns it off). <code class="font-mono">additive</code> 1 adds light;
+0 paints over. Points fade in with <code class="font-mono">x.intro</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">draw('stars', ramp({ by: 'radius', extent: 0.45, from: '#FFE7C2', mid: '#FF8FA3', to: '#6A8CFF' }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/looks.ts:165</code></p>
+</section>
+<section id="repel" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#repel" class="no-underline font-mono fg-neutral-12">repel</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const repel = withDefinition(…)</code></pre>
+<p>Push screen positions away from the pointer trail, without state (FR-033): each trail
+point pushes up to <code class="font-mono">impulsePx</code> within a Gaussian of <code class="font-mono">radius</code> × minSide.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(emitFrom('main'), repel(signal('pointer'), { impulsePx: 6 }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/pointer.ts:75</code></p>
+</section>
+<section id="ripple" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#ripple" class="no-underline font-mono fg-neutral-12">ripple</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const ripple = withDefinition(…)</code></pre>
+<p>Rings that spread from each <code class="font-mono">std/drops</code> point (FR-033's pointer, stateless): a train of
+<code class="font-mono">rings</code> waves of <code class="font-mono">wavelength</code> × minSide moving out at <code class="font-mono">speed</code> × minSide per second, fading
+over <code class="font-mono">life</code> seconds and with distance. Rings are ellipses squashed by <code class="font-mono">squash</code> in y (the
+cosine of the sheet's tilt), so on a tilted plane they lie flat on it; the lift moves
+screen y by up to <code class="font-mono">amplitude</code> px. Raises <code class="font-mono">x.highlight</code> on the rings. A screen-stage
+operator.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(grid(), rotate({ x: -1.1 }), scale(0.5, { of: 'minSide' }), ripple(signal('drops')))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/tide.ts:150</code></p>
+</section>
+<section id="rotate" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#rotate" class="no-underline font-mono fg-neutral-12">rotate</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const rotate = defineStdOperator(…)</code></pre>
+<p>Rotate positions about the x, then y, then z axis (radians), plus a steady <code class="font-mono">spin</code> about y
+in rad/s. Turns <code class="font-mono">x.normal</code> the same way, so <code class="font-mono">std/light</code> after it stays fixed (ADR-0044).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(shape(sphere()), rotate({ x: 0.3, spin: 0.2 }), scale(200))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/transform.ts:14</code></p>
+</section>
+<section id="rotateX" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#rotateX" class="no-underline font-mono fg-neutral-12">rotateX</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const rotateX = defineStdHelper(…)</code></pre>
+<p>Rotate <code class="font-mono">p</code> by <code class="font-mono">a</code> radians about the x axis.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="glsl">p = $helper(rotateX)(p, $p.tilt);</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/helpers.ts:24</code></p>
+</section>
+<section id="rotateY" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#rotateY" class="no-underline font-mono fg-neutral-12">rotateY</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const rotateY = defineStdHelper(…)</code></pre>
+<p>Rotate <code class="font-mono">p</code> by <code class="font-mono">a</code> radians about the y axis.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="glsl">p = $helper(rotateY)(p, $time * $p.spin);</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/helpers.ts:37</code></p>
+</section>
+<section id="rotateZ" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#rotateZ" class="no-underline font-mono fg-neutral-12">rotateZ</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const rotateZ = defineStdHelper(…)</code></pre>
+<p>Rotate <code class="font-mono">p</code> by <code class="font-mono">a</code> radians about the z axis.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="glsl">p = $helper(rotateZ)(p, $p.roll);</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/helpers.ts:50</code></p>
+</section>
+<section id="saddle" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#saddle" class="no-underline font-mono fg-neutral-12">saddle</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const saddle = defineStdShape(…)</code></pre>
+<p>A saddle surface (height ∝ x² − y²) over an annulus, with a warp and a radial curl
+(the reference's &quot;Reissner&quot; shape). <code class="font-mono">hole</code> keeps particles off the centre.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">shape(saddle({ saddle: 1.15, curl: 1.15 }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/shapes/saddle.ts:14</code></p>
+</section>
+<section id="scale" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#scale" class="no-underline font-mono fg-neutral-12">scale</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const scale = withDefinition(…)</code></pre>
+<p>Scale positions by <code class="font-mono">factor</code>, optionally times a canvas dimension in CSS px, so a unit
+shape fills a share of the viewport (ADR-0005).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(sequence([shell(), braid()]), scale(0.48, { of: 'minSide' }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/scale.ts:43</code></p>
+</section>
+<section id="scatter" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#scatter" class="no-underline font-mono fg-neutral-12">scatter</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const scatter = defineStdSimulation(…)</code></pre>
+<p>Pointer scatter (FR-032): particles near the trail get an impulse along a per-particle
+random direction, then drift back as the offset decays. State: <code class="font-mono">xy</code> = offset in CSS px,
+<code class="font-mono">z</code> = highlight. The trail is a Gaussian of <code class="font-mono">radius</code> × minSide around each point;
+<code class="font-mono">damping</code> and <code class="font-mono">highlightDecay</code> are per <code class="font-mono">1/rate</code> s, so the feel holds at any frame rate.
+Sleeps after <code class="font-mono">sleepAfter</code> s without pointer movement (NFR-005). Read it with <code class="font-mono">displace</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">signals: { pointer: pointerTrail() },
+state: { scatter: simulate('main', scatter({ trail: signal('pointer'), impulsePx: 1.5 })) },</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/simulations.ts:18</code></p>
+</section>
+<section id="screenField" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#screenField" class="no-underline font-mono fg-neutral-12">screenField</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const screenField = defineStdOperator(…)</code></pre>
+<p>Spread particles over the canvas from a seeded <code class="font-mono">home</code> position, with an optional tide:
+a sum of <code class="font-mono">tideHarmonics</code> sine waves moving across x. Ignores the incoming position; used
+as an <code class="font-mono">intro</code> field.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">intro(screenField({ spread: 1.1, tideAmp: 24 }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/fields.ts:15</code></p>
+</section>
+<section id="scroll" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#scroll" class="no-underline font-mono fg-neutral-12">scroll</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const scroll = defineStdSignal(…)</code></pre>
+<p>Scroll progress as the canvas crosses the viewport (FR-033): <code class="font-mono">progress</code> 0 (canvas below the
+fold) → 1 (scrolled past the top) and <code class="font-mono">velocity</code> in progress per second.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">signals: { scroll: scroll() }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/signals.ts:290</code></p>
+</section>
+<section id="sequence" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#sequence" class="no-underline font-mono fg-neutral-12">sequence</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const sequence = withDefinition(…)</code></pre>
+<p>Cycle through shapes: hold each for <code class="font-mono">hold</code> seconds, then morph to the next over <code class="font-mono">blend</code>
+(FR-015, FR-016). The period is <code class="font-mono">shapes.length × (hold + blend)</code>. Shape params live at
+<code class="font-mono">….position.&lt;i&gt;.shapes.&lt;j&gt;.&lt;name&gt;</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">sequence([shell(), braid(), saddle(), lemniscate()], { hold: 6, blend: 0.5 })</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/sequence.ts:74</code></p>
+</section>
+<section id="shape" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#shape" class="no-underline font-mono fg-neutral-12">shape</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const shape = withDefinition(…)</code></pre>
+<p>Place particles on one shape of radius <code class="font-mono">radius</code> (FR-014). The shape's params live at
+<code class="font-mono">….position.&lt;i&gt;.shape.&lt;name&gt;</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">particles({ count: 20_000, position: pipe(shape(sphere()), scale(0.4, { of: 'minSide' })) })</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/shape.ts:28</code></p>
+</section>
+<section id="shell" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#shell" class="no-underline font-mono fg-neutral-12">shell</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const shell = defineStdShape(…)</code></pre>
+<p>A coiled shell: a ring swept along a twisting spine whose radius swells with <code class="font-mono">coils</code> and
+pinches at its waist, folded and tumbling over time. Unit-sized when <code class="font-mono">r</code> is 1.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">sequence([shell({ coils: 0.95, pinch: 0.25 }), braid()])</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/shapes/shell.ts:14</code></p>
+</section>
+<section id="sphere" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#sphere" class="no-underline font-mono fg-neutral-12">sphere</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const sphere = defineStdShape(…)</code></pre>
+<p>A sphere of radius <code class="font-mono">r</code>, with optional spin about the vertical axis.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(shape(sphere({ spin: 0.2 })), scale(0.4, { of: 'minSide' }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/shapes/sphere.ts:12</code></p>
+</section>
+<section id="spring" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#spring" class="no-underline font-mono fg-neutral-12">spring</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const spring = defineStdSimulation(…)</code></pre>
+<p>Pointer springs (FR-036 – FR-039, ADR-0041): each particle is pulled home by a damped spring
+and pushed by the pointer's recent path. State: <code class="font-mono">xy</code> = offset in CSS px, <code class="font-mono">zw</code> = velocity in
+px/s. The spring is stepped exactly, so it moves the same at any frame rate and survives a
+stall; the pointer's force is integrated along the trail's segments and held over sub-steps
+of at most <code class="font-mono">1 / subRate</code> s. Seeded masses (<code class="font-mono">massSpread</code>) make heavy particles move less and
+later. Sleeps once the pointer has been idle for the trail's life plus the settle time. Read
+it with <code class="font-mono">displace</code>, with <code class="font-mono">speedHighlight</code> set for a glow while particles move.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">signals: { pointer: pointerTrail({ every: 1 / 60, life: 24 }) },
+state: { spring: simulate('main', spring({ trail: signal('pointer') })) },</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/simulations.ts:98</code></p>
+</section>
+<section id="streams" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#streams" class="no-underline font-mono fg-neutral-12">streams</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const streams = defineStdAttribute(…)</code></pre>
+<p>Seeded streams for <code class="font-mono">flow</code> (FR-103): particles in runs of <code class="font-mono">group</code> share a spawn seed and a
+lifetime phase (<code class="font-mono">xyz</code>), and <code class="font-mono">w</code> is each one's place in its run (<code class="font-mono">k / group</code>), so a run
+draws one streamline as a head and its trail.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">attributes: { flowStream: streams({ group: 12 }) }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/flow.ts:15</code></p>
+</section>
+<section id="text" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#text" class="no-underline font-mono fg-neutral-12">text</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const text = defineStdOperator(…)</code></pre>
+<p>Particles that settle into a word, breathe, then come apart and gather into the next
+(FR-101): four word slots from <code class="font-mono">textA</code> (words 1–2) and <code class="font-mono">textB</code> (words 3–4), both
+<code class="font-mono">std/textPoints</code>; give both the same <code class="font-mono">text</code> and <code class="font-mono">pair</code> 0 and 1, and a list of 1–4 words
+wraps round to fill the slots. Each word holds <code class="font-mono">hold</code> seconds, then the next forms over
+<code class="font-mono">blend</code> seconds while the points fly up to <code class="font-mono">scatter</code> em apart into a ball and turn by up
+to <code class="font-mono">swirl</code> radians about the centre. <code class="font-mono">breathe</code> em of slow
+motion in depth, at <code class="font-mono">breatheSpeed</code> rad/s, keeps a held word alive. Output is in em;
+follow with <code class="font-mono">scale</code>. Writes the transition (0 to 1 and back) to <code class="font-mono">x.highlight</code>. Ignores the
+incoming position.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(text({ hold: 3 }), scale(0.16, { of: 'width' }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/text.ts:115</code></p>
+</section>
+<section id="textPoints" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#textPoints" class="no-underline font-mono fg-neutral-12">textPoints</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const textPoints = defineStdAttribute(…)</code></pre>
+<p>Two words of <code class="font-mono">text</code> (a space-separated list, wrapping round: word <code class="font-mono">2 × pair</code> and the next)
+rendered in <code class="font-mono">font</code> (a CSS font with <code class="font-mono">{px}</code> for the size, e.g. <code class="font-mono">700 {px} &quot;Paper Mono&quot;</code>) at
+<code class="font-mono">px</code> pixels a em, sampled per particle (FR-101): each particle takes a seeded random ink
+pixel of each word, moved by up to <code class="font-mono">jitter</code> px, so any count fills the word (ADR-0033).
+<code class="font-mono">xy</code> is the first word, <code class="font-mono">zw</code> the second, in em from the word's centre, y up. Runs at prepare
+time on the main thread: the page must have loaded the font first, or the canvas falls back
+to another one. Without a 2D canvas (in Node) every point is 0.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">attributes: { textA: textPoints({ text: 'FLOW FORM', pair: 0 }) }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/text.ts:64</code></p>
+</section>
+<section id="thomas" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#thomas" class="no-underline font-mono fg-neutral-12">thomas</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const thomas = defineStdOperator(…)</code></pre>
+<p>Thomas's cyclically symmetric attractor as a streaming cloud, like <code class="font-mono">lorenz</code>:
+dx = sin y − bx, dy = sin z − by, dz = sin x − bz. Smaller <code class="font-mono">b</code> is more chaotic.
+Writes <code class="font-mono">x.life</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(thomas(), rotate({ x: 0.6, spin: 0.2 }), scale(0.4, { of: 'minSide' }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/attractors.ts:242</code></p>
+</section>
+<section id="thomasOrbit" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#thomasOrbit" class="no-underline font-mono fg-neutral-12">thomasOrbit</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const thomasOrbit = defineStdAttribute(…)</code></pre>
+<p>Samples of the Thomas orbit for <code class="font-mono">thomas</code> (xyz, and a lifetime phase in w). Give it the
+same <code class="font-mono">b</code> as the operator.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">attributes: { thomasOrbit: thomasOrbit({ b: 0.2 }) }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/attractors.ts:225</code></p>
+</section>
+<section id="translate" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#translate" class="no-underline font-mono fg-neutral-12">translate</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const translate = defineStdOperator(…)</code></pre>
+<p>Move positions by (x, y, z) CSS px (ADR-0005: origin at the canvas centre, y up).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(shape(sphere()), scale(120), translate({ x: -200 }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/transform.ts:43</code></p>
+</section>
+<section id="viewport" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#viewport" class="no-underline font-mono fg-neutral-12">viewport</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const viewport = defineStdSignal(…)</code></pre>
+<p>The canvas size as a signal: <code class="font-mono">size</code> = (width, height, minSide, dpr), the same values as
+<code class="font-mono">$view</code> (FR-033).</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">signals: { view: viewport() }</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/signals.ts:84</code></p>
+</section>
+<section id="vortex" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#vortex" class="no-underline font-mono fg-neutral-12">vortex</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const vortex = withDefinition(…)</code></pre>
+<p>Swirl screen positions around the pointer trail, without state: each trail point turns
+the positions near it by up to <code class="font-mono">strength</code> radians, weighted by a Gaussian of <code class="font-mono">radius</code> ×
+minSide and the point's own weight, so a moving pointer stirs and a still one lets go.
+Raises <code class="font-mono">x.highlight</code> where it turns. A screen-stage operator.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(flow(), vortex(signal('pointer'), { strength: 3 }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/flow.ts:137</code></p>
+</section>
+<section id="waves" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#waves" class="no-underline font-mono fg-neutral-12">waves</a><span class="text-xs font-mono fg-neutral-11">const</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">const waves = defineStdOperator(…)</code></pre>
+<p>Roll a plane with <code class="font-mono">count</code> directional Gerstner waves (FR-103's stateless motion). Wave <code class="font-mono">k</code>
+has <code class="font-mono">falloff^k</code> of the first one's <code class="font-mono">amplitude</code> and <code class="font-mono">wavelength</code>, a direction within
+<code class="font-mono">spread</code> radians of <code class="font-mono">direction</code> (fixed per <code class="font-mono">k</code> by <code class="font-mono">std/hash</code>), and the deep-water speed
+for its length (<code class="font-mono">speed</code> for the first). <code class="font-mono">choppy</code> pulls points towards the crests. Lifts
+along z, in the units of the incoming position; place it before <code class="font-mono">rotate</code> and <code class="font-mono">scale</code>.
+Writes the crest height (0 to 1) to <code class="font-mono">x.highlight</code>.</p>
+<h4 class="text-sm font-semibold fg-neutral-11">Example</h4>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">pipe(grid(), waves({ amplitude: 0.04 }), rotate({ x: -1.1 }), scale(0.5, { of: 'minSide' }))</code></pre>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/operators/tide.ts:52</code></p>
+</section>
+<h2 id="types" class="text-2xl font-bold font-display tracking-tight pt-8">Types</h2>
+<section id="SourceError" class="flex flex-col gap-3 pt-6 border-t border-neutral-4">
+<h3 class="flex items-baseline gap-3 text-lg font-semibold"><a href="#SourceError" class="no-underline font-mono fg-neutral-12">SourceError</a><span class="text-xs font-mono fg-neutral-11">interface</span></h3>
+<pre class="px-5 py-3 rounded-md bg-neutral-2 overflow-x-auto whitespace-pre text-sm"><code class="font-mono" data-lang="ts">interface SourceError {
+  readonly src: string;
+  readonly message: string;
+}</code></pre>
+<p>A source <code class="font-mono">loadSources</code> could not load: its URL and why.</p>
+<p class="text-sm fg-neutral-11">Source: <code class="font-mono">packages/std/src/sources.ts:7</code> · import from <code class="font-mono">@flecker/std/sources</code></p>
+</section>
+        </article>
+      </main>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>&lt;flecker-player&gt;</title>
+    <!-- The docs site's copies of the packages; use your own URLs or a bundler. -->
+    <script type="importmap">
+      {
+        "imports": {
+          "@flecker/core": "../../lib/core/index.js",
+          "@flecker/std": "../../lib/std/index.js",
+          "@flecker/std/register": "../../lib/std/register.js",
+          "@flecker/element": "../../lib/element/index.js",
+          "@flecker/element/define": "../../lib/element/define.js"
+        }
+      }
+    </script>
+    <style>
+      html, body { margin: 0; height: 100%; background: #111; }
+    </style>
+    <!-- #region script -->
+    <script type="module">
+      import { registry } from '@flecker/core';
+      import { registerStd } from '@flecker/std/register';
+
+      // Register the plugins the JSON names, then define the element.
+      registerStd(registry);
+      await import('@flecker/element/define');
+    </script>
+    <!-- #endregion -->
+  </head>
+  <body>
+    <!-- #region element -->
+    <flecker-player
+      src="rings.json"
+      param-passes.0.look.color="#cfe8ff"
+      style="position: fixed; inset: 0"
+    ></flecker-player>
+    <!-- #endregion -->
+    <script type="module">
+      // For the tests: data-state on <html> says whether the element came up.
+      const el = document.querySelector('flecker-player');
+      const root = document.documentElement;
+      el.addEventListener('flecker-error', (e) => {
+        root.dataset.state = 'error';
+        root.dataset.error = `${e.detail.path}: ${e.detail.message}`;
+      });
+      el.addEventListener('flecker-ready', () => {
+        if (root.dataset.state === 'error') return;
+        const color = el.player?.params.get('passes.0.look.color');
+        root.dataset.state = color === '#cfe8ff' ? 'ready' : 'error';
+        if (color !== '#cfe8ff') root.dataset.error = `param-* not applied: ${color}`;
+      });
+    </script>
+  </body>
+</html>
