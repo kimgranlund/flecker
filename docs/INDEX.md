@@ -55,6 +55,7 @@ not listed here, it does not exist yet — add the row when you add the file.
 | [insights.md](01-research/insights.md) | Distilled lessons and patterns we are adopting or avoiding |
 | [m5-profile.md](01-research/m5-profile.md) | M5 GPU and JS profile of the reference scene on this Mac (present pass, pipe cost, density size, tiers) |
 | [m10-sources-spike.md](01-research/m10-sources-spike.md) | M10 spike: decoding PNG, JPG and SVG in each engine, cross-origin images, and the path parser's size |
+| [m13-mesh-spike.md](01-research/m13-mesh-spike.md) | M13 spike: the glTF reader's size and its parse time in each engine |
 | [m11-spring-spike.md](01-research/m11-spring-spike.md) | M11 spike: exact spring integration, pointer forces over a path, settling, and GPU cost |
 | [name-check.md](01-research/name-check.md) | M12: whether the name Flecker is free on npm, GitHub, domains and trademark indexes |
 | [release-audit.md](01-research/release-audit.md) | M12: what going public would publish: reference-site material, the face map, licences, secrets, personal data, Edge |

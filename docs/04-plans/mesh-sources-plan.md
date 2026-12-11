@@ -49,7 +49,7 @@ triangles, node transforms applied; `extensionsRequired` and sparse accessors ar
 | # | Task | Reqs | Acceptance |
 |---|---|---|---|
 | 1 ✓ | This plan approved; ADR-0043 accepted; FR-107 – FR-109 in `functional.md` and `traceability.md`; the milestone row; the draft marked promoted. Done 2026-12-10 | — | Docs check passes |
-| 2 | Spike: the min+gzip size of a minimal glTF reader (`.glb` header and chunks, JSON, accessors, node transforms) and its parse time for a 100k-triangle `.glb` in Chromium, Firefox and WebKit; results in `docs/01-research/m13-mesh-spike.md` | NFR-011 | The plan says where the reader lives: `@flecker/std/sources`, or an entry of its own if that entry would pass 2 KB |
+| 2 ✓ | Spike: the min+gzip size of a minimal glTF reader (`.glb` header and chunks, JSON, accessors, node transforms) and its parse time for a 100k-triangle `.glb` in Chromium, Firefox and WebKit; results in `docs/01-research/m13-mesh-spike.md` | NFR-011 | The plan says where the reader lives: `@flecker/std/sources`, or an entry of its own if that entry would pass 2 KB. Done 2026-12-10 ([the M13 spike](../01-research/m13-mesh-spike.md)): the reader is 1.39 KB gzipped (about 1.6 KB with the area table and normals), so meshes get the entry `@flecker/std/sources/mesh`; 99k triangles parse in 6 – 11 ms in every engine, so no worker or cap |
 | 3 | Pure code in `packages/std/src/sources/mesh.ts`: `parseGltf` (both forms) to world-space triangles, and `sampleMesh` (area table, barycentric picks, packed normal). Vitest with meshes built in the test | FR-107 | Each accessor component type, indexed and not, node transforms, each refused feature, an even fill, the same seed giving the same points |
 | 4 | `loadSources` learns meshes; `std/meshPoints` reads the cache (zeros in Node, as images are) | FR-108 | Vitest for the walk; the three e2e error cases, `ready` once |
 | 5 | `std/mesh`, each param with its `/** */` description; size-limit entries; registered in `@flecker/std/register`; `generate()` timed at 180,000 points | FR-107, FR-109 | `scene.test.ts` compiles it; GPU positions match the attribute at fixed times; JSON round-trip through `registerStd` |
@@ -64,8 +64,8 @@ triangles, node transforms applied; `extensionsRequired` and sparse accessors ar
 - Morphing from one mesh into another within one operator.
 
 ## Risks
-- The reader does not fit `@flecker/std/sources`' 2 KB: it gets an entry of its own
-  (`@flecker/std/sources/mesh`), decided in task 2.
-- Parsing a large mesh on the main thread is slow: task 2 measures it; a cap on triangles
-  or a worker is a later choice.
+- The reader does not fit `@flecker/std/sources`' 2 KB: settled in task 2, it gets the entry
+  `@flecker/std/sources/mesh`.
+- Parsing a large mesh on the main thread is slow: task 2 measured 6 – 11 ms for 99k
+  triangles, so it stays on the main thread.
 - Area sampling spends particles on hidden inner geometry: a note for authors in the guide.
