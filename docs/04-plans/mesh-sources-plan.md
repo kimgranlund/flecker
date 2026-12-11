@@ -50,7 +50,7 @@ triangles, node transforms applied; `extensionsRequired` and sparse accessors ar
 |---|---|---|---|
 | 1 ✓ | This plan approved; ADR-0043 accepted; FR-107 – FR-109 in `functional.md` and `traceability.md`; the milestone row; the draft marked promoted. Done 2026-12-10 | — | Docs check passes |
 | 2 ✓ | Spike: the min+gzip size of a minimal glTF reader (`.glb` header and chunks, JSON, accessors, node transforms) and its parse time for a 100k-triangle `.glb` in Chromium, Firefox and WebKit; results in `docs/01-research/m13-mesh-spike.md` | NFR-011 | The plan says where the reader lives: `@flecker/std/sources`, or an entry of its own if that entry would pass 2 KB. Done 2026-12-10 ([the M13 spike](../01-research/m13-mesh-spike.md)): the reader is 1.39 KB gzipped (about 1.6 KB with the area table and normals), so meshes get the entry `@flecker/std/sources/mesh`; 99k triangles parse in 6 – 11 ms in every engine, so no worker or cap |
-| 3 | Pure code in `packages/std/src/sources/mesh.ts`: `parseGltf` (both forms) to world-space triangles, and `sampleMesh` (area table, barycentric picks, packed normal). Vitest with meshes built in the test | FR-107 | Each accessor component type, indexed and not, node transforms, each refused feature, an even fill, the same seed giving the same points |
+| 3 ✓ | Pure code in `packages/std/src/sources/mesh.ts`: `parseGltf` (both forms) to world-space triangles, and `sampleMesh` (area table, barycentric picks, packed normal). Vitest with meshes built in the test | FR-107 | Each accessor component type, indexed and not, node transforms, each refused feature, an even fill, the same seed giving the same points. Done 2026-12-10: `readGltf`, `prepareMesh` (centre, mesh heights, unit normals, area table) and `sampleMesh` (packs the normal with `packNormal`) in `packages/std/test/mesh.test.ts`, 12 tests; a mirroring transform keeps triangles front-facing. The loader side (`readGltf` + `prepareMesh`) is 2,000 B min+gzip, 1,768 B without its error messages; the sampler side 416 B. So the 2 KB entry planned for task 4 has no room for its fetch and cache code: open, see Risks |
 | 4 | `loadSources` learns meshes; `std/meshPoints` reads the cache (zeros in Node, as images are) | FR-108 | Vitest for the walk; the three e2e error cases, `ready` once |
 | 5 | `std/mesh`, each param with its `/** */` description; size-limit entries; registered in `@flecker/std/register`; `generate()` timed at 180,000 points | FR-107, FR-109 | `scene.test.ts` compiles it; GPU positions match the attribute at fixed times; JSON round-trip through `registerStd` |
 | 6 | `tools/make-mesh.mjs` writes an original `.glb`, kept in the repository; docs-site example `17-mesh.js`, the file copied through `SCENE_FILES`; the catalogue at 66 plugins | FR-112 | The example lights at least 3% of its stage in every browser |
@@ -66,6 +66,10 @@ triangles, node transforms applied; `extensionsRequired` and sparse accessors ar
 ## Risks
 - The reader does not fit `@flecker/std/sources`' 2 KB: settled in task 2, it gets the entry
   `@flecker/std/sources/mesh`.
+- **Open (task 4):** `@flecker/std/sources/mesh` will pass its planned 2 KB once it fetches
+  and caches (the reader alone is 2,000 B after task 3). That limit is the project's, not
+  NFR-011's; the choice is a 3 KB limit for that entry, or terser error messages (about
+  230 B) at the cost of FR-108's reasons.
 - Parsing a large mesh on the main thread is slow: task 2 measured 6 – 11 ms for 99k
   triangles, so it stays on the main thread.
 - Area sampling spends particles on hidden inner geometry: a note for authors in the guide.
