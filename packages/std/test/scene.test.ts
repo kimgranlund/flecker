@@ -330,6 +330,53 @@ describe('Sources plugins compile (FR-104, FR-105, ADR-0038)', () => {
   });
 });
 
+describe('Mesh plugins compile (FR-107, FR-109, ADR-0043)', () => {
+  const { mesh, meshPoints, ramp, linear, shape, sphere, rotate } = std;
+  const scene = defineScene({
+    particles: {
+      model: particles({
+        count: 300,
+        attributes: { surface: meshPoints({ src: '/a.glb' }) },
+        position: pipe(
+          shape(sphere()),
+          mesh({ morph: linear() }),
+          rotate({ spin: 0.2 }),
+          scale(0.5),
+        ),
+      }),
+    },
+    passes: [draw('model', ramp({ by: 'life' }))],
+  });
+
+  it('links mesh after a shape, with its morph, from the attribute the set gives', () => {
+    const r = compile(scene, new Registry());
+    expect(r.errors).toEqual([]);
+    expect(r.warnings).toEqual([]);
+    expect(r.params.get('particles.model.attributes.surface.src')).toMatchObject({
+      structural: true,
+    });
+    expect(r.params.has('particles.model.position.1.arrive')).toBe(true);
+  });
+
+  it('names the attribute a set leaves out, which the operator does not bundle (NFR-011)', () => {
+    const bare = defineScene({
+      particles: { model: particles({ count: 10, position: pipe(mesh()) }) },
+      passes: [draw('model', ramp())],
+    });
+    expect(compile(bare, new Registry()).errors).toContainEqual({
+      path: 'particles.model.attributes.surface',
+      message: expect.stringContaining('std/meshPoints'),
+    });
+  });
+
+  it('gives zeros in Node, where there is no DOM to load the model', () => {
+    const def = meshPoints.definition as unknown as {
+      generate: (n: number, r: () => number, v: object) => Float32Array;
+    };
+    expect(Array.from(def.generate(2, Math.random, { src: '/a.glb' }))).toEqual(Array(8).fill(0));
+  });
+});
+
 describe('sequence timing (FR-015)', () => {
   const def = (std.sequence.definition as Definition).hooks as {
     frame: (ctx: unknown, out: Record<string, number>) => void;

@@ -83,6 +83,7 @@ const LIB_PACKAGES = [
 const SCENE_FILES = {
   portrait: ['examples/m7/face-map.png'],
   dandelion: ['examples/m7/dandelion-shade.svg', 'examples/m7/dandelion-lines.svg'],
+  seashell: ['examples/m7/seashell.glb'],
 };
 
 /** A gallery scene imported by an example: `../../scenes/<name>.ts`. */

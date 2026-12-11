@@ -16,6 +16,12 @@ related: [FR-107, FR-108, FR-109, FR-106, NFR-011, ADR-0038, ADR-0008, ADR-0002,
 > scene names a mesh. Its size-limit is 3 KB, not 2 KB: the reader and mesh preparation are
 > 2,000 B min+gzip before loading, and its errors keep their reasons (FR-108). NFR-011's
 > 2 KB still holds for each plugin.
+>
+> Note 2026-12-10 (the project lead, at the plan's task 5): `std/mesh` writes the model's own
+> depth to `x.life`, 0 at its back to 1 at its front, not the facing of its normal. Decoding
+> the packed normal in GLSL needs the constants 4095 and 4096, which Rule 4's literal lint
+> refuses; an exemption was not worth it for a first look. The normal stays in `w`, unread,
+> for the follow-up look that shades by it.
 
 ## Context
 - M13 ([mesh sources plan](../04-plans/mesh-sources-plan.md)) samples particles from the
@@ -54,7 +60,7 @@ related: [FR-107, FR-108, FR-109, FR-106, NFR-011, ADR-0038, ADR-0008, ADR-0002,
   over `arrive` seconds, with a seeded delay and a morph (`polarLerp` by default), so
   `pipe(shape(sphere()), mesh(...))` morphs a shape into the model. Position stays a
   function of attributes, time and params (ADR-0002). It writes the facing of the point's
-  normal to `x.life`, for `std/ramp` with `by: 'life'`.
+  normal to `x.life`, for `std/ramp` with `by: 'life'` (amended: its depth; see the note above).
 
 ## Consequences
 - Good: core and the adapters do not change; the cost is paid only by scenes with meshes.

@@ -60,7 +60,7 @@ load drops before calling a failure real.
 | `packages/*/dist/` | Builds | Written by `pnpm build`; not in git |
 | `scenes/` | Gallery scenes as TypeScript | By hand (the `particle-scene` skill) |
 | `examples/m7/*.json` | Gallery scenes as JSON | Written by `tools/export-scene.mjs` (or `bake-preset --check`); `tint-sphere.json` by hand |
-| `examples/m7/face-map.png`, `dandelion-*.svg` | Scene inputs | Written by `tools/bake-face.mjs`, `tools/draw-dandelion.mjs` |
+| `examples/m7/face-map.png`, `dandelion-*.svg`, `seashell.glb` | Scene inputs | Written by `tools/bake-face.mjs`, `tools/draw-dandelion.mjs`, `tools/make-mesh.mjs` |
 | `examples/m7/` (other files), `examples/next/`, `examples/passes/` | Gallery page, Next.js example, raw passes for tests | By hand |
 | `site/examples/`, `site/guides/`, `site/pages/` | Docs-site examples, guide code, guide text | By hand |
 | `site/dist/` | Docs site | Written by `pnpm site`; not in git |

@@ -391,6 +391,22 @@
     "gzip": true
   },
   {
+    "name": "@flecker/std meshPoints (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ meshPoints }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
+    "name": "@flecker/std mesh (NFR-011: min+gzip)",
+    "path": "packages/std/dist/index.js",
+    "import": "{ mesh }",
+    "ignore": ["@flecker/core"],
+    "limit": "2 KB",
+    "gzip": true
+  },
+  {
     "name": "@flecker/vanilla (NFR-013: min+gzip)",
     "path": "packages/vanilla/dist/index.js",
     "import": "*",

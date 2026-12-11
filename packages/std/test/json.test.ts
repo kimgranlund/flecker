@@ -85,6 +85,28 @@ describe('JSON scenes (FR-063)', () => {
     }
   });
 
+  it('round-trips a mesh scene, with its shape and morph, to an identical IR (FR-107, FR-109)', () => {
+    const reg = new Registry();
+    registerStd(reg);
+    const scene = defineScene({
+      particles: {
+        model: particles({
+          count: 200,
+          attributes: { surface: std.meshPoints({ src: 'model.glb' }) },
+          position: pipe(
+            std.shape(std.sphere()),
+            std.mesh({ morph: std.linear() }),
+            std.scale(0.5),
+          ),
+        }),
+      },
+      passes: [draw('model', std.ramp({ by: 'life' }))],
+    });
+    const r = loadScene(JSON.stringify(sceneToJSON(scene)), { registry: reg });
+    if (!r.ok) throw new Error(JSON.stringify(r.issues));
+    expect(ir(r.scene, reg)).toBe(ir(scene, new Registry()));
+  });
+
   it('examples/m7/reference-hero.json matches the scene (re-run tools/export-scene.mjs)', async () => {
     const file = new URL('../../../examples/m7/reference-hero.json', import.meta.url).href;
     const json = (await import(/* @vite-ignore */ file, { with: { type: 'json' } })) as {
