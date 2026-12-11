@@ -28,6 +28,7 @@ test.describe('M7 gallery swap timing @perf', () => {
       ['wordmark', 'showcase/wordmark'],
       ['portrait', 'showcase/portrait'],
       ['dandelion', 'showcase/dandelion'],
+      ['seashell', 'showcase/seashell'],
       ['reference-hero', 'reference/hero'],
       ['tint-sphere', 'demo/tint-sphere'],
       ['galaxy', 'showcase/galaxy'],

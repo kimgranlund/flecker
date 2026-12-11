@@ -18,7 +18,7 @@ test('M7 gallery: steps through every scene on one canvas by button, key and has
   await page.goto('/examples/m7/#galaxy');
   await expect(page.locator('#log')).toContainText('ready at');
   await expect(page.locator('#title')).toHaveText('Galaxy');
-  await expect(page.locator('#counter')).toHaveText('1 / 9');
+  await expect(page.locator('#counter')).toHaveText('1 / 10');
   // The panel starts closed on phones so it doesn't cover the scene, open on wide screens.
   const phone = info.project.name === 'webkit-iphone';
   await expect(page.locator('#panel')).toHaveJSProperty('open', !phone);
@@ -48,6 +48,10 @@ test('M7 gallery: steps through every scene on one canvas by button, key and has
   await expect(page.locator('#log')).toContainText('swapped to showcase/dandelion', SWAP);
   await expect(page.locator('#title')).toHaveText('Dandelion');
   await page.keyboard.press('ArrowRight');
+  // Its model is read by loadSources, through @flecker/std/sources/mesh (ADR-0043).
+  await expect(page.locator('#log')).toContainText('swapped to showcase/seashell', SWAP);
+  await expect(page.locator('#title')).toHaveText('Seashell');
+  await page.keyboard.press('ArrowRight');
   await expect(page.locator('#log')).toContainText('swapped to reference/hero', SWAP);
   await expect(page.locator('#title')).toHaveText('Reference hero');
   await page.keyboard.press('ArrowRight');
@@ -59,7 +63,7 @@ test('M7 gallery: steps through every scene on one canvas by button, key and has
   await page.evaluate(() => {
     location.hash = 'tint-sphere';
   });
-  await expect(page.locator('#counter')).toHaveText('9 / 9');
+  await expect(page.locator('#counter')).toHaveText('10 / 10');
   await page.locator('#prev').click();
   await expect(page.locator('#title')).toHaveText('Reference hero');
 

@@ -35,6 +35,9 @@ const wordmarkScene = ((await import(/* @vite-ignore */ wordmarkUrl)) as { defau
 const dandelionUrl = new URL('../../../scenes/dandelion.ts', import.meta.url).href;
 const dandelionScene = ((await import(/* @vite-ignore */ dandelionUrl)) as { default: Scene })
   .default;
+const seashellUrl = new URL('../../../scenes/seashell.ts', import.meta.url).href;
+const seashellScene = ((await import(/* @vite-ignore */ seashellUrl)) as { default: Scene })
+  .default;
 const portraitUrl = new URL('../../../scenes/portrait.ts', import.meta.url).href;
 const portrait = (await import(/* @vite-ignore */ portraitUrl)) as {
   default: Scene;
@@ -122,6 +125,7 @@ describe('JSON scenes (FR-063)', () => {
     ['attractor', attractorScene],
     ['wordmark', wordmarkScene],
     ['dandelion', dandelionScene],
+    ['seashell', seashellScene],
   ] as const) {
     it(`examples/m7/${file}.json matches its scene and loads with std (FR-063, FR-100)`, async () => {
       const url = new URL(`../../../examples/m7/${file}.json`, import.meta.url).href;
